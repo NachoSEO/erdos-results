@@ -1,4 +1,4 @@
-# Erdős #149, Δ = 4: exhaustive check of sq(G) ≤ 20 for all connected graphs of maximum degree 4 with up to 15 vertices, and for all connected 4-regular graphs with up to 17 vertices
+# Erdős #149, Δ = 4: exhaustive check of sq(G) ≤ 20 for all connected graphs of maximum degree 4 with up to 15 vertices, and for all connected 4-regular graphs with up to 18 vertices
 
 **Problem.** Erdős and Nešetřil conjectured that the strong chromatic index satisfies sq(G) ≤ (5/4)Δ² for even Δ. A strong edge colouring is a colouring of the edges in which two edges of the same colour neither share a vertex nor are joined by an edge, so sq(G) = χ(L(G)²). For Δ = 4 the conjectured bound is 20, and it is attained by C₅[2K₁], the blow-up of C₅ in which each vertex becomes an independent pair. The best general bound proved for Δ = 4 is 21, so the case Δ = 4 is still open.
 
@@ -17,10 +17,11 @@ Every graph below has sq ≤ 19, so none of them is a counterexample. In particu
 | 4-regular, n = 15 | 805,491 | 805,491 | 805,491 | 0 | 0 |
 | 4-regular, n = 16 | 8,037,418 | 8,037,418 | 8,037,418 | 0 | 0 |
 | 4-regular, n = 17 | 86,221,634 | 86,221,634 | 86,221,634 | 0 | 0 |
+| 4-regular, n = 18 | 985,870,522 | 985,870,522 | 985,870,522 | 0 | 0 |
 
 - The counts of 4-regular graphs agree with OEIS A006820.
 - Graphs with Δ ≤ 3 are skipped: for them sq ≤ 10 is a known theorem (Andersen 1992; Horák, Qing and Trotter 1993).
-- The connected 4-regular graphs on 18 vertices (about 10⁹ graphs) are still running. They are not part of this claim.
+- The connected 4-regular graphs on 18 vertices were added on 29 Dec 2026 (logs/r18.log, 1000 parts). The DSATUR greedy alone found a valid colouring with at most 19 colours for every graph (maximum greedy count 19); the exact search was never needed. This row was not part of the independent review below, which used the same program on smaller classes.
 
 ## Independent review
 
