@@ -1,0 +1,8 @@
+checking 32000 values of n in [1, 32000] (GMP gcd)
+  ... 5000 values checked, 4 s
+  ... 10000 values checked, 19 s
+  ... 15000 values checked, 51 s
+  ... 20000 values checked, 102 s
+  ... 25000 values checked, 174 s
+  ... 30000 values checked, 271 s
+PASS: 32000 values certified (321 s)

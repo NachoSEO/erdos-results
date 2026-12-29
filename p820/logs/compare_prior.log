@@ -1,0 +1,5 @@
+jartox11 H820.txt (n <= 10000): 10000 values compared, 0 mismatches []
+jartox11 H820_extra.txt: 5 values compared, 0 mismatches []
+reviewer run indep_10001_15120.txt: 5120 values compared, 0 mismatches []
+H(n) = 3 for n <= 50000: ours 19885, backlands420 19885, equal = True
+H(n) = 3 for n <= 24898: ours 10000, A263647 10000, equal = True

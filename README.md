@@ -19,6 +19,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #538 | exact M_r(N) with rational certificates: r = 6 for N ≤ 5·10^6, r = 7 for N ≤ 2·10^7, r = 5 extended to 300,000 | [p538/](p538/) |
 | #236 | first integers with f(n) = 31, 32, 33 (n − 2^k prime), with Pratt certificates | [p236/](p236/) |
 | #1055 | certified primes of exact Erdős–Selfridge class r for every r ≤ 100 (full factorisations, Lucas N+1 proofs), below the greedy chain | [p1055/](p1055/) |
+| #820 | certified table of H(n), k(n) for all n ≤ 50,000 | [p820/](p820/) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.
