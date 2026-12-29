@@ -1,0 +1,5 @@
+# cross_check_oeis.py on a dump of levels 9..16 (BEAM_DUMP=16, same census, width 300000; 29 Dec 2026).
+# OEIS b-files b090468.txt, b129474.txt, b129475.txt downloaded 29 Dec 2026 (not redistributed).
+class 13: OEIS A090468 has 10000 terms up to 223449062461; search found 9789 of them; first missed 34843519681; search primes in range not in OEIS: 0
+class 14: OEIS A129474 has 10000 terms up to 1538918321557; search found 9672 of them; first missed 92370305281; search primes in range not in OEIS: 0
+class 15: OEIS A129475 has 10000 terms up to 11108899449667; search found 9480 of them; first missed 358827816961; search primes in range not in OEIS: 0

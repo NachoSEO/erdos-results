@@ -1,0 +1,14 @@
+self-test: Lucas N+1 test against sympy on all N = m*q - 1 with q < 3000, m even < q - 2
+  296267 cases agree (42694 primes proved, 253573 composites rejected)
+  wrong-q and size-condition controls rejected
+  A005113 a(1..21): classes 1..21 by both recursions
+  census to 10^6 gives least primes [2, 13, 37, 73, 1021, 2917, 15013, 49681, 532801]
+  rejected as expected: entry + 2            (v + 1 != m * parent at class 100)
+  rejected as expected: class label + 1      (class 100 != stated 101)
+  rejected as expected: class label - 1      (class 100 != stated 99)
+  rejected as expected: multiplier changed   (v + 1 != m * parent at class 97)
+  rejected as expected: bottom changed       (bottom node must be a prime <= 10^14)
+  rejected as expected: link removed         (v + 1 != m * parent at class 99)
+  rejected as expected: composite m*q-1      (primality certificate fails at class 100)
+  untampered entry of class 100 accepted
+SELF-TEST PASSED

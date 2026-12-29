@@ -1,0 +1,4 @@
+# Class-21 primes kept by the search below 3*10^15 (from data/lowend.txt), to compare with Minjie Li's
+# exhaustive statement (OEIS A005113 history, 12 Dec 2026): 2111817171521053 is the only class-21 prime below 3*10^15.
+below 3e15: 2111817171521053 m = 2 parent 1055908585760527
+next class-21 prime known to the search: 12799609158620957
