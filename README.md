@@ -6,6 +6,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 |---|---|---|
 | #60 | h(20) = h(21) = h(23) = 3 (minimum number of C₄ in graphs with ex(n;C₄)+1 edges) | [NachoSEO/erdos-60-h-values](https://github.com/NachoSEO/erdos-60-h-values) |
 | #101 | first lower bounds t₄(n) for 61 ≤ n ≤ 80 (lines with exactly 4 points, no 5 collinear) | [NachoSEO/erdos-101-t4-61-80](https://github.com/NachoSEO/erdos-101-t4-61-80) |
+| #688 | L(n) = 5 for every 301 ≤ n ≤ 522 (covering {1..n} by one residue class per prime in (n^ε, n]), with exact certificates | [p688/](p688/) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.
