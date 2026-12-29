@@ -24,6 +24,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #726 | census of S(n) = Σ 1/p (2(n mod p) > p) for all n ≤ 10^11 with exact enclosures | [p726/](p726/) |
 | #327 | OEIS A398582 a(1251)–a(1275) (second condition), with explicit sets | [p327/](p327/) |
 | #50 | exact census of #{n ≤ N : φ(n) < c·n} to 10^11 at 1002 thresholds | [p50/](p50/) |
+| #829 | census of sums of two positive cubes to 5·10^16, with the full list of 2-way-or-more sums | [p829/](p829/) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.

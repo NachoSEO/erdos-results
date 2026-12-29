@@ -1,0 +1,6 @@
+census829a 50000000000000000 -t 2 -l listA  -> data/checkpoints_A.txt (list = concatenation of the two part files)
+census829b 50000000000000000 -t 2 -l listB  -> data/checkpoints_B.txt
+cmp checkpoints_A checkpoints_B: identical; cmp listA listB: identical (89,666,606 bytes)
+reps829 3 < list: "reps829: 4669048 lines, 0 mismatches" (31.8 CPU-s) -> data/reps_ge3_5e16.txt
+xz -9 list -> data/ge2_5e16.txt.xz
+machine: Apple M4, 10 cores shared with other jobs (load average about 16)
