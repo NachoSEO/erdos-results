@@ -1,0 +1,14 @@
+first_inc: 6 rows, same
+first_dec: 6 rows, same
+first_eq: 303 rows, same
+first_val: 13187 rows, same
+ckpt: 5 common checkpoints, same
+up: 11555091 = 11555091
+down: 11541952 = 11541952
+zero: 476902956 = 476902956
+bad_steps: 0 = 0
+sum_h_hi: 0 = 0
+sum_h_lo: 4466648072355 = 4466648072355
+fp_hn: 110aedd9fd7cc030 = 110aedd9fd7cc030
+fp_h2: 009deedacb257f2f = 009deedacb257f2f
+PREFIX AGREEMENT

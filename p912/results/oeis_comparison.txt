@@ -1,0 +1,4 @@
+A342091: OEIS b-file b342091.txt (sha256 9ae4e4f3c8993f10..., 2110 rows, n=0..2109) vs results/first_val.txt: all rows equal
+A357386: OEIS b-file b357386.txt (sha256 9a5cb409e2516765..., 162 rows, n=1..162) vs results/first_eq.txt: all rows equal
+A357389: OEIS b-file b357389.txt (sha256 bb0e12a1a10262da..., 5 rows, n=1..5) vs results/first_inc.txt: all rows equal
+A357391: OEIS b-file b357391.txt (sha256 a6a08405620408e8..., 8 rows, n=1..8) vs results/first_dec.txt: all rows equal

@@ -1,0 +1,7 @@
+PASS h912 = brute force for 2 <= n <= 200000
+PASS control: mutant h912 (nosq) differs from brute force at 199997 values
+PASS control: mutant h912 (noleave) differs from brute force at 199951 values
+PASS hdirect = h912 on n <= 200000 (all tables and counts)
+PASS h912 started at 44100 = brute force
+PASS h912 started at 44101 = brute force
+PASS h912 started at 150001 = brute force

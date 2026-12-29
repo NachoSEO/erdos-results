@@ -1,0 +1,31 @@
+# values published by thealex9817 (TheAlex9817/erdos-mining/erdos/912/results/checkpoints_N1.csv, checkpoints_N2.csv, new_values_independent.csv) against ours
+165493254315 published 207871 ours 207871 [checkpoint (h912)] equal
+165493254316 published 207871 ours 207871 [hpoint] equal
+165493254317 published 207872 ours 207872 [hpoint] equal
+165493254318 published 207873 ours 207873 [hpoint] equal
+165493254319 published 207873 ours 207873 [hpoint] equal
+165493254320 published 207873 ours 207873 [hpoint] equal
+165493254321 published 207873 ours 207873 [hpoint] equal
+165493254322 published 207873 ours 207873 [hpoint] equal
+165493254323 published 207873 ours 207873 [hpoint] equal
+165493254324 published 207873 ours 207873 [hpoint] equal
+165493254325 published 207873 ours 207873 [hpoint] equal
+165493254330 published 207873 ours 207873 [hpoint] equal
+166000000000 published 208149 ours 208149 [checkpoint (h912)] equal
+167000000000 published 208704 ours 208704 [checkpoint (h912)] equal
+168000000000 published 209442 ours 209442 [checkpoint (h912)] equal
+169000000000 published 209911 ours 209911 [checkpoint (h912)] equal
+170000000000 published 210609 ours 210609 [checkpoint (h912)] equal
+171000000000 published 211098 ours 211098 [checkpoint (h912)] equal
+172000000000 published 211604 ours 211604 [checkpoint (h912)] equal
+172750000000 published 212230 ours 212230 [checkpoint (h912)] equal
+173000000000 published 212276 ours 212276 [checkpoint (h912)] equal
+174000000000 published 212969 ours 212969 [checkpoint (h912)] equal
+175000000000 published 213546 ours 213546 [checkpoint (h912)] equal
+176000000000 published 214072 ours 214072 [checkpoint (h912)] equal
+177000000000 published 214711 ours 214711 [checkpoint (h912)] equal
+178000000000 published 215227 ours 215227 [checkpoint (h912)] equal
+179000000000 published 215935 ours 215935 [checkpoint (h912)] equal
+180000000000 published 216481 ours 216481 [checkpoint (h912)] equal
+200000000000 published 227611 ours 227611 [checkpoint (h912)] equal
+250000000000 published 253282 ours 253282 [hpoint] equal
