@@ -17,6 +17,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #933 | strict records of 2^k 3^l/(n ln n) complete up to 10^2,000,000 (no 15th record); census of the 177 n with f ≥ 20,000 above 10^300,000 | [p933/](p933/) |
 | #33 | additive complements of the squares: a(k) ≥ N for k = 58..75 (a(75) ≥ 1593) and a(52) ≥ 790, explicit offset sets | [p33/](p33/) |
 | #538 | exact M_r(N) with rational certificates: r = 6 for N ≤ 5·10^6, r = 7 for N ≤ 2·10^7, r = 5 extended to 300,000 | [p538/](p538/) |
+| #236 | first integers with f(n) = 31, 32, 33 (n − 2^k prime), with Pratt certificates | [p236/](p236/) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.

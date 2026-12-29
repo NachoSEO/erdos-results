@@ -1,0 +1,2 @@
+L=160 B=101 (log2 M = 127) P=2000 sieve primes=277 T=32 t_start=9000000001 count=20000000
+progress c=1048576 passed=1048576 tests=35032638 hits=0
