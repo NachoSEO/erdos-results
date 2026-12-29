@@ -10,6 +10,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #349 | explicit incomplete pair ⌊t_C γⁿ⌋ with γ ≈ 1.53416 (Pisot) in (3/2, φ); public certificate of completeness for 21/20 ≤ α ≤ 1.529, t ≤ 3 | [p349/](p349/) |
 | #1191 | improved upper bounds on the quadratic Golomb profile ρ_n at n = 39, 41, 47–70 (seven explicit rulers) | [p1191/](p1191/) |
 | #1157 | f₃(16;7,5) = 36 exactly (36 triples on 16 points, no 7 points spanning 5), unique up to isomorphism | [p1157/](p1157/) |
+| #734 | F(27) ∈ {10, 11}: first upper bound past the exact table (PG(2,5) minus a 4-arc, split lines) | [p734/](p734/) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.
