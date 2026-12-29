@@ -21,7 +21,7 @@ Every graph below has sq ≤ 19, so none of them is a counterexample. In particu
 
 - The counts of 4-regular graphs agree with OEIS A006820.
 - Graphs with Δ ≤ 3 are skipped: for them sq ≤ 10 is a known theorem (Andersen 1992; Horák, Qing and Trotter 1993).
-- The connected 4-regular graphs on 18 vertices were added on 29 Dec 2026 (logs/r18.log, 1000 parts). The DSATUR greedy alone found a valid colouring with at most 19 colours for every graph (maximum greedy count 19); the exact search was never needed. This row was not part of the independent review below, which used the same program on smaller classes.
+- The connected 4-regular graphs on 18 vertices were added on 29 Dec 2026 (logs/r18.log, 1000 parts; about 10 h wall time on 10 processes, 29 Dec 10:06–20:20). The DSATUR greedy alone found a valid colouring with at most 19 colours for every graph (maximum greedy count 19); the exact search was never needed. This row was not part of the independent review below, which used the same program on smaller classes.
 
 ## Independent review
 
