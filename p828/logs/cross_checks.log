@@ -1,0 +1,4 @@
+Independent Python enumeration (verify.enumerate_reduction) vs data/hits_a1-1000_n1e18.txt restricted to n <= X
+X=1e13: 21060 pairs, list 21060, equal True (12.7 s CPU)
+X=1e15: 21515 pairs, list 21515, equal True (207.9 s CPU)
+C search828 --no-prune at N=1e14: nodes=5909634221, output byte-identical to the pruned run (70.5 s CPU)

@@ -1,0 +1,5 @@
+balsa_hits_1e9.txt         1591 pairs; ours on a in [1,100], n in [1,1e+09]:   1591; identical: True
+martini_hits_1e11.txt      1743 pairs; ours on a in [1,100], n in [1,1e+11]:   1743; identical: True
+aleznox_hits_1e10.txt     17213 pairs; ours on a in [101,1000], n in [2,1e+10]:  17213; identical: True
+beltran_omega7.txt         2084 pairs, 1982 with n <= 1e18; ours (a<=100, omega<=7): 1982; identical: True; ours with omega>=8 and a<=100: 11
+ALL IDENTICAL

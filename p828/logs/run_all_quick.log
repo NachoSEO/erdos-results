@@ -1,0 +1,33 @@
+N=100000000000000 A=1000 prune=1 nodes=33775359 mr=74960 hits=21342
+search to 100000000000000: identical to data file
+X=1000000000 A=1000 hits=19233
+direct sieve to 1000000000: identical to data file
+self-test (negative controls)
+  ok   reduction == brute force below 10^6 (17870 pairs)
+  ok   over-strong pruning is caught (misses 1808 pairs)
+  ok   dropping prime powers in m is caught (misses 6007 pairs)
+  ok   the true list for n <= 10^7 passes checks 1-3 (18417 rows)
+  ok   a deleted row above 10^6 is caught by the enumeration check
+  ok   a deleted row below 10^5 is caught by the brute-force check
+  ok   a row with a changed shift is rejected
+  ok   a row with a changed n is rejected
+  ok   a row with a wrong phi is rejected
+  ok   a row with a wrong k is rejected
+  ok   a duplicated row is rejected
+  ok   a row with n > 10^18 is rejected
+  ok   a sieve file missing one row is caught
+data: ./data/hits_a1-1000_n1e18.txt
+  sha256 hits_a1-1000_n1e18.txt             ok
+  sha256 sieve_a1-1000_n1e10.txt            ok
+  sha256 counts_by_a.txt                    ok
+1. definition check of 22646 rows ...
+   errors: 0 []
+2. brute force n <= 2000000: 18035 pairs, list has 18035, equal: True
+3. independent enumeration n <= 100000000000 ...
+   20319 pairs, list has 20319, equal: True
+4. direct sieve n <= 10000000000: 19792 pairs, list has 19792, equal: True
+ALL CHECKS PASS
+run_all: OK
+real 45,16
+user 26,53
+sys 0,38
