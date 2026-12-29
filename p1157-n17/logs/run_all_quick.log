@@ -1,0 +1,48 @@
+== lower bounds: the 41-triple system on 17 points and the 48-triple system on 18 points
+data/witness_17.txt: OK: 1 pairwise non-isomorphic (7,5)-good systems on 17 points with [41] triples, each maximal
+data/witness_18.txt: OK: 1 pairwise non-isomorphic (7,5)-good systems on 18 points with [48] triples, each maximal
+41 triples; degrees [7, 7, 7, 7, 7, 7, 7, 8, 7, 8, 8, 7, 7, 8, 8, 7, 6]; largest pair co-degree 1
+pairs in no triple (13): 02 0c 14 16 25 34 3f 5b 68 8g bg cg fg
+  most triples inside 3 points: 1
+  most triples inside 4 points: 1
+  most triples inside 5 points: 2
+  most triples inside 6 points: 3
+  most triples inside 7 points: 4
+  most triples inside 8 points: 6
+  most triples inside 9 points: 9
+== averaging and minimum-degree steps
+Averaging: each triple of a system on n points survives in n - 3 of the n one-point
+deletions, so (n-3) m <= n f(n-1). n = 17: 14 m <= 17 * 36 = 612, m <= 43.
+n = 18 with f(17) = 41: 15 m <= 18 * 41 = 738, m <= 49.
+Minimum degree: a good system on 17 points with 42 triples has a point of degree <= floor(3*42/17) = 7;
+deleting it leaves a good system on 16 points with >= 35 triples, i.e. one of the systems in data/n16_ge35.txt.
+Same step at n = 18: 49 triples force a point of degree <= 8; deleting it leaves >= 41 triples on 17 points.
+== negative controls
+self-test: PASS
+== the stored lists, checked from the definition and pairwise non-isomorphic
+data/n16_ge35.txt: OK: 1598 pairwise non-isomorphic (7,5)-good systems on 16 points with [35, 36] triples
+data/n17_m41_mindeg6.txt: OK: 384 pairwise non-isomorphic (7,5)-good systems on 17 points with [41] triples, each maximal
+== SAT (Minicard): no 16-point system with >= 35 triples takes a 17th point to reach 42
+data/n16_ge35.txt: 1598 systems; 0 maximal links giving >= 42 triples on 17 points
+== SAT: the ways to reach 41 give exactly the 384 listed classes
+data/n16_ge35.txt: 1598 systems; 609 maximal links giving >= 41 triples on 17 points
+  by number of triples: {41: 609}
+  every solution is isomorphic to exactly one system of data/n17_m41_mindeg6.txt; 384 of its 384 systems are reached
+== SAT: none of the 384 takes an 18th point of degree 8
+data/n17_m41_mindeg6.txt: 384 systems; 0 maximal links giving >= 49 triples on 18 points
+== control: both programs rebuild the stored 16-point list from the stored 15-point list
+n=16 T=35 classes=1598 max=36  by m: 35:1597 36:1
+n=16 T=35 classes=1598 max=36  by m: 35:1597 36:1
+IDENTICAL
+IDENTICAL
+== level 17 with both programs: nothing with 42 triples, 384 classes with 41
+n=17 T=42 classes=0 max=-1  by m:
+n=17 T=42 classes=0 max=-1  by m:
+n=17 T=41 classes=384 max=41  by m: 41:384
+n=17 T=41 classes=384 max=41  by m: 41:384
+IDENTICAL
+IDENTICAL
+== level 18 with gen from the 384: nothing with 49 triples (gen2 stops at 17 points)
+n=18 T=49 classes=0 max=-1  by m:
+n=18 T=48 classes=1 max=48  by m: 48:1
+PYTHON=/Users/nacho/Workspace/erdos/.venv/bin/python nice -n 5 sh run_all.sh  377,28s user 1,07s system 70% cpu 8:57,63 total
