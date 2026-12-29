@@ -1,0 +1,4 @@
+scanA D=2000000 l=[0,2095903] runs>=t0 3227 printed 320 cpu 247.7s
+scanA D=2000000 l=[2095904,4191806] runs>=t0 3176 printed 56 cpu 247.5s
+scanB D=2000000 l=[0,2095903] runs>=t0 3227 printed 320 cpu 557.2s
+scanB D=2000000 l=[2095904,4191806] runs>=t0 3176 printed 56 cpu 558.2s

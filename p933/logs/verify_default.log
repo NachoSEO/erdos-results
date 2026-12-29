@@ -1,0 +1,14 @@
+[1] records to 10^6 by brute force = least-class records: [2]; control 2^k 3^l/sqrt(n): 10 records, identical
+[2] exhaustive sweep to 10^300 (all classes, no filter) gives records 1-8 of records.tsv
+[3] pure-Python run scan at D=3000 equals scanA and scanB (110 rows)
+[4] D=300000 pass: scanA = scanB; strict records above 10^300 are records 9-14 of records.tsv
+[5] main pass X = 10^2000000: K = 6643856, L = 4191806; l-ranges tile [0, L]; scanA = scanB (376 rows)
+    completeness bound 2^33/ln(10^300000) = 12435.2 < 20000; census size 177; EDGE rows 0
+[6] census.tsv equals the computed census (same rows, same order, f to 1e-9)
+[7] strict records after #14 (f = 2.235984e+07): 0, as in records.tsv
+    the main pass on its own gives record 14 as the only strict record after record 13
+[8] all 14 records rebuilt exactly (valuations exact, f to 40 digits)
+[9] census rows rebuilt exactly in pure Python: 10 of 177 (use --full for all)
+ALL CHECKS PASSED
+/Users/nacho/Workspace/erdos/.venv/bin/python -I verify933.py >  2>&1  101,48s user 0,41s system 61% cpu 2:46,31 total
+exit 0

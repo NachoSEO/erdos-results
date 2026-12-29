@@ -14,6 +14,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #856 | exact f₃(N) (max Σ1/n with no three equal-lcm elements) for every N ≤ 400 and N = 500, 600, 800, with exact certificates | [p856/](p856/) |
 | #1157 | f₃(17;7,5) = 41 exactly (384 extremal classes of minimum degree 6); 48 ≤ f₃(18;7,5) ≤ 49 | [p1157-n17/](p1157-n17/) |
 | #828 | complete list of n ≤ 10^18 with φ(n) ∣ n + a for every 1 ≤ a ≤ 1000 (22,646 pairs) | [p828/](p828/) |
+| #933 | strict records of 2^k 3^l/(n ln n) complete up to 10^2,000,000 (no 15th record); census of the 177 n with f ≥ 20,000 above 10^300,000 | [p933/](p933/) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.

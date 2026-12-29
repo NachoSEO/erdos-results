@@ -1,0 +1,12 @@
+self-test: planted faults
+  CONTROL_OK  least-class sweep (sqrt control) using second elements: rejected (records differ when the least element is skipped)
+  CONTROL_OK  reference scan with t0 = 20: rejected (t0=20 reference vs t0=16 scanA: A and B list different runs (0 only in A, 91 only in B))
+  CONTROL_OK  main pass with a B row removed: rejected (main pass with one B row removed: A and B list different runs (1 only in A, 0 only in B))
+  CONTROL_OK  record 14 with the sides swapped: rejected (row 500108 143813 A: v2 is not exactly k)
+  CONTROL_OK  first census row with f altered by 1e-9: rejected (census f altered)
+  CONTROL_OK  record 14 with l-1: rejected (row 500107 143813 B: v3 exceeds l)
+  CONTROL_OK  main pass with only the lower half of l: rejected (l-ranges [(0, 2095903)] do not cover [0,4191806])
+  CONTROL_OK  record chain with record 14 removed: rejected (chain length differs)
+self-test: PASS
+/Users/nacho/Workspace/erdos/.venv/bin/python -I verify933.py --self-test >    4,60s user 0,03s system 58% cpu 7,958 total
+exit 0
