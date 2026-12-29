@@ -1,0 +1,26 @@
+# n	a(n)	kernel_vertices	kernel_edges	reductions	components	giant_component_status	seconds
+1251	863	319	1366	746	1	Target for objective reached	58.1
+1252	864	319	1366	747	1	Target for objective reached	58.5
+1253	865	319	1366	748	1	Target for objective reached	58.1
+1254	865	322	1376	747	1	Optimal	83.8
+1255	866	322	1376	748	1	Target for objective reached	0.2
+1256	867	322	1376	749	1	Target for objective reached	0.2
+1257	868	322	1376	750	1	Target for objective reached	0.2
+1258	868	325	1387	749	1	Optimal	113.5
+1259	869	325	1387	750	1	Target for objective reached	90.1
+1260	869	326	1410	750	1	Optimal	73.3
+1261	870	326	1410	751	1	Target for objective reached	0.2
+1262	871	326	1410	752	1	Target for objective reached	0.2
+1263	872	326	1410	753	1	Target for objective reached	0.2
+1264	873	326	1410	754	1	Target for objective reached	0.2
+1265	874	326	1410	755	1	Target for objective reached	0.2
+1266	874	326	1410	755	1	Optimal	72.7
+1267	875	326	1410	756	1	Target for objective reached	0.2
+1268	876	326	1410	757	1	Target for objective reached	0.2
+1269	876	325	1401	758	1	Optimal	150.2
+1270	877	325	1401	759	1	Target for objective reached	0.2
+1271	877	325	1401	759	1	Optimal	142.5
+1272	877	325	1401	759	1	Optimal	138.8
+1273	878	325	1401	760	1	Target for objective reached	0.2
+1274	878	325	1401	760	1	Optimal	131.0
+1275	879	326	1406	760	1	Target for objective reached	50.9

@@ -22,6 +22,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #820 | certified table of H(n), k(n) for all n ≤ 50,000 | [p820/](p820/) |
 | #912 | census of h(n) (distinct exponents of n!) to 2·10^11; A357389 a(6), a(7) and further OEIS terms | [p912/](p912/) |
 | #726 | census of S(n) = Σ 1/p (2(n mod p) > p) for all n ≤ 10^11 with exact enclosures | [p726/](p726/) |
+| #327 | OEIS A398582 a(1251)–a(1275) (second condition), with explicit sets | [p327/](p327/) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.

@@ -1,0 +1,26 @@
+# n	a(n)	kind (rise: a(n)=a(n-1)+1, upper bound free; solver: a(n)=a(n-1), upper bound from exact solve)
+1251	863	rise
+1252	864	rise
+1253	865	rise
+1254	865	solver
+1255	866	rise
+1256	867	rise
+1257	868	rise
+1258	868	solver
+1259	869	rise
+1260	869	solver
+1261	870	rise
+1262	871	rise
+1263	872	rise
+1264	873	rise
+1265	874	rise
+1266	874	solver
+1267	875	rise
+1268	876	rise
+1269	876	solver
+1270	877	rise
+1271	877	solver
+1272	877	solver
+1273	878	rise
+1274	878	solver
+1275	879	rise
