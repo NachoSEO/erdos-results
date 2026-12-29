@@ -1,0 +1,29 @@
+gen K=7 S=5 N=16 M=35 thresholds: T3=1 T4=1 T5=2 T6=3 T7=4 T8=5 T9=7 T10=9 T11=12 T12=15 T13=19 T14=24 T15=29 T16=35
+n=3 T=1 classes=1 max=1  by m: 1:1
+n=4 T=1 classes=4 max=4  by m: 1:1 2:1 3:1 4:1
+   (extensions tried: 8)
+n=5 T=2 classes=12 max=4  by m: 2:2 3:4 4:6
+   (extensions tried: 27)
+n=6 T=3 classes=28 max=4  by m: 3:7 4:21
+   (extensions tried: 62)
+n=7 T=4 classes=38 max=4  by m: 4:38
+   (extensions tried: 82)
+n=8 T=5 classes=158 max=6  by m: 5:115 6:43
+   (extensions tried: 804)
+n=9 T=7 classes=684 max=9  by m: 7:612 8:69 9:3
+   (extensions tried: 3153)
+n=10 T=9 classes=10129 max=12  by m: 9:9287 10:833 11:8 12:1
+   (extensions tried: 44338)
+n=11 T=12 classes=71250 max=15  by m: 12:69965 13:1279 14:5 15:1
+   (extensions tried: 267604)
+n=12 T=15 classes=1321956 max=17  by m: 15:1306039 16:15886 17:31
+   (extensions tried: 4981550)
+n=13 T=19 classes=1886657 max=20  by m: 19:1881679 20:4978
+   (extensions tried: 8563407)
+n=14 T=24 classes=18628 max=25  by m: 24:18627 25:1
+   (extensions tried: 88894)
+n=15 T=29 classes=6297 max=30  by m: 29:6207 30:90
+   (extensions tried: 23557)
+n=16 T=35 classes=1598 max=36  by m: 35:1597 36:1
+   (extensions tried: 8682)
+./gen 7 5 16 35 runs/a  749,96s user 7,75s system 48% cpu 26:17,90 total

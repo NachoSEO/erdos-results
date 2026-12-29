@@ -1,0 +1,2 @@
+data/n16_m35.txt: OK: 1597 pairwise non-isomorphic (7,5)-good systems on 16 points with [35] triples
+python3 -u verify.py --witness data/n16_m35.txt --no-maximal  69,89s user 0,72s system 56% cpu 2:04,78 total

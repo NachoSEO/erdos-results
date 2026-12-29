@@ -1,0 +1,2 @@
+data/n15_m30.txt: OK: 2 ways in all to add a point of degree >= 6; every resulting system is isomorphic to one in data/extremal_16_36.txt
+/Users/nacho/Workspace/erdos/.venv/bin/python -u verify.py --sat-unique  --re  66,88s user 1,21s system 56% cpu 2:00,03 total
