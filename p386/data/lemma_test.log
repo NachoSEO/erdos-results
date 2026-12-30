@@ -1,0 +1,4 @@
+lemma test k<= 10, n<= 200000: good pairs tested 211563, violations 0, min slack (1.0000050020008002, 199922, 2, 99961, 199921, 1)
+negative control (R_k * 3/2): tested 52527, violations 884
+LEMMA TEST PASS
+/Users/nacho/Workspace/erdos/.venv/bin/python checks/lemma_test.py 10 200000  7,04s user 0,01s system 99% cpu 7,069 total

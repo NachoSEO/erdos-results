@@ -26,6 +26,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #50 | exact census of #{n ≤ N : φ(n) < c·n} to 10^11 at 1002 thresholds | [p50/](p50/) |
 | #829 | census of sums of two positive cubes to 5·10^16, with the full list of 2-way-or-more sums | [p829/](p829/) |
 | #942 | explicit n with 14..22 powerful numbers between n² and (n+1)²; η₂(14) ≤ 2.55·10^14 | [p942/](p942/) |
+| #386 | C(n,k) is a product of consecutive primes only for the 4 known pairs, for 3 ≤ k ≤ 18 and n ≤ 10^200 | [p386/](p386/) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.

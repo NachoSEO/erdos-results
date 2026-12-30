@@ -1,0 +1,19 @@
+{"k": 2, "L": 2, "R": "2", "n1": 200, "Pthr": 4, "T0": 2010760, "thin_survivors": 5661, "A": 63929, "blocks": 594843, "filter_survivors": 6, "solutions": [[4, 2], [6, 2], [15, 2], [21, 2], [715, 2]]}
+{"k": 3, "L": 6, "R": "3", "n1": 300, "Pthr": 18, "T0": 2010760, "thin_survivors": 5405, "A": 54193, "blocks": 779309, "filter_survivors": 1, "solutions": [[7, 3]]}
+{"k": 4, "L": 12, "R": "2", "n1": 400, "Pthr": 24, "T0": 2010760, "thin_survivors": 10175, "A": 113233, "blocks": 1883346, "filter_survivors": 5, "solutions": [[10, 4], [14, 4]]}
+{"k": 5, "L": 60, "R": "5/2", "n1": 500, "Pthr": 150, "T0": 2010760, "thin_survivors": 9653, "A": 103123, "blocks": 2180012, "filter_survivors": 1, "solutions": []}
+{"k": 6, "L": 60, "R": "5/2", "n1": 600, "Pthr": 150, "T0": 2010760, "thin_survivors": 11115, "A": 118493, "blocks": 2923455, "filter_survivors": 3, "solutions": [[15, 6]]}
+{"k": 7, "L": 420, "R": "7/3", "n1": 700, "Pthr": 980, "T0": 2010760, "thin_survivors": 13355, "A": 155921, "blocks": 4272519, "filter_survivors": 0, "solutions": []}
+{"k": 8, "L": 840, "R": "8/3", "n1": 848, "Pthr": 2240, "T0": 2010760, "thin_survivors": 13095, "A": 145219, "blocks": 4596495, "filter_survivors": 0, "solutions": []}
+{"k": 9, "L": 2520, "R": "9/4", "n1": 2529, "Pthr": 5670, "T0": 2010760, "thin_survivors": 16674, "A": 198997, "blocks": 6699430, "filter_survivors": 1, "solutions": []}
+{"k": 10, "L": 2520, "R": "9/4", "n1": 2530, "Pthr": 5670, "T0": 2010760, "thin_survivors": 18206, "A": 214993, "blocks": 7929557, "filter_survivors": 2, "solutions": []}
+{"k": 11, "L": 27720, "R": "11/4", "n1": 27731, "Pthr": 76230, "T0": 2010760, "thin_survivors": 9309, "A": 189901, "blocks": 7868298, "filter_survivors": 0, "solutions": []}
+{"k": 12, "L": 27720, "R": "11/5", "n1": 27732, "Pthr": 60984, "T0": 2010760, "thin_survivors": 16647, "A": 260213, "blocks": 11127701, "filter_survivors": 1, "solutions": []}
+{"k": 13, "L": 360360, "R": "13/5", "n1": 360373, "Pthr": 936936, "T0": 2010760, "thin_survivors": 0, "A": 936935, "blocks": 35155534, "filter_survivors": 1, "solutions": []}
+{"k": 14, "L": 360360, "R": "13/6", "n1": 360374, "Pthr": 780780, "T0": 4057757, "thin_survivors": 0, "A": 780779, "blocks": 32456827, "filter_survivors": 1, "solutions": []}
+{"k": 15, "L": 360360, "R": "13/6", "n1": 360375, "Pthr": 780780, "T0": 6951753, "thin_survivors": 0, "A": 780779, "blocks": 34769568, "filter_survivors": 0, "solutions": []}
+{"k": 16, "L": 720720, "R": "8/3", "n1": 720736, "Pthr": 1921920, "T0": 2010760, "thin_survivors": 0, "A": 1921919, "blocks": 79451651, "filter_survivors": 1, "solutions": []}
+{"k": 17, "L": 12252240, "R": "17/7", "n1": 12252257, "Pthr": 29755440, "T0": 29755440, "thin_survivors": 0, "A": 29755439, "blocks": 898055352, "filter_survivors": 20, "solutions": []}
+{"k": 18, "L": 12252240, "R": "17/7", "n1": 12252258, "Pthr": 29755440, "T0": 29755440, "thin_survivors": 0, "A": 29755439, "blocks": 950920466, "filter_survivors": 1, "solutions": []}
+VERIFIED: for 2 <= k <= 18 and 2k <= n <= 10^200, the only n with C(n,k) a product of consecutive primes are [(4, 2), (6, 2), (7, 3), (10, 4), (14, 4), (15, 2), (15, 6), (21, 2), (715, 2)]
+/Users/nacho/Workspace/erdos/.venv/bin/python -u checks/verify.py --kmin 2  1  85,02s user 0,54s system 99% cpu 1:25,90 total
