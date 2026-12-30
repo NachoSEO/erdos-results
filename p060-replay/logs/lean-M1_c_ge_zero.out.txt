@@ -1,0 +1,14 @@
+$WORK/ours/lean/controls/M1_c_ge_zero.lean:23:2: error: Type mismatch
+  Erdos60.erdos_60
+has type
+  ¬∃ c > 0,
+      ∀ᶠ (n : ℕ) in atTop,
+        ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+          extremalNumber n (cycleGraph 4) < G.edgeFinset.card →
+            c * √↑n ≤ ↑{H' | Nonempty (H'.coe ≃g cycleGraph 4)}.ncard
+but is expected to have type
+  ¬∃ c ≥ 0,
+      ∀ᶠ (n : ℕ) in atTop,
+        ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+          extremalNumber n (cycleGraph 4) < G.edgeFinset.card →
+            c * √↑n ≤ ↑{H' | Nonempty (H'.coe ≃g cycleGraph 4)}.ncard

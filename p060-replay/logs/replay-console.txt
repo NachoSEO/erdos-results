@@ -1,0 +1,160 @@
+
+##### 1. fetch Leung's sources at the pinned commit (sparse: erdos-60 only)  [2026-12-30T17:01:23Z]
+commit 1c0bc1e398939d7f6bb512efbb0c844a60a33041, erdos-60 tree 0930872ce390397d5ebade48c0a206db2b8ecfb5: OK
+27 files match logs/source-sha256.txt
+
+##### 2. static audit (no code run)  [2026-12-30T17:01:25Z]
+Lean files: 18, lines: 38861
+
+lakefile.toml (must be declarative: packages, requires, lean_libs only):
+  | name = "Erdos60"
+  | version = "0.1.0"
+  | defaultTargets = ["Erdos60", "Challenge", "Solution"]
+  | 
+  | [[require]]
+  | name = "mathlib"
+  | git = "https://github.com/leanprover-community/mathlib4.git"
+  | rev = "v4.35.0-rc2"
+  | 
+  | [[lean_lib]]
+  | name = "Erdos60"
+  | 
+  | [[lean_lib]]
+  | name = "Challenge"
+  | roots = ["Challenge"]
+  | 
+  | [[lean_lib]]
+  | name = "Solution"
+  | roots = ["Solution"]
+  no lakefile.lean
+
+pattern                      hits (file:line)
+run_cmd/run_tac/run_elab     none
+#eval/#exit/other # cmds     none
+initialize                   none
+IO                           none
+extern/implemented_by        none
+unsafe/partial               none
+macro/elab/syntax decls      none
+notation decls               none
+import Lean (meta code)      none
+axiom/opaque/constant        none
+sorry/admit                  Challenge.lean:38 
+native_decide/ofReduceBool   none
+skipKernelTC/debug opts      none
+set_option                   Erdos60/Ws45/Ws45HmyStability.lean:237 
+attribute commands           Erdos60/Ws45/Ws45Base.lean:2157 
+
+set_option lines:
+  Erdos60/Ws45/Ws45HmyStability.lean:237:set_option maxHeartbeats 800000 in
+attribute lines:
+  Erdos60/Ws45/Ws45Base.lean:2157:attribute [instance] ExtremizerAt.dec
+imports outside this project and Mathlib:
+  (end)
+
+Non-Lean files (not executed by this replay):
+  README.md
+  comparator.json
+  formalization.yaml
+  lake-manifest.json
+  lakefile.toml
+  lean-toolchain
+  scripts/check-lean-sources.py
+  scripts/validate-formalization.rb
+  scripts/verify-comparator.sh
+
+##### 3. statement checks against Formal Conjectures @ 384a0d0  [2026-12-30T17:01:25Z]
+FC 60.lean @ 384a0d0 sha256 e49589f78e704b3663f7a1f592972f4076d6588507296a8f79855b4efa096e65
+PASS  bridge statement is byte-identical to FC main erdos_60
+PASS  FC marks erdos_60 `research solved`
+PASS  FC formal_proof link names PALOMAR-2026-12-09-000059
+PASS  Leung's Solution.lean statement equals FC's up to whitespace
+PASS  Leung's Challenge.lean statement equals FC's up to whitespace
+PASS  control M1_c_ge_zero.lean = bridge statement with 'c > 0 ∧' -> 'c ≥ 0 ∧'
+PASS  control M2_no_negation.lean = bridge statement with '¬ (∃ c' -> '(∃ c'
+PASS  control M3_triangles.lean = bridge statement with '≃g cycleGraph 4)' -> '≃g cycleGraph 3)'
+PASS  placeholder control P0 has the unchanged statement
+
+ALL PASS
+SAME  Mathlib/Combinatorics/SimpleGraph/Extremal/Basic.lean  ::  noncomputable def extremalNumber (n : ℕ) {W : Type*} (H : SimpleGraph W) : ℕ :=
+SAME  Mathlib/Combinatorics/SimpleGraph/CycleGraph.lean  ::  def cycleGraph : (n : ℕ) → SimpleGraph (Fin n)
+SAME  Mathlib/Combinatorics/SimpleGraph/Copy.lean  ::  structure Copy (H : SimpleGraph W) (G : SimpleGraph V) where
+SAME  Mathlib/Combinatorics/SimpleGraph/Copy.lean  ::  abbrev IsContained (H : SimpleGraph W) (G : SimpleGraph V) := Nonempty (Copy H G)
+SAME  Mathlib/Combinatorics/SimpleGraph/Copy.lean  ::  abbrev Free (H : SimpleGraph W) (G : SimpleGraph V) := ¬H ⊑ G
+SAME  Mathlib/Combinatorics/SimpleGraph/Subgraph.lean  ::  structure Subgraph {V : Type u} (G : SimpleGraph V) where
+SAME  Mathlib/Combinatorics/SimpleGraph/Subgraph.lean  ::  protected def coe (G' : Subgraph G) : SimpleGraph G'.verts where
+SAME  Mathlib/Combinatorics/SimpleGraph/Finite.lean  ::  def edgeFinset : Finset (Sym2 V) :=
+SAME  Mathlib/Combinatorics/SimpleGraph/Maps.lean  ::  abbrev Iso :=
+SAME  Mathlib/Data/Set/Card.lean  ::  noncomputable def encard (s : Set α) : ℕ∞ := ENat.card s
+SAME  Mathlib/Data/Set/Card.lean  ::  noncomputable def ncard (s : Set α) : ℕ := ENat.toNat s.encard
+SAME  Mathlib/Analysis/Real/Sqrt.lean  ::  noncomputable def sqrt : ℝ≥0 ≃o ℝ≥0 :=
+SAME  Mathlib/Analysis/Real/Sqrt.lean  ::  @[irreducible] noncomputable def sqrt (x : ℝ) : ℝ :=
+
+13/13 declarations have identical source text in mathlib4@0653561 and mathlib4@fc4f59e.
+
+##### 4. fetch Mathlib v4.35.0-rc2 and its official build cache (sandbox: network on, writes only in WORK)  [2026-12-30T17:01:32Z]
+Decompressed 8915 file(s)
+Already decompressed 8915 file(s)
+aesop 75d936c7af167cc93fac0d31237682fc2204591d
+batteries ed9b316aabe389fec1ef43c3326ab48c7e59be42
+Cli 2842b9871b04862f944c032e34052cb9448ccb71
+importGraph 10930f8138f0462dbd744a91fc03a16fae0e046f
+LeanSearchClient 95e037bfdc31d3916ac615446847fb01960e2719
+mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55
+plausible e50948299c4dc4a4c21b1c34b6a6a4fddc19f912
+proofwidgets 4c70ac059693669e5756e32a7a94b57ee1e99dc5
+Qq 786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334
+
+##### 5. build (sandbox: no network, writes only in WORK; 2 Lean threads, nice 10)  [2026-12-30T17:02:55Z]
+lake build exit=0, wall 163 s
+✔ [8950/8951] Built Solution (3.2s)
+Build completed successfully (8951 jobs).
+
+##### 6. bridge, axioms, negative controls, leanchecker (same offline sandbox)  [2026-12-30T17:05:38Z]
+=== lake --wfail build Erdos60 Solution (author modules, warnings are errors)
+Build completed successfully (8949 jobs).
+=== compile ReplayBridge60.lean (our bridge) and print axioms
+'Erdos60.erdos_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay60.erdos_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay60.c_ge_zero_variant_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+AXIOMS: PASS (3/3 reports standard)
+=== negative control M1_c_ge_zero (must be rejected)
+exit=1
+CONTROL M1_c_ge_zero: PASS (rejected)
+=== negative control M2_no_negation (must be rejected)
+exit=1
+CONTROL M2_no_negation: PASS (rejected)
+=== negative control M3_triangles (must be rejected)
+exit=1
+CONTROL M3_triangles: PASS (rejected)
+=== placeholder control P0 (sorry must show up as sorryAx)
+'Replay60.Control.erdos_60' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit=0
+CONTROL P0: PASS (sorryAx detected)
+=== leanchecker: kernel replay of all 17 author modules and of our bridge
+replaying ReplayBridge60
+replaying Solution
+replaying Erdos60.Ws45.Ws45HmyPart4
+replaying Erdos60.Ws45.Ws45HmyPart2
+replaying Erdos60.Ws45.Ws45HmyPart0
+replaying Erdos60.Ws45.Ws45Packing
+replaying Erdos60.Ws45.Ws45Completion
+replaying Erdos60.Ws45.Ws45HmyPart1
+replaying Erdos60.Ws45.Ws45Packing1
+replaying Erdos60.Ws45.Ws45HmyStability
+replaying Erdos60.Ws45.Ws45HmyPart3
+replaying Erdos60.Ws45.Ws45Deficiency2
+replaying Erdos60.Ws45.Ws45Base
+replaying Erdos60.Ws45.Ws45Deficiency
+replaying Erdos60.Ws45.Ws45Deficiency3
+replaying Erdos60.Ws45.Ws45Deficiency1
+replaying Erdos60.Ws45.Ws45DegEst
+replaying Erdos60
+exit=0
+ALL LEAN CHECKS PASS
+check_lean exit=0, wall 300 s
+./scripts/replay.sh $P/build.noindex/e2e  741,75s user 215,41s system 172% cpu 9:14,89 total
+exit=0
+
+Note (30 Dec, later): after header-only edits to the Lean files (FC Apache-2.0 attribution), step 6 was re-run on this same build: check_lean exit=0, wall 196 s. logs/check_lean.log and logs/lean-*.txt are from that re-run.

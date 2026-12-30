@@ -1,0 +1,12 @@
+FC 60.lean @ 384a0d0 sha256 e49589f78e704b3663f7a1f592972f4076d6588507296a8f79855b4efa096e65
+PASS  bridge statement is byte-identical to FC main erdos_60
+PASS  FC marks erdos_60 `research solved`
+PASS  FC formal_proof link names PALOMAR-2026-12-09-000059
+PASS  Leung's Solution.lean statement equals FC's up to whitespace
+PASS  Leung's Challenge.lean statement equals FC's up to whitespace
+PASS  control M1_c_ge_zero.lean = bridge statement with 'c > 0 ∧' -> 'c ≥ 0 ∧'
+PASS  control M2_no_negation.lean = bridge statement with '¬ (∃ c' -> '(∃ c'
+PASS  control M3_triangles.lean = bridge statement with '≃g cycleGraph 4)' -> '≃g cycleGraph 3)'
+PASS  placeholder control P0 has the unchanged statement
+
+ALL PASS

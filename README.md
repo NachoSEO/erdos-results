@@ -36,6 +36,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #709 | [p709/](p709/) | f(n) ≥ 6, 7, 8, 9, 10 for n ≥ 177, 741, 2886, 9408, 25911 (Hall-deficient progression configurations) |
 | #1086 | [p1086/](p1086/) | g(n) lower bounds: 37 new values for n = 43..79 (integer-lattice witnesses) |
 | #386 | [p386c/](p386c/) | Follow-up: C(n,k) never a product of consecutive primes for 19 ≤ k ≤ 22, n ≤ 10^200 |
+| #60 | [p060-replay/](p060-replay/) | NOT OUR PROOF: Lean replay of Leung's formalisation of the HHKK disproof, bridged to the Formal Conjectures statement |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.

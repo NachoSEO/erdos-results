@@ -1,0 +1,28 @@
+MIT License
+
+Copyright (c) 2026 Nacho Mascort
+
+This license covers only the files written for this repository: lean/ReplayBridge60.lean,
+lean/controls/*.lean, scripts/*, sandbox/* and README.md. It does not cover Mira Leung's Lean
+development (Apache-2.0, fetched at its pinned commit and not included here), Mathlib (Apache-2.0),
+the Formal Conjectures statement quoted in lean/ (google-deepmind/formal-conjectures @ 384a0d0,
+Apache-2.0, The Formal Conjectures Authors), or the
+mathematics of Howe, Huffman, Kohlmeyer and Kruer (hexagon:2611.00751, CC BY 4.0).
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

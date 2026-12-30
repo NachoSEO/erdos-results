@@ -1,0 +1,87 @@
+
+=== lake --wfail build Erdos60 Solution (author modules, warnings are errors)
+Build completed successfully (8949 jobs).
+
+=== compile ReplayBridge60.lean (our bridge) and print axioms
+'Erdos60.erdos_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay60.erdos_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay60.c_ge_zero_variant_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+AXIOMS: PASS (3/3 reports standard)
+
+=== negative control M1_c_ge_zero (must be rejected)
+$WORK/ours/lean/controls/M1_c_ge_zero.lean:23:2: error: Type mismatch
+  Erdos60.erdos_60
+has type
+  ¬∃ c > 0,
+      ∀ᶠ (n : ℕ) in atTop,
+        ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+          extremalNumber n (cycleGraph 4) < G.edgeFinset.card →
+            c * √↑n ≤ ↑{H' | Nonempty (H'.coe ≃g cycleGraph 4)}.ncard
+but is expected to have type
+  ¬∃ c ≥ 0,
+      ∀ᶠ (n : ℕ) in atTop,
+        ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+exit=1
+CONTROL M1_c_ge_zero: PASS (rejected)
+
+=== negative control M2_no_negation (must be rejected)
+$WORK/ours/lean/controls/M2_no_negation.lean:23:2: error: Type mismatch
+  Erdos60.erdos_60
+has type
+  ¬∃ c > 0,
+      ∀ᶠ (n : ℕ) in atTop,
+        ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+          extremalNumber n (cycleGraph 4) < G.edgeFinset.card →
+            c * √↑n ≤ ↑{H' | Nonempty (H'.coe ≃g cycleGraph 4)}.ncard
+but is expected to have type
+  ∃ c > 0,
+    ∀ᶠ (n : ℕ) in atTop,
+      ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+exit=1
+CONTROL M2_no_negation: PASS (rejected)
+
+=== negative control M3_triangles (must be rejected)
+$WORK/ours/lean/controls/M3_triangles.lean:23:2: error: Type mismatch
+  Erdos60.erdos_60
+has type
+  ¬∃ c > 0,
+      ∀ᶠ (n : ℕ) in atTop,
+        ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+          extremalNumber n (cycleGraph 4) < G.edgeFinset.card →
+            c * √↑n ≤ ↑{H' | Nonempty (H'.coe ≃g cycleGraph 4)}.ncard
+but is expected to have type
+  ¬∃ c > 0,
+      ∀ᶠ (n : ℕ) in atTop,
+        ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj],
+exit=1
+CONTROL M3_triangles: PASS (rejected)
+
+=== placeholder control P0 (sorry must show up as sorryAx)
+$WORK/ours/lean/controls/P0_sorry_placeholder.lean:17:8: warning: declaration uses `sorry`
+'Replay60.Control.erdos_60' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit=0
+CONTROL P0: PASS (sorryAx detected)
+
+=== leanchecker: kernel replay of all 17 author modules and of our bridge
+replaying ReplayBridge60
+replaying Solution
+replaying Erdos60.Ws45.Ws45HmyPart4
+replaying Erdos60.Ws45.Ws45HmyPart2
+replaying Erdos60.Ws45.Ws45HmyPart0
+replaying Erdos60.Ws45.Ws45Packing
+replaying Erdos60.Ws45.Ws45Completion
+replaying Erdos60.Ws45.Ws45HmyPart1
+replaying Erdos60.Ws45.Ws45Packing1
+replaying Erdos60.Ws45.Ws45HmyStability
+replaying Erdos60.Ws45.Ws45HmyPart3
+replaying Erdos60.Ws45.Ws45Deficiency2
+replaying Erdos60.Ws45.Ws45Base
+replaying Erdos60.Ws45.Ws45Deficiency
+replaying Erdos60.Ws45.Ws45Deficiency3
+replaying Erdos60.Ws45.Ws45Deficiency1
+replaying Erdos60.Ws45.Ws45DegEst
+replaying Erdos60
+exit=0
+
+ALL LEAN CHECKS PASS

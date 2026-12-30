@@ -1,0 +1,58 @@
+Lean files: 18, lines: 38861
+
+lakefile.toml (must be declarative: packages, requires, lean_libs only):
+  | name = "Erdos60"
+  | version = "0.1.0"
+  | defaultTargets = ["Erdos60", "Challenge", "Solution"]
+  | 
+  | [[require]]
+  | name = "mathlib"
+  | git = "https://github.com/leanprover-community/mathlib4.git"
+  | rev = "v4.35.0-rc2"
+  | 
+  | [[lean_lib]]
+  | name = "Erdos60"
+  | 
+  | [[lean_lib]]
+  | name = "Challenge"
+  | roots = ["Challenge"]
+  | 
+  | [[lean_lib]]
+  | name = "Solution"
+  | roots = ["Solution"]
+  no lakefile.lean
+
+pattern                      hits (file:line)
+run_cmd/run_tac/run_elab     none
+#eval/#exit/other # cmds     none
+initialize                   none
+IO                           none
+extern/implemented_by        none
+unsafe/partial               none
+macro/elab/syntax decls      none
+notation decls               none
+import Lean (meta code)      none
+axiom/opaque/constant        none
+sorry/admit                  Challenge.lean:38 
+native_decide/ofReduceBool   none
+skipKernelTC/debug opts      none
+set_option                   Erdos60/Ws45/Ws45HmyStability.lean:237 
+attribute commands           Erdos60/Ws45/Ws45Base.lean:2157 
+
+set_option lines:
+  Erdos60/Ws45/Ws45HmyStability.lean:237:set_option maxHeartbeats 800000 in
+attribute lines:
+  Erdos60/Ws45/Ws45Base.lean:2157:attribute [instance] ExtremizerAt.dec
+imports outside this project and Mathlib:
+  (end)
+
+Non-Lean files (not executed by this replay):
+  README.md
+  comparator.json
+  formalization.yaml
+  lake-manifest.json
+  lakefile.toml
+  lean-toolchain
+  scripts/check-lean-sources.py
+  scripts/validate-formalization.rb
+  scripts/verify-comparator.sh

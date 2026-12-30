@@ -1,0 +1,15 @@
+SAME  Mathlib/Combinatorics/SimpleGraph/Extremal/Basic.lean  ::  noncomputable def extremalNumber (n : ℕ) {W : Type*} (H : SimpleGraph W) : ℕ :=
+SAME  Mathlib/Combinatorics/SimpleGraph/CycleGraph.lean  ::  def cycleGraph : (n : ℕ) → SimpleGraph (Fin n)
+SAME  Mathlib/Combinatorics/SimpleGraph/Copy.lean  ::  structure Copy (H : SimpleGraph W) (G : SimpleGraph V) where
+SAME  Mathlib/Combinatorics/SimpleGraph/Copy.lean  ::  abbrev IsContained (H : SimpleGraph W) (G : SimpleGraph V) := Nonempty (Copy H G)
+SAME  Mathlib/Combinatorics/SimpleGraph/Copy.lean  ::  abbrev Free (H : SimpleGraph W) (G : SimpleGraph V) := ¬H ⊑ G
+SAME  Mathlib/Combinatorics/SimpleGraph/Subgraph.lean  ::  structure Subgraph {V : Type u} (G : SimpleGraph V) where
+SAME  Mathlib/Combinatorics/SimpleGraph/Subgraph.lean  ::  protected def coe (G' : Subgraph G) : SimpleGraph G'.verts where
+SAME  Mathlib/Combinatorics/SimpleGraph/Finite.lean  ::  def edgeFinset : Finset (Sym2 V) :=
+SAME  Mathlib/Combinatorics/SimpleGraph/Maps.lean  ::  abbrev Iso :=
+SAME  Mathlib/Data/Set/Card.lean  ::  noncomputable def encard (s : Set α) : ℕ∞ := ENat.card s
+SAME  Mathlib/Data/Set/Card.lean  ::  noncomputable def ncard (s : Set α) : ℕ := ENat.toNat s.encard
+SAME  Mathlib/Analysis/Real/Sqrt.lean  ::  noncomputable def sqrt : ℝ≥0 ≃o ℝ≥0 :=
+SAME  Mathlib/Analysis/Real/Sqrt.lean  ::  @[irreducible] noncomputable def sqrt (x : ℝ) : ℝ :=
+
+13/13 declarations have identical source text in mathlib4@0653561 and mathlib4@fc4f59e.

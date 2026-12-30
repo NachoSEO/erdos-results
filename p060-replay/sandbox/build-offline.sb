@@ -1,0 +1,21 @@
+(version 1)
+;; macOS sandbox-exec profile for the Erdős #60 replay. Parameters (pass with -D):
+;;   WORK        the build folder (the only place the build may write or read in the user's home)
+;;   TOOLCHAINS  the elan toolchains folder (read-only)
+;;   USERHOME    the user's home folder (reads of file contents denied, except the two above)
+(allow default)
+;; writes: only the build folder and terminal/null devices
+(deny file-write*)
+(allow file-write*
+  (subpath (param "WORK"))
+  (literal "/dev/null") (literal "/dev/zero") (literal "/dev/tty")
+  (regex #"^/dev/fd/") (regex #"^/dev/ttys"))
+;; reads: no file contents in the user's home (ssh keys, gh tokens, git credentials, other projects)
+(deny file-read-data (subpath (param "USERHOME")))
+(allow file-read-data (subpath (param "WORK")) (subpath (param "TOOLCHAINS")))
+;; no keychain services
+(deny mach-lookup (global-name "com.apple.SecurityServer") (global-name "com.apple.security.agent")
+  (global-name "com.apple.secd"))
+;; build: no network at all (local unix sockets only)
+(deny network*)
+(allow network* (local unix))
