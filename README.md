@@ -31,6 +31,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #1204 | explicit admissible k-sets with S(k) below every public bound, 269 ≤ k ≤ 371 | [p1204/](p1204/) |
 | #1094 | no exceptions to lpf C(n,k) ≤ max(n/k,k) beyond the 14 known pairs, all k, n ≤ 10^10 | [p1094/](p1094/) |
 | #60 (2) | h(28) = h(29) = 3 exhaustive; h(34) = 3 conditional on the Afzaly–McKay list L(33,96) | [p060b/](p060b/) |
+| #1189 | [p1189/](p1189/) | m(k) ≥ c(k+3) for all k ≥ 31: explicit certificate (explicit q=3 instance of jrusakie's lemma) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.
