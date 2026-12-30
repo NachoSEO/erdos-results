@@ -1,0 +1,21 @@
+# Erdos #709 progression configuration, type (k,N)=(3,17): 17 progressions beta+j*delta, 0<=j<3
+# layers [6, 4, 6], 16 points; format: one "beta delta" per line
+# found by control: our search recovers the known threshold 17 for k=3 (simulated annealing, k=3 N=17 seed 1)
+k=3
+10080 1463
+-2382 13925
+26664 -8203
+11454 89
+-2382 14612
+11454 7694
+12828 -1285
+26664 -7516
+12828 -598
+26664 -14434
+25290 -13747
+12828 6320
+25290 -6142
+25290 -6829
+10080 8381
+11454 776
+11454 7007
