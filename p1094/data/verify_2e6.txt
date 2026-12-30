@@ -1,0 +1,19 @@
+# verify: Erdos #1094 census, n in [1, 2000000]
+divisor visits 29326292 ; case-A pairs 23014210 ; case-B pairs 13610104
+bucket 0 FA 1642245 89bc61786a82601c FB 32878 2e97d475bcf2c61c F13 196190 252914e8fcfb393e
+total FA 1642245 89bc61786a82601c FB 32878 2e97d475bcf2c61c F13 196190 252914e8fcfb393e
+exceptions 14
+exception 13 4
+exception 14 4
+exception 7 3
+exception 46 10
+exception 94 10
+exception 74 10
+exception 47 10
+exception 95 10
+exception 241 16
+exception 23 5
+exception 284 28
+exception 44 8
+exception 47 11
+exception 62 6

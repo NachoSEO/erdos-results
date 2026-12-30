@@ -1,0 +1,1 @@
+nice -n 5 ./src/verify 10000000000 > data/verify_1e10.txt  1778,68s user 5,82s system 95% cpu 31:16,93 total

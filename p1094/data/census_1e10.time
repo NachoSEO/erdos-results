@@ -1,0 +1,1 @@
+nice -n 5 ./src/census 10000000000 > data/census_1e10.txt  657,19s user 1,85s system 96% cpu 11:22,02 total

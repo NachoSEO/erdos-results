@@ -1,0 +1,1 @@
+nice -n 5 ./src/brute 2000000 > data/brute_2e6.txt  172,67s user 0,57s system 95% cpu 3:01,46 total
