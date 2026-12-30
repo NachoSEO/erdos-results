@@ -34,6 +34,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #1189 | [p1189/](p1189/) | m(k) ≥ c(k+3) for all k ≥ 31: explicit certificate (explicit q=3 instance of jrusakie's lemma) |
 | #604 | [p604/](p604/) | 14 locally k-distance lattice sets beating published ones; f(n) bound improved at 28 values of n |
 | #709 | [p709/](p709/) | f(n) ≥ 6, 7, 8, 9, 10 for n ≥ 177, 741, 2886, 9408, 25911 (Hall-deficient progression configurations) |
+| #1086 | [p1086/](p1086/) | g(n) lower bounds: 37 new values for n = 43..79 (integer-lattice witnesses) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.

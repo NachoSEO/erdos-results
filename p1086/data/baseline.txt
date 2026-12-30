@@ -1,0 +1,115 @@
+n=17 grid=0 hex=168(a=3,b=4,c=-3,d=2,D=2)
+n=18 grid=190(3x6,D=2) hex=196(a=3,b=4,c=-2,d=3,D=2)
+n=19 grid=0 hex=228(a=4,b=4,c=-2,d=2,D=2)
+n=20 grid=250(4x5,D=2) hex=250(a=3,b=4,c=-3,d=4,D=2)
+n=21 grid=272(3x7,D=2) hex=286(a=4,b=4,c=-3,d=2,D=2)
+n=22 grid=220(2x11,D=1) hex=318(a=4,b=4,c=-4,d=2,D=2)
+n=23 grid=0 hex=352(a=4,b=4,c=-3,d=3,D=2)
+n=24 grid=380(4x6,D=2) hex=392(a=4,b=5,c=-2,d=3,D=2)
+n=25 grid=424(5x5,D=2) hex=424(a=4,b=4,c=-4,d=4,D=2)
+n=26 grid=312(2x13,D=1) hex=468(a=4,b=5,c=-3,d=3,D=2)
+n=27 grid=476(3x9,D=2) hex=510(a=5,b=5,c=-3,d=2,D=2)
+n=28 grid=538(4x7,D=2) hex=552(a=4,b=5,c=-3,d=4,D=2)
+n=29 grid=0 hex=604(a=4,b=6,c=-2,d=4,D=2)
+n=30 grid=638(5x6,D=2) hex=648(a=5,b=5,c=-3,d=3,D=2)
+n=31 grid=0 hex=696(a=4,b=6,c=-3,d=4,D=2)
+n=32 grid=720(4x8,D=2) hex=746(a=5,b=5,c=-4,d=3,D=2)
+n=33 grid=736(3x11,D=2) hex=802(a=5,b=6,c=-3,d=3,D=2)
+n=34 grid=544(2x17,D=1) hex=856(a=4,b=7,c=-2,d=5,D=2)
+n=35 grid=900(5x7,D=2) hex=908(a=5,b=6,c=-4,d=3,D=2)
+n=36 grid=952(6x6,D=2) hex=974(a=5,b=6,c=-3,d=4,D=2)
+n=37 grid=0 hex=1032(a=6,b=6,c=-3,d=3,D=2)
+n=38 grid=684(2x19,D=1) hex=1090(a=5,b=6,c=-4,d=4,D=2)
+n=39 grid=1052(3x13,D=2) hex=1158(a=5,b=7,c=-3,d=4,D=2)
+n=40 grid=1202(5x8,D=2) hex=1226(a=6,b=6,c=-4,d=3,D=2)
+n=41 grid=0 hex=1284(a=5,b=7,c=-4,d=4,D=2)
+n=42 grid=1338(6x7,D=2) hex=1360(a=5,b=7,c=-3,d=5,D=2)
+n=43 grid=0 hex=1436(a=6,b=6,c=-4,d=4,D=2)
+n=44 grid=1434(4x11,D=2) hex=1508(a=6,b=7,c=-3,d=4,D=2)
+n=45 grid=1552(5x9,D=2) hex=1578(a=5,b=8,c=-3,d=5,D=2)
+n=46 grid=1012(2x23,D=1) hex=1650(a=7,b=7,c=-5,d=2,D=2)
+n=47 grid=0 hex=1738(a=6,b=7,c=-4,d=4,D=2)
+n=48 grid=1784(6x8,D=2) hex=1818(a=7,b=7,c=-4,d=3,D=2)
+n=49 grid=1872(7x7,D=2) hex=1888(a=6,b=7,c=-5,d=4,D=2)
+n=50 grid=1934(5x10,D=2) hex=1984(a=6,b=8,c=-4,d=4,D=2)
+n=51 grid=1852(3x17,D=2) hex=2072(a=6,b=8,c=-3,d=5,D=2)
+n=52 grid=2042(4x13,D=2) hex=2160(a=7,b=7,c=-4,d=4,D=2)
+n=53 grid=0 hex=2230(a=7,b=7,c=-6,d=3,D=2)
+n=54 grid=2298(6x9,D=2) hex=2334(a=6,b=8,c=-4,d=5,D=2)
+n=55 grid=2372(5x11,D=2) hex=2426(a=7,b=7,c=-5,d=4,D=2)
+n=56 grid=2490(7x8,D=2) hex=2530(a=7,b=8,c=-4,d=4,D=2)
+n=57 grid=2336(3x19,D=2) hex=2626(a=6,b=8,c=-4,d=6,D=4)
+n=58 grid=1624(2x29,D=1) hex=2714(a=6,b=9,c=-3,d=6,D=4)
+n=59 grid=0 hex=2834(a=6,b=8,c=-5,d=6,D=4)
+n=60 grid=2908(6x10,D=4) hex=2950(a=8,b=8,c=-5,d=3,D=4)
+n=61 grid=0 hex=3090(a=8,b=8,c=-4,d=4,D=4)
+n=62 grid=1860(2x31,D=1) hex=3167(a=6,b=8,c=-6,d=7,D=4)
+n=63 grid=3284(7x9,D=4) hex=3288(a=7,b=8,c=-5,d=5,D=4)
+n=64 grid=3352(8x8,D=4) hex=3400(a=6,b=9,c=-4,d=7,D=4)
+n=65 grid=3368(5x13,D=2) hex=3556(a=8,b=8,c=-5,d=4,D=4)
+n=66 grid=3598(6x11,D=4) hex=3650(a=7,b=8,c=-5,d=6,D=4)
+n=67 grid=0 hex=3764(a=7,b=9,c=-5,d=5,D=4)
+n=68 grid=3578(4x17,D=2) hex=3930(a=8,b=8,c=-6,d=4,D=4)
+n=69 grid=3472(3x23,D=2) hex=4062(a=8,b=8,c=-5,d=5,D=4)
+n=70 grid=4142(7x10,D=4) hex=4202(a=8,b=9,c=-4,d=5,D=4)
+n=71 grid=0 hex=4313(a=8,b=8,c=-8,d=4,D=4)
+n=72 grid=4406(8x9,D=4) hex=4460(a=8,b=8,c=-6,d=5,D=4)
+n=73 grid=0 hex=4560(a=9,b=9,c=-6,d=3,D=4)
+n=74 grid=2664(2x37,D=1) hex=4744(a=8,b=9,c=-5,d=5,D=4)
+n=75 grid=4604(5x15,D=4) hex=4888(a=9,b=9,c=-5,d=4,D=4)
+n=76 grid=4506(4x19,D=2) hex=5008(a=7,b=9,c=-6,d=7,D=6)
+n=77 grid=5112(7x11,D=4) hex=5172(a=8,b=8,c=-7,d=6,D=6)
+n=78 grid=5186(6x13,D=4) hex=5330(a=7,b=9,c=-6,d=8,D=6)
+n=79 grid=0 hex=5492(a=7,b=9,c=-7,d=8,D=6)
+n=80 grid=5656(8x10,D=6) hex=5656(a=7,b=9,c=-7,d=9,D=6)
+greedy start m=30 count=649 D=2
+greedy n=31 count=697 D=2
+greedy n=32 count=748 D=2
+greedy n=33 count=799 D=2
+greedy n=34 count=854 D=2
+greedy n=35 count=912 D=2
+greedy n=36 count=969 D=2
+greedy n=37 count=1029 D=2
+greedy n=38 count=1090 D=2
+greedy n=39 count=1156 D=2
+greedy n=40 count=1220 D=2
+greedy n=41 count=1286 D=2
+greedy n=42 count=1352 D=2
+greedy n=43 count=1420 D=2
+greedy n=44 count=1491 D=2
+greedy n=45 count=1564 D=2
+greedy n=46 count=1639 D=2
+greedy n=47 count=1718 D=2
+greedy n=48 count=1797 D=2
+greedy n=49 count=1878 D=2
+greedy n=50 count=1957 D=2
+greedy n=51 count=2041 D=2
+greedy n=52 count=2126 D=2
+greedy n=53 count=2213 D=2
+greedy n=54 count=2303 D=2
+greedy n=55 count=2395 D=2
+greedy n=56 count=2490 D=2
+greedy n=57 count=2586 D=2
+greedy n=58 count=2684 D=2
+greedy n=59 count=2781 D=2
+greedy n=60 count=2880 D=2
+greedy n=61 count=2981 D=2
+greedy n=62 count=3086 D=2
+greedy n=63 count=3192 D=2
+greedy n=64 count=3296 D=2
+greedy n=65 count=3404 D=2
+greedy n=66 count=3515 D=2
+greedy n=67 count=3627 D=2
+greedy n=68 count=3741 D=2
+greedy n=69 count=3857 D=2
+greedy n=70 count=3973 D=2
+greedy n=71 count=4092 D=2
+greedy n=72 count=4214 D=2
+greedy n=73 count=4337 D=2
+greedy n=74 count=4466 D=2
+greedy n=75 count=4592 D=2
+greedy n=76 count=4720 D=2
+greedy n=77 count=4855 D=4
+greedy n=78 count=5010 D=4
+greedy n=79 count=5160 D=4
+greedy n=80 count=5314 D=4
