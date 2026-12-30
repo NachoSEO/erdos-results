@@ -1,0 +1,7 @@
+'Erdos1199.erdos_1199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1199Proof.erdos_1199_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.ne_variant_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.swapped_variant_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]

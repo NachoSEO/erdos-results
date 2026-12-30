@@ -1,0 +1,5 @@
+[Erdos1199] exit=139
+leanchecker found a problem in ReplayBridge1199
+replaying ReplayBridge1199
+uncaught exception: failed to read file '$WORK/fcpin/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Set/SMulAntidiagonal.olean'
+[Erdos1199 Erdos1199.Proof Solution ReplayBridge1199] exit=1

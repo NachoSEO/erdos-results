@@ -1,0 +1,59 @@
+
+=== lake --wfail build Erdos1199 Solution (author modules, warnings are errors)
+Build completed successfully (8935 jobs).
+
+=== compile ReplayBridge1199.lean (our bridge) and print axioms
+'Erdos1199.erdos_1199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1199Proof.erdos_1199_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.ne_variant_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.swapped_variant_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+AXIOMS: PASS (7/7 reports use only propext, Classical.choice, Quot.sound; both main statements use exactly these)
+
+=== negative control M1_three_colours (must be rejected)
+$WORK/ours/lean/controls/M1_three_colours.lean:16:2: error: Type mismatch
+  Erdos1199.erdos_1199
+has type
+  ∀ (color : ℕ → Fin 2), ∃ A, A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n = color m
+but is expected to have type
+  ∀ (color : ℕ → Fin 3), ∃ A, A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n = color m
+exit=1
+CONTROL M1_three_colours: PASS (rejected)
+
+=== negative control M2_distinct_colours (must be rejected)
+$WORK/ours/lean/controls/M2_distinct_colours.lean:16:2: error: Type mismatch
+  Erdos1199.erdos_1199
+has type
+  ∀ (color : ℕ → Fin 2), ∃ A, A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n = color m
+but is expected to have type
+  ∀ (color : ℕ → Fin 2), ∃ A, A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n ≠ color m
+exit=1
+CONTROL M2_distinct_colours: PASS (rejected)
+
+=== negative control M3_swapped_quantifiers (must be rejected)
+$WORK/ours/lean/controls/M3_swapped_quantifiers.lean:16:2: error: Type mismatch
+  Erdos1199.erdos_1199
+has type
+  ∀ (color : ℕ → Fin 2), ∃ A, A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n = color m
+but is expected to have type
+  ∃ A, ∀ (color : ℕ → Fin 2), A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n = color m
+exit=1
+CONTROL M3_swapped_quantifiers: PASS (rejected)
+
+=== placeholder control P0 (sorry must show up as sorryAx)
+$WORK/ours/lean/controls/P0_sorry_placeholder.lean:13:8: warning: declaration uses `sorry`
+'Replay1199.Control.erdos_1199' depends on axioms: [sorryAx]
+exit=0
+CONTROL P0: PASS (sorryAx detected)
+
+=== leanchecker: kernel replay of the author modules and of our bridge
+replaying ReplayBridge1199
+replaying Solution
+replaying Erdos1199
+replaying Erdos1199.Proof
+exit=0
+
+ALL LEAN CHECKS PASS

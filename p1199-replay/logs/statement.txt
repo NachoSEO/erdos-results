@@ -1,0 +1,15 @@
+FC 1199.lean @ 384a0d0 sha256 8af1b85f00217832f1bd540c0b12300876b11492dcf048ca359ee2d21ea9ac95
+PASS  bridge statement is byte-identical to FC main erdos_1199
+PASS  FC marks erdos_1199 `research solved`
+PASS  FC formal_proof link of erdos_1199 names PALOMAR-2026-12-09-000064
+PASS  FC and the bridge both `open Pointwise` (A+A is Mathlib's pointwise sumset)
+PASS  Leung's Solution.lean statement is byte-identical to FC's
+PASS  Leung's Challenge.lean statement is byte-identical to FC's
+PASS  control M1_three_colours.lean = bridge statement with '(color : ℕ → Fin 2)' -> '(color : ℕ → Fin 3)'
+PASS  control M2_distinct_colours.lean = bridge statement with 'color n = color m' -> 'color n ≠ color m'
+PASS  control M3_swapped_quantifiers.lean = bridge statement with '∀ (color : ℕ → Fin 2), ∃ (A : Set ℕ),' -> '∃ (A : Set ℕ), ∀ (color : ℕ → Fin 2),'
+PASS  bridge lemma ne_variant_is_false states the negation of control M2_distinct_colours.lean
+PASS  bridge lemma swapped_variant_is_false states the negation of control M3_swapped_quantifiers.lean
+PASS  placeholder control P0 has the unchanged statement
+
+ALL PASS

@@ -1,0 +1,2 @@
+$WORK/ours-fcpin/lean/controls/P0_sorry_placeholder.lean:13:8: warning: declaration uses `sorry`
+'Replay1199.Control.erdos_1199' depends on axioms: [sorryAx]

@@ -1,0 +1,6 @@
+⚠ [8931/8937] Built Challenge (6.0s)
+warning: Challenge.lean:32:8: declaration uses `sorry`
+✔ [8933/8937] Built Erdos1199.Proof (7.6s)
+✔ [8934/8937] Built Erdos1199 (2.3s)
+✔ [8936/8937] Built Solution (2.3s)
+Build completed successfully (8937 jobs).

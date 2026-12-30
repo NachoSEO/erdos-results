@@ -1,0 +1,74 @@
+
+=== lake --wfail build Erdos1199 Solution (author modules, warnings are errors)
+Build completed successfully (18257 jobs).
+
+=== compile ReplayBridge1199.lean (our bridge) and print axioms
+'Erdos1199.erdos_1199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1199Proof.erdos_1199_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.ne_variant_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.swapped_variant_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+AXIOMS: PASS (7/7 reports use only propext, Classical.choice, Quot.sound; both main statements use exactly these)
+
+=== negative control M1_three_colours (must be rejected)
+$WORK/ours-fcpin/lean/controls/M1_three_colours.lean:16:2: error: Type mismatch
+  Erdos1199.erdos_1199
+has type
+  ∀ (color : ℕ → Fin 2), ∃ A, A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n = color m
+but is expected to have type
+  ∀ (color : ℕ → Fin 3), ∃ A, A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n = color m
+exit=1
+CONTROL M1_three_colours: PASS (rejected)
+
+=== negative control M2_distinct_colours (must be rejected)
+$WORK/ours-fcpin/lean/controls/M2_distinct_colours.lean:16:2: error: Type mismatch
+  Erdos1199.erdos_1199
+has type
+  ∀ (color : ℕ → Fin 2), ∃ A, A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n = color m
+but is expected to have type
+  ∀ (color : ℕ → Fin 2), ∃ A, A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n ≠ color m
+exit=1
+CONTROL M2_distinct_colours: PASS (rejected)
+
+=== negative control M3_swapped_quantifiers (must be rejected)
+$WORK/ours-fcpin/lean/controls/M3_swapped_quantifiers.lean:16:2: error: Type mismatch
+  Erdos1199.erdos_1199
+has type
+  ∀ (color : ℕ → Fin 2), ∃ A, A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n = color m
+but is expected to have type
+  ∃ A, ∀ (color : ℕ → Fin 2), A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n = color m
+exit=1
+CONTROL M3_swapped_quantifiers: PASS (rejected)
+
+=== placeholder control P0 (sorry must show up as sorryAx)
+$WORK/ours-fcpin/lean/controls/P0_sorry_placeholder.lean:13:8: warning: declaration uses `sorry`
+'Replay1199.Control.erdos_1199' depends on axioms: [sorryAx]
+exit=0
+CONTROL P0: PASS (sorryAx detected)
+
+=== leanchecker: kernel replay, one module per call, stack 65520 KB
+stack limit: 65520 KB
+replaying Erdos1199.Proof
+exit=0
+LEANCHECKER Erdos1199.Proof: PASS (one module, exit 0)
+replaying Solution
+exit=0
+LEANCHECKER Solution: PASS (one module, exit 0)
+replaying ReplayBridge1199
+exit=0
+LEANCHECKER ReplayBridge1199: PASS (one module, exit 0)
+LEANCHECKER Erdos1199: PASS (import-only: the file is exactly 'module' and 'public import Erdos1199.Proof', so it declares nothing; Erdos1199.Proof is checked above)
+
+=== for the record, not a pass condition: leanchecker -v Erdos1199 (several modules in one call; 139 = segfault)
+exit=139
+
+=== for the record, not a pass condition: leanchecker -v Erdos1199 Erdos1199.Proof Solution ReplayBridge1199 (several modules in one call; 139 = segfault)
+leanchecker found a problem in ReplayBridge1199
+replaying ReplayBridge1199
+uncaught exception: failed to read file '$WORK/fcpin/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Set/SMulAntidiagonal.olean'
+exit=1
+
+ALL LEAN CHECKS PASS

@@ -1,0 +1,6 @@
+formal-conjectures @ 384a0d0e79b08027ae992a3feda8fa75c794806a: 314 Lean files scanned (FormalConjecturesForMathlib, FormalConjecturesUtil)
+instances of Add/HAdd/Membership/Mul on Set                none
+attribute [instance] on Set.add/Set.mul                    none
+notation/macro/syntax for ℕ, +, ∈ or Fin               none
+redefinitions of Set.Infinite/Set.Finite/Fin               none
+FC UTIL SCAN: PASS (no hit)

@@ -1,0 +1,53 @@
+KNOWN DIFF  mathlib:Mathlib/Data/Set/Defs.lean  ::  def Set (α : Type u) := α → Prop  (6 lines)
+  --- replay pin:
+Although `Set` is defined as `α → Prop`, this is an implementation detail which should not be
+relied on. Instead, `Set.ofPred` (also written `{x | p x}`) and membership of a set (`∈`) should be
+used to convert between sets and predicates.
+-/
+@[use_set_notation_for_order]
+def Set (α : Type u) := α → Prop
+  --- FC pin:
+To build a set (an element of `Set α`) out of a predicate `p : α → Prop`, use the set builder
+notation `{a | p a}`. To get a predicate `α → Prop` from a set `s : Set α`, use the `∈` notation,
+as in `a ∈ s` or `(· ∈ s)`. -/
+@[use_set_notation_for_order]
+structure Set (α : Type u) where
+  /-- Turn a predicate `p : α → Prop` into a set, also written as `{x | p x}` -/
+  ofPred ::
+  /-- Membership in a set. Use the `∈` notation instead. -/
+  protected Mem : α → Prop
+
+KNOWN DIFF  mathlib:Mathlib/Data/Set/Defs.lean  ::  protected def Mem (s : Set α) (a : α) : Prop :=  (4 lines)
+  --- replay pin:
+/-- Membership in a set -/
+@[implicit_reducible]
+protected def Mem (s : Set α) (a : α) : Prop :=
+  s a
+  --- FC pin:
+To build a set (an element of `Set α`) out of a predicate `p : α → Prop`, use the set builder
+notation `{a | p a}`. To get a predicate `α → Prop` from a set `s : Set α`, use the `∈` notation,
+as in `a ∈ s` or `(· ∈ s)`. -/
+@[use_set_notation_for_order]
+structure Set (α : Type u) where
+  /-- Turn a predicate `p : α → Prop` into a set, also written as `{x | p x}` -/
+  ofPred ::
+  /-- Membership in a set. Use the `∈` notation instead. -/
+  protected Mem : α → Prop
+
+SAME  mathlib:Mathlib/Data/Set/Defs.lean  ::  instance : Membership α (Set α) :=  (2 lines)
+SAME  mathlib:Mathlib/Data/Set/CoeSort.lean  ::  @[coe, reducible] def Elem (s : Set α) : Type u := {x // x ∈ s}  (6 lines)
+SAME  mathlib:Mathlib/Data/Set/CoeSort.lean  ::  instance : CoeSort (Set α) (Type u) := ⟨Elem⟩  (2 lines)
+SAME  mathlib:Mathlib/Data/Set/Operations.lean  ::  def image2 (f : α → β → γ) (s : Set α) (t : Set β) : Set γ := {c | ∃ a ∈ s, ∃ b ∈ t, f a b = c}  (3 lines)
+SAME  mathlib:Mathlib/Algebra/Group/Pointwise/Set/Basic.lean  ::  protected def mul : Mul (Set α) :=  (7 lines)
+SAME  mathlib:Mathlib/Algebra/Group/Pointwise/Set/Basic.lean  ::  scoped[Pointwise] attribute [instance] Set.mul Set.add  (1 lines)
+SAME  mathlib:Mathlib/Basic/Finite/Defs.lean  ::  class inductive Finite (α : Sort*) : Prop  (7 lines)
+SAME  mathlib:Mathlib/Basic/Finite/Defs.lean  ::  protected def Finite (s : Set α) : Prop := Finite s  (3 lines)
+SAME  mathlib:Mathlib/Basic/Finite/Defs.lean  ::  protected def Infinite (s : Set α) : Prop :=  (3 lines)
+SAME  mathlib:Mathlib/Logic/Equiv/Defs.lean  ::  structure Equiv (α β : Sort*) where  (12 lines)
+SAME  lean4:src/Init/Prelude.lean  ::  structure Fin (n : Nat) where  (17 lines)
+SAME  lean4:src/Init/Prelude.lean  ::  protected def Nat.add : (@& Nat) → (@& Nat) → Nat  (9 lines)
+SAME  lean4:src/Init/Prelude.lean  ::  instance instAddNat : Add Nat where  (2 lines)
+
+13/15 declarations have identical source text in mathlib4@0653561 vs mathlib4@fc4f59e and lean4@v4.35.0-rc2 vs lean4@v4.36.0.
+Known difference (Set): mathlib4 #41506 (ba9c63d, 13 Oct 2026, between the two pins) made `Set α` a one-field structure (constructor `Set.ofPred`, field `Set.Mem`) instead of the function type `α → Prop`. In both pins `{x | p x}` elaborates to `Set.ofPred fun x ↦ p x`, `a ∈ s` is `Set.Mem`, `a ∈ {x | p x}` reduces to `p a` by rfl, and sets are equal when they have the same members (`Set.ext`). So `Set α` still corresponds one to one to predicates on α, and the statement means the same in both pins; the Lean terms differ.
+Unexplained differences: 0.

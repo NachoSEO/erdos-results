@@ -1,0 +1,13 @@
+Challenge.lean: OK
+comparator.json: OK
+Erdos1199.lean: OK
+Erdos1199/Proof.lean: OK
+formalization.yaml: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+README.md: OK
+scripts/check-lean-sources.py: OK
+scripts/validate-formalization.rb: OK
+scripts/verify-comparator.sh: OK
+Solution.lean: OK

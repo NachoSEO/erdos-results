@@ -1,0 +1,65 @@
+Lean files: 4, lines: 1324
+
+lakefile.toml (must be declarative: packages, requires, lean_libs only):
+  | name = "erdos-1199"
+  | version = "0.1.0"
+  | keywords = ["math"]
+  | defaultTargets = ["Erdos1199", "Challenge", "Solution"]
+  | 
+  | [leanOptions]
+  | pp.unicode.fun = true
+  | relaxedAutoImplicit = false
+  | maxSynthPendingDepth = 3
+  | 
+  | [[require]]
+  | name = "mathlib"
+  | scope = "leanprover-community"
+  | rev = "v4.35.0-rc2"
+  | 
+  | [[lean_lib]]
+  | name = "Challenge"
+  | 
+  | [[lean_lib]]
+  | name = "Erdos1199"
+  | 
+  | [[lean_lib]]
+  | name = "Solution"
+  no lakefile.lean
+
+pattern                        hits (file:line)
+run_cmd/run_tac/run_elab       none
+#eval/#exit/other # cmds       none
+initialize                     none
+IO                             none
+extern/implemented_by          none
+unsafe/partial                 none
+macro/elab/syntax decls        none
+notation decls                 none
+import Lean (meta code)        none
+axiom/opaque/constant          none
+sorry/admit                    Challenge.lean:35 
+native_decide/ofReduceBool     none
+skipKernelTC/debug opts        none
+set_option                     none
+attribute commands             none
+meta decls (module system)     none
+init/csimp/export attrs        none
+Lean.Elab/Meta/Environment     none
+
+set_option lines:
+attribute lines:
+imports outside this project and Mathlib:
+  (end)
+
+Non-Lean files (not executed by this replay):
+  README.md
+  comparator.json
+  formalization.yaml
+  lake-manifest.json
+  lakefile.toml
+  lean-toolchain
+  scripts/check-lean-sources.py
+  scripts/validate-formalization.rb
+  scripts/verify-comparator.sh
+
+AUDIT: PASS (no forbidden pattern; sorry only in Challenge.lean)

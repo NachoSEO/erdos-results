@@ -1,0 +1,314 @@
+
+##### 1. fetch Leung's sources at the pinned commit (sparse: erdos-1199 only)  [2026-12-30T19:17:52Z]
+commit fe89b6601e7a779f9a0a9832644ef2b1dbdcad17, erdos-1199 tree 3048b5431d93ead1eff6c35c90175bbdc27f90c9: OK
+13 files match logs/source-sha256.txt
+
+##### 2. static audit (no code run), and the audit's own negative control  [2026-12-30T19:17:54Z]
+Lean files: 4, lines: 1324
+
+lakefile.toml (must be declarative: packages, requires, lean_libs only):
+  | name = "erdos-1199"
+  | version = "0.1.0"
+  | keywords = ["math"]
+  | defaultTargets = ["Erdos1199", "Challenge", "Solution"]
+  | 
+  | [leanOptions]
+  | pp.unicode.fun = true
+  | relaxedAutoImplicit = false
+  | maxSynthPendingDepth = 3
+  | 
+  | [[require]]
+  | name = "mathlib"
+  | scope = "leanprover-community"
+  | rev = "v4.35.0-rc2"
+  | 
+  | [[lean_lib]]
+  | name = "Challenge"
+  | 
+  | [[lean_lib]]
+  | name = "Erdos1199"
+  | 
+  | [[lean_lib]]
+  | name = "Solution"
+  no lakefile.lean
+
+pattern                        hits (file:line)
+run_cmd/run_tac/run_elab       none
+#eval/#exit/other # cmds       none
+initialize                     none
+IO                             none
+extern/implemented_by          none
+unsafe/partial                 none
+macro/elab/syntax decls        none
+notation decls                 none
+import Lean (meta code)        none
+axiom/opaque/constant          none
+sorry/admit                    Challenge.lean:35 
+native_decide/ofReduceBool     none
+skipKernelTC/debug opts        none
+set_option                     none
+attribute commands             none
+meta decls (module system)     none
+init/csimp/export attrs        none
+Lean.Elab/Meta/Environment     none
+
+set_option lines:
+attribute lines:
+imports outside this project and Mathlib:
+  (end)
+
+Non-Lean files (not executed by this replay):
+  README.md
+  comparator.json
+  formalization.yaml
+  lake-manifest.json
+  lakefile.toml
+  lean-toolchain
+  scripts/check-lean-sources.py
+  scripts/validate-formalization.rb
+  scripts/verify-comparator.sh
+
+AUDIT: PASS (no forbidden pattern; sorry only in Challenge.lean)
+AUDIT SELF-TEST: PASS
+
+##### 3. statement checks against Formal Conjectures @ 384a0d0  [2026-12-30T19:17:55Z]
+FC 1199.lean @ 384a0d0 sha256 8af1b85f00217832f1bd540c0b12300876b11492dcf048ca359ee2d21ea9ac95
+PASS  bridge statement is byte-identical to FC main erdos_1199
+PASS  FC marks erdos_1199 `research solved`
+PASS  FC formal_proof link of erdos_1199 names PALOMAR-2026-12-09-000064
+PASS  FC and the bridge both `open Pointwise` (A+A is Mathlib's pointwise sumset)
+PASS  Leung's Solution.lean statement is byte-identical to FC's
+PASS  Leung's Challenge.lean statement is byte-identical to FC's
+PASS  control M1_three_colours.lean = bridge statement with '(color : ℕ → Fin 2)' -> '(color : ℕ → Fin 3)'
+PASS  control M2_distinct_colours.lean = bridge statement with 'color n = color m' -> 'color n ≠ color m'
+PASS  control M3_swapped_quantifiers.lean = bridge statement with '∀ (color : ℕ → Fin 2), ∃ (A : Set ℕ),' -> '∃ (A : Set ℕ), ∀ (color : ℕ → Fin 2),'
+PASS  bridge lemma ne_variant_is_false states the negation of control M2_distinct_colours.lean
+PASS  bridge lemma swapped_variant_is_false states the negation of control M3_swapped_quantifiers.lean
+PASS  placeholder control P0 has the unchanged statement
+
+ALL PASS
+KNOWN DIFF  mathlib:Mathlib/Data/Set/Defs.lean  ::  def Set (α : Type u) := α → Prop  (6 lines)
+  --- replay pin:
+Although `Set` is defined as `α → Prop`, this is an implementation detail which should not be
+relied on. Instead, `Set.ofPred` (also written `{x | p x}`) and membership of a set (`∈`) should be
+used to convert between sets and predicates.
+-/
+@[use_set_notation_for_order]
+def Set (α : Type u) := α → Prop
+  --- FC pin:
+To build a set (an element of `Set α`) out of a predicate `p : α → Prop`, use the set builder
+notation `{a | p a}`. To get a predicate `α → Prop` from a set `s : Set α`, use the `∈` notation,
+as in `a ∈ s` or `(· ∈ s)`. -/
+@[use_set_notation_for_order]
+structure Set (α : Type u) where
+  /-- Turn a predicate `p : α → Prop` into a set, also written as `{x | p x}` -/
+  ofPred ::
+  /-- Membership in a set. Use the `∈` notation instead. -/
+  protected Mem : α → Prop
+
+KNOWN DIFF  mathlib:Mathlib/Data/Set/Defs.lean  ::  protected def Mem (s : Set α) (a : α) : Prop :=  (4 lines)
+  --- replay pin:
+/-- Membership in a set -/
+@[implicit_reducible]
+protected def Mem (s : Set α) (a : α) : Prop :=
+  s a
+  --- FC pin:
+To build a set (an element of `Set α`) out of a predicate `p : α → Prop`, use the set builder
+notation `{a | p a}`. To get a predicate `α → Prop` from a set `s : Set α`, use the `∈` notation,
+as in `a ∈ s` or `(· ∈ s)`. -/
+@[use_set_notation_for_order]
+structure Set (α : Type u) where
+  /-- Turn a predicate `p : α → Prop` into a set, also written as `{x | p x}` -/
+  ofPred ::
+  /-- Membership in a set. Use the `∈` notation instead. -/
+  protected Mem : α → Prop
+
+SAME  mathlib:Mathlib/Data/Set/Defs.lean  ::  instance : Membership α (Set α) :=  (2 lines)
+SAME  mathlib:Mathlib/Data/Set/CoeSort.lean  ::  @[coe, reducible] def Elem (s : Set α) : Type u := {x // x ∈ s}  (6 lines)
+SAME  mathlib:Mathlib/Data/Set/CoeSort.lean  ::  instance : CoeSort (Set α) (Type u) := ⟨Elem⟩  (2 lines)
+SAME  mathlib:Mathlib/Data/Set/Operations.lean  ::  def image2 (f : α → β → γ) (s : Set α) (t : Set β) : Set γ := {c | ∃ a ∈ s, ∃ b ∈ t, f a b = c}  (3 lines)
+SAME  mathlib:Mathlib/Algebra/Group/Pointwise/Set/Basic.lean  ::  protected def mul : Mul (Set α) :=  (7 lines)
+SAME  mathlib:Mathlib/Algebra/Group/Pointwise/Set/Basic.lean  ::  scoped[Pointwise] attribute [instance] Set.mul Set.add  (1 lines)
+SAME  mathlib:Mathlib/Basic/Finite/Defs.lean  ::  class inductive Finite (α : Sort*) : Prop  (7 lines)
+SAME  mathlib:Mathlib/Basic/Finite/Defs.lean  ::  protected def Finite (s : Set α) : Prop := Finite s  (3 lines)
+SAME  mathlib:Mathlib/Basic/Finite/Defs.lean  ::  protected def Infinite (s : Set α) : Prop :=  (3 lines)
+SAME  mathlib:Mathlib/Logic/Equiv/Defs.lean  ::  structure Equiv (α β : Sort*) where  (12 lines)
+SAME  lean4:src/Init/Prelude.lean  ::  structure Fin (n : Nat) where  (17 lines)
+SAME  lean4:src/Init/Prelude.lean  ::  protected def Nat.add : (@& Nat) → (@& Nat) → Nat  (9 lines)
+SAME  lean4:src/Init/Prelude.lean  ::  instance instAddNat : Add Nat where  (2 lines)
+
+13/15 declarations have identical source text in mathlib4@0653561 vs mathlib4@fc4f59e and lean4@v4.35.0-rc2 vs lean4@v4.36.0.
+Known difference (Set): mathlib4 #41506 (ba9c63d, 13 Oct 2026, between the two pins) made `Set α` a one-field structure (constructor `Set.ofPred`, field `Set.Mem`) instead of the function type `α → Prop`. In both pins `{x | p x}` elaborates to `Set.ofPred fun x ↦ p x`, `a ∈ s` is `Set.Mem`, `a ∈ {x | p x}` reduces to `p a` by rfl, and sets are equal when they have the same members (`Set.ext`). So `Set α` still corresponds one to one to predicates on α, and the statement means the same in both pins; the Lean terms differ.
+Unexplained differences: 0.
+formal-conjectures @ 384a0d0e79b08027ae992a3feda8fa75c794806a: 314 Lean files scanned (FormalConjecturesForMathlib, FormalConjecturesUtil)
+instances of Add/HAdd/Membership/Mul on Set                none
+attribute [instance] on Set.add/Set.mul                    none
+notation/macro/syntax for ℕ, +, ∈ or Fin               none
+redefinitions of Set.Infinite/Set.Finite/Fin               none
+FC UTIL SCAN: PASS (no hit)
+
+##### 4a. sandbox self-test: the profiles block reads and writes outside WORK, apps, pasteboard, network  [2026-12-30T19:18:02Z]
+SANDBOX SELF-TEST: PASS
+
+##### 4b. fetch Mathlib v4.35.0-rc2 and its official build cache (sandbox: network on, writes only in WORK)  [2026-12-30T19:18:03Z]
+Decompressed 8915 file(s)
+Already decompressed 8915 file(s)
+aesop 75d936c7af167cc93fac0d31237682fc2204591d
+batteries ed9b316aabe389fec1ef43c3326ab48c7e59be42
+Cli 2842b9871b04862f944c032e34052cb9448ccb71
+importGraph 10930f8138f0462dbd744a91fc03a16fae0e046f
+LeanSearchClient 95e037bfdc31d3916ac615446847fb01960e2719
+mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55
+plausible e50948299c4dc4a4c21b1c34b6a6a4fddc19f912
+proofwidgets 4c70ac059693669e5756e32a7a94b57ee1e99dc5
+Qq 786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334
+
+##### 5. build (sandbox: no network, writes only in WORK; 2 Lean threads, nice 10)  [2026-12-30T19:19:19Z]
+lake build exit=0, wall 15 s
+✔ [8934/8937] Built Erdos1199 (2.3s)
+✔ [8936/8937] Built Solution (2.3s)
+Build completed successfully (8937 jobs).
+
+##### 6. bridge, axioms, negative controls, leanchecker (same offline sandbox)  [2026-12-30T19:19:34Z]
+=== lake --wfail build Erdos1199 Solution (author modules, warnings are errors)
+Build completed successfully (8935 jobs).
+=== compile ReplayBridge1199.lean (our bridge) and print axioms
+'Erdos1199.erdos_1199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1199Proof.erdos_1199_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.ne_variant_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.swapped_variant_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+AXIOMS: PASS (7/7 reports use only propext, Classical.choice, Quot.sound; both main statements use exactly these)
+=== negative control M1_three_colours (must be rejected)
+exit=1
+CONTROL M1_three_colours: PASS (rejected)
+=== negative control M2_distinct_colours (must be rejected)
+exit=1
+CONTROL M2_distinct_colours: PASS (rejected)
+=== negative control M3_swapped_quantifiers (must be rejected)
+exit=1
+CONTROL M3_swapped_quantifiers: PASS (rejected)
+=== placeholder control P0 (sorry must show up as sorryAx)
+'Replay1199.Control.erdos_1199' depends on axioms: [sorryAx]
+exit=0
+CONTROL P0: PASS (sorryAx detected)
+=== leanchecker: kernel replay of the author modules and of our bridge
+replaying ReplayBridge1199
+replaying Solution
+replaying Erdos1199
+replaying Erdos1199.Proof
+exit=0
+ALL LEAN CHECKS PASS
+check_lean exit=0, wall 82 s
+
+##### 7a. FC-pin project: FC's own pins, and a copy of Leung's project moved to them  [2026-12-30T19:20:56Z]
+FC @ 384a0d0 lean-toolchain: leanprover/lean4:v4.36.0
+FC @ 384a0d0 Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842 v4.36.0
+Mathlib @ fc4f59e lake-manifest.json sha256: 11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5
+FC pins: OK
+inputs in Leung's folder (sandbox-writable after the build, so re-checked here):
+Challenge.lean: OK
+Erdos1199.lean: OK
+Erdos1199/Proof.lean: OK
+Solution.lean: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+copies in the FC-pin project:
+Challenge.lean: OK
+Erdos1199.lean: OK
+Erdos1199/Proof.lean: OK
+Solution.lean: OK
+lakefile.toml, diff against Leung's:
+  14c14
+  < rev = "v4.35.0-rc2"
+  ---
+  > rev = "v4.36.0"
+lean-toolchain: leanprover/lean4:v4.36.0
+manifest version 1.2.0 -> 1.3.0, name Green25Upper
+package            Leung (Mathlib 0653561)                    FC pin (from Mathlib fc4f59e)
+mathlib            065356127b1dc0016f66b7283ce0ce2c4055aa55   fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible          e50948299c4dc4a4c21b1c34b6a6a4fddc19f912   054b228ce0ac61d767c6e71ba73a24728f191b72
+LeanSearchClient   95e037bfdc31d3916ac615446847fb01960e2719   4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+importGraph        10930f8138f0462dbd744a91fc03a16fae0e046f   8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+proofwidgets       4c70ac059693669e5756e32a7a94b57ee1e99dc5   2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+aesop              75d936c7af167cc93fac0d31237682fc2204591d   66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+Qq                 786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334   ff055a2fcc835935e0ae607339b455a5f5896b4b
+batteries          ed9b316aabe389fec1ef43c3326ab48c7e59be42   b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli                2842b9871b04862f944c032e34052cb9448ccb71   50810f72af7618bee62fe9800dc26e806c188703
+FC-PIN MANIFEST: WRITTEN
+sha256 of the generated files:
+  52c13b7277960a5d5ac62d4842873927c524f957b8836489c56690333d420a23  lakefile.toml
+  582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+  49735223a7f5bfd6f86259c9f8543a2aa73db15ca99a54cd9a5aff235a81c565  lake-manifest.json
+FC-PIN PROJECT: READY
+
+##### 7b. fetch Mathlib fc4f59e and its official build cache (sandbox: network on, writes only in WORK)  [2026-12-30T19:20:57Z]
+Decompressed 9117 file(s)
+Already decompressed 9117 file(s)
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+packages match Mathlib's manifest at fc4f59e: OK
+
+##### 7c. build on FC's pins (sandbox: no network, writes only in WORK; 2 Lean threads, nice 10)  [2026-12-30T19:22:09Z]
+lake build exit=0, wall 15 s
+✔ [18255/18260] Built Erdos1199 (2.2s)
+✔ [18258/18260] Built Solution (2.2s)
+Build completed successfully (18260 jobs).
+
+##### 7d. bridge, axioms, negative controls, leanchecker one module at a time, on FC's pins  [2026-12-30T19:22:24Z]
+=== lake --wfail build Erdos1199 Solution (author modules, warnings are errors)
+Build completed successfully (18257 jobs).
+=== compile ReplayBridge1199.lean (our bridge) and print axioms
+'Erdos1199.erdos_1199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1199Proof.erdos_1199_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.erdos_1199_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.ne_variant_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay1199.swapped_variant_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+AXIOMS: PASS (7/7 reports use only propext, Classical.choice, Quot.sound; both main statements use exactly these)
+=== negative control M1_three_colours (must be rejected)
+exit=1
+CONTROL M1_three_colours: PASS (rejected)
+=== negative control M2_distinct_colours (must be rejected)
+exit=1
+CONTROL M2_distinct_colours: PASS (rejected)
+=== negative control M3_swapped_quantifiers (must be rejected)
+exit=1
+CONTROL M3_swapped_quantifiers: PASS (rejected)
+=== placeholder control P0 (sorry must show up as sorryAx)
+'Replay1199.Control.erdos_1199' depends on axioms: [sorryAx]
+exit=0
+CONTROL P0: PASS (sorryAx detected)
+=== leanchecker: kernel replay, one module per call, stack 65520 KB
+stack limit: 65520 KB
+replaying Erdos1199.Proof
+exit=0
+LEANCHECKER Erdos1199.Proof: PASS (one module, exit 0)
+replaying Solution
+exit=0
+LEANCHECKER Solution: PASS (one module, exit 0)
+replaying ReplayBridge1199
+exit=0
+LEANCHECKER ReplayBridge1199: PASS (one module, exit 0)
+LEANCHECKER Erdos1199: PASS (import-only: the file is exactly 'module' and 'public import Erdos1199.Proof', so it declares nothing; Erdos1199.Proof is checked above)
+=== for the record, not a pass condition: leanchecker -v Erdos1199 (several modules in one call; 139 = segfault)
+exit=139
+=== for the record, not a pass condition: leanchecker -v Erdos1199 Erdos1199.Proof Solution ReplayBridge1199 (several modules in one call; 139 = segfault)
+replaying ReplayBridge1199
+exit=1
+ALL LEAN CHECKS PASS
+check_lean (FC pins) exit=0, wall 108 s
+leanchecker crash reports written during this step: 0
+replay exit=0

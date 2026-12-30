@@ -1,0 +1,6 @@
+$WORK/ours/lean/controls/M3_swapped_quantifiers.lean:16:2: error: Type mismatch
+  Erdos1199.erdos_1199
+has type
+  ∀ (color : ℕ → Fin 2), ∃ A, A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n = color m
+but is expected to have type
+  ∃ A, ∀ (color : ℕ → Fin 2), A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n = color m

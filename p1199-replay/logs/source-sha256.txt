@@ -1,0 +1,16 @@
+# sha256 of every tracked file in miraleung/formal-conjectures-proofs @ fe89b6601e7a779f9a0a9832644ef2b1dbdcad17, folder erdos-1199
+# git tree of erdos-1199 at that commit: 3048b5431d93ead1eff6c35c90175bbdc27f90c9 (same tree in the Palomar preservation fork PalomarArchive/miraleung--formal-conjectures-proofs--afa4385c0b4e, tag palomar/PALOMAR-2026-12-09-000064-v1/fe89b66...)
+# repository LICENSE (Apache-2.0): c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4 (matches the Palomar record)
+ce2bd34f974c7c0e96ed42f323920d1d54bbab9f0e08eedf610f813e6f752a68  Challenge.lean
+c2f3d778e2f6effaf9953fcb321c8f36b63f5e370d8445cfe69eeb2b693cf2a2  comparator.json
+f31a22bc120663cb54bb716a42d4c2327a582557776b39b0f0e0a725080a790b  Erdos1199.lean
+e17a2b4c34ee8618b22b756cde29974a29c45a51a5f306c3b85fd37eff42303e  Erdos1199/Proof.lean
+e2327baace291670bceec0cf21657dc6b3897df461d55bf8f3f8db2c59861723  formalization.yaml
+53a86cb6b6576d3d21e0cdb2b1bbbf1416fd88d49784eb65b039273d99fae763  lake-manifest.json
+5d502b51520c6b404adaac3296bbc74dc7548e89f531c444641270290066c77d  lakefile.toml
+8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a  lean-toolchain
+12c7c9cda023bf1456a8127d2b77f16e80867351447d9b8c43ac5e24f629327d  README.md
+6919911f9905fcc9f01cac96e8c98a348a192a5550a10d127b0b3ced2d74bc5a  scripts/check-lean-sources.py
+47eeb73febf48a2e23036e67f3223ea0562604139a7e97723c70cc4d5c269782  scripts/validate-formalization.rb
+4fefa0e6c779448143b3164f56e96c3b6f719de67da335fa445127ab55f9b1e2  scripts/verify-comparator.sh
+3178cadc7cb405beb6b2e54fbc813f4c2d9f2890e75a04de826fc01b44e2aba1  Solution.lean
