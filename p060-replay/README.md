@@ -187,6 +187,6 @@ at commit 384a0d0 and is Apache-2.0 (The Formal Conjectures Authors); each of th
 ### Hardening of the replay script (30 Dec 2026, after an automated security review)
 - `scripts/replay.sh` now refuses a non-empty work folder and uses `set -o pipefail`; the hash, audit, statement and Mathlib-definition checks all stop the run on failure.
 - The sandbox may write only inside `<work>/sb`. The logs and the fetched FC statement live outside it, in `<work>/logs` and `<work>/fc60.lean`, so code run inside the sandbox cannot edit the evidence.
-- Git runs with hooks and fsmonitor disabled and no global or system config. Package commits are read from `.git/HEAD` files rather than by running git in sandbox-writable repositories.
+- Git runs with hooks and fsmonitor disabled and no global or system config. Package commits are read from `.git/HEAD` files inside the offline sandbox (so a symlink cannot expose home files), accepted only as 40-hex ids, and required to equal the revs in `lake-manifest.json`.
 - The sandbox profiles also deny Apple events, opening apps (`lsopen`), launchd job creation, and the pasteboard and LaunchServices services. The profiles are still `(allow default)` with targeted denials, not a full `(deny default)` allowlist; for stronger isolation use a disposable VM or a separate user account.
 - The Lean checks were re-run under the hardened profile: axioms standard, M1–M3 rejected, P0 shows sorryAx, `ALL LEAN CHECKS PASS`.

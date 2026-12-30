@@ -44,8 +44,28 @@ python3 -I "$REPO/scripts/compare_mathlib_defs.py" | tee "$LOGS/mathlib-defs.txt
 say "4. fetch Mathlib v4.35.0-rc2 and its official build cache (sandbox: network on, writes only in WORK)"
 "$RUN" fetch-online.sb lake exe cache get > "$LOGS/fetch.log" 2>&1 || { tail "$LOGS/fetch.log"; exit 1; }
 tail -2 "$LOGS/fetch.log" | tr '\r' '\n' | tail -2
-(cd "$WORK/src/erdos-60" && for d in .lake/packages/*; do echo "$(basename "$d") $(/bin/cat "$d/.git/HEAD")"; done) \
-  | tee "$LOGS/packages.txt"
+# read package HEADs inside the offline sandbox (home reads denied even through symlinks),
+# accept only 40-hex commit ids, and require each to equal its rev in lake-manifest.json
+"$RUN" build-offline.sb /bin/bash -c 'for d in .lake/packages/*; do printf "%s %s\n" "$(basename "$d")" "$(head -c 41 "$d/.git/HEAD")"; done' \
+  > "$LOGS/packages.raw" 2>&1 || { echo "package read failed"; exit 1; }
+python3 -I - "$LOGS/packages.raw" "$WORK/src/erdos-60/lake-manifest.json" > "$LOGS/packages.txt" <<'PY' || { cat "$LOGS/packages.txt"; exit 1; }
+import json, re, sys
+raw = open(sys.argv[1]).read().split("\n")
+man = {p["name"]: p.get("rev") for p in json.load(open(sys.argv[2]))["packages"]}
+bad = 0
+for line in raw:
+    if not line.strip():
+        continue
+    m = re.fullmatch(r"([A-Za-z0-9_.-]+) ([0-9a-f]{40})", line.strip())
+    if not m:
+        print("REJECTED malformed package line (not logged)"); bad = 1; continue
+    name, rev = m.groups()
+    ok = man.get(name) == rev
+    print(f"{name} {rev} {'matches manifest' if ok else 'MISMATCH with manifest'}")
+    bad |= not ok
+sys.exit(bad)
+PY
+cat "$LOGS/packages.txt"; rm -f "$LOGS/packages.raw"
 
 say "5. build (sandbox: no network, writes only in WORK; 2 Lean threads, nice 10)"
 start=$(date +%s)
