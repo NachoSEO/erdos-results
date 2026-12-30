@@ -50,11 +50,17 @@ def sgn(chi, a, b, c):
 
 
 def check_cert(m, chi, cert, verbose=False):
+    if not isinstance(cert, list) or not cert:
+        return False, "empty or malformed certificate"
     form = {}
     for ent in cert:
+        if not isinstance(ent, dict) or not isinstance(ent.get('relation'), list):
+            return False, "malformed entry"
         rel = ent['relation']
-        k, i, mult = ent['k'], ent['i'], ent['mult']
-        if not all(isinstance(v, int) and 0 <= v < m for v in rel) or len(set(rel)) != len(rel):
+        k, i, mult = ent.get('k'), ent.get('i'), ent.get('mult')
+        if type(k) is not int or type(i) is not int or type(mult) is not int:
+            return False, "malformed entry"
+        if not all(type(v) is int and 0 <= v < m for v in rel) or len(set(rel)) != len(rel):
             return False, "malformed entry"
         if len(rel) == 5:
             a, b, c, d, e = rel
@@ -125,6 +131,11 @@ def self_test():
     key = tuple(sorted(used[:3]))
     chi2 = dict(chi); chi2[key] = -chi2[key]
     ok &= not check_cert(m, chi2, D['certificate'])[0]
+    # an empty certificate and a fractional multiplier must be rejected
+    ok &= not check_cert(m, chi, [])[0]
+    bad3 = [dict(e) for e in D['certificate']]
+    bad3[0]['mult'] = bad3[0]['mult'] + 1e-20
+    ok &= not check_cert(m, chi, bad3)[0]
     print("self-test", "PASSED" if ok else "FAILED")
     return ok
 

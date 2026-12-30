@@ -45,7 +45,9 @@ if [ "${FULL:-0}" = "1" ]; then
   build/chain838_v1 15 580 8 2 - | grep -E "^level"
   echo "== decisive search, budget 594 (expect 202 survivors, min full total 1167)"
   mkdir -p build/lv594
-  build/chain838 15 594 8 2 build/lv594/L | grep -E "^level|^surv|^smallest"
-  cmp build/lv594/L_m15.bin data/survivors15_B594.bin && echo "level-15 file identical to data/survivors15_B594.bin"
+  build/chain838 15 594 8 2 build/lv594/L > build/lv594/run.log || { echo "search failed"; exit 1; }
+  grep -E "^level|^surv|^smallest" build/lv594/run.log
+  if ! cmp build/lv594/L_m15.bin data/survivors15_B594.bin; then echo "level-15 file DIFFERS"; exit 1; fi
+  echo "level-15 file identical to data/survivors15_B594.bin"
 fi
 echo "ALL CHECKS PASSED"
