@@ -165,7 +165,7 @@ A separate, blind Claude referee re-checked this folder. It confirmed five thing
 - the elaborated statement `Expr` equals FC's, with no auto-bound names;
 - its own rebuild produced `.olean` files bit-identical to ours;
 - the axioms are only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` exits with code 0;
-- the 13 Mathlib definitions are identical at both pins.
+- the 13 Mathlib definitions are identical at both pins (`Set` itself was not compared; see the caveat below).
 
 It also tried 5 more tampered statements, and Lean rejected every one. The referee ran these checks
 before the licence header lines were added to the Lean files. Those lines are comments only, and our
@@ -190,3 +190,6 @@ at commit 384a0d0 and is Apache-2.0 (The Formal Conjectures Authors); each of th
 - Git runs with hooks and fsmonitor disabled and no global or system config. Package commits are read from `.git/HEAD` files inside the offline sandbox (so a symlink cannot expose home files), accepted only as 40-hex ids, and required to match, package for package, a copy of the hash-checked `lake-manifest.json` taken before any sandboxed code ran. This checks each package's checked-out commit, not its working-tree contents; the kernel replay (`leanchecker`) and the Mathlib definition comparison against GitHub are the checks that the statement means what it says.
 - The sandbox profiles also deny Apple events, opening apps (`lsopen`), launchd job creation, and the pasteboard and LaunchServices services. The profiles are still `(allow default)` with targeted denials, not a full `(deny default)` allowlist; for stronger isolation use a disposable VM or a separate user account.
 - The Lean checks were re-run under the hardened profile: axioms standard, M1–M3 rejected, P0 shows sorryAx, `ALL LEAN CHECKS PASS`.
+
+### Caveat on `Set`
+the 13-definition comparison did not include `Set` itself, which the statement uses through `{H' | ...}.ncard`. Mathlib PR #41506 (13 Oct 2026), between the two pins, turned `Set α` from the function type `α → Prop` (0653561) into a one-field structure with constructor `Set.ofPred` (fc4f59e). In both, `{x | p x}` elaborates to `Set.ofPred fun x ↦ p x`, membership reduces to `p a` by `rfl`, and `Set.ext` holds, so the statement means the same thing in both; but the Lean terms differ, and Leung's proof is kernel-checked against Mathlib 0653561 only, not against FC's Mathlib. FC links the proof anyway.
