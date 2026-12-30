@@ -1,0 +1,35 @@
+k=2 D=200 A=63929 starts=6410 blocks=594843 stage1=7 survivors=6 max_pb=64969 expected_frac=9.54e-07
+k=3 D=200 A=54193 starts=5517 blocks=779309 stage1=241 survivors=1 max_pb=55619 expected_frac=3.01e-04
+k=4 D=200 A=113233 starts=10733 blocks=1883346 stage1=5 survivors=5 max_pb=115211 expected_frac=3.02e-09
+k=5 D=200 A=103123 starts=9865 blocks=2180012 stage1=216 survivors=1 max_pb=105491 expected_frac=1.08e-04
+k=6 D=200 A=118493 starts=11174 blocks=2923455 stage1=3 survivors=3 max_pb=121259 expected_frac=8.91e-09
+k=7 D=200 A=155921 starts=14357 blocks=4272519 stage1=481 survivors=0 max_pb=159347 expected_frac=1.04e-04
+k=8 D=200 A=145219 starts=13440 blocks=4596495 stage1=0 survivors=0 max_pb=148913 expected_frac=7.82e-09
+k=9 D=200 A=198997 starts=17907 blocks=6699430 stage1=715 survivors=1 max_pb=203293 expected_frac=1.03e-04
+k=10 D=200 A=214993 starts=19213 blocks=7929557 stage1=2 survivors=2 max_pb=219707 expected_frac=7.91e-09
+k=11 D=200 A=189901 starts=17160 blocks=7868298 stage1=803 survivors=0 max_pb=195029 expected_frac=1.04e-04
+k=12 D=200 A=260213 starts=22855 blocks=11127701 stage1=1 survivors=1 max_pb=265819 expected_frac=7.91e-09
+k=13 D=200 A=936935 starts=73972 blocks=35155534 stage1=3556 survivors=1 max_pb=942889 expected_frac=1.04e-04
+k=14 D=200 A=780779 starts=62518 blocks=32456827 stage1=1 survivors=1 max_pb=787079 expected_frac=7.91e-09
+k=15 D=200 A=780779 starts=62518 blocks=34769568 stage1=3543 survivors=0 max_pb=787537 expected_frac=1.03e-04
+k=16 D=200 A=1921919 starts=143554 blocks=79451651 stage1=2 survivors=1 max_pb=1929149 expected_frac=7.91e-09
+k=17 D=200 A=29755439 starts=1843577 blocks=898055352 stage1=93213 survivors=1 max_pb=29763337 expected_frac=1.04e-04
+k=18 D=200 A=29755439 starts=1843577 blocks=950920466 stage1=7 survivors=1 max_pb=29763749 expected_frac=7.91e-09
+data/surv_k2_D200.txt: k=2 survivors=6 exact solutions with n>=2k: [(4, 2), (21, 2), (6, 2), (15, 2), (715, 2)]  (n<2k, i.e. symmetric/out of range: [(3, 2)])
+data/surv_k3_D200.txt: k=3 survivors=1 exact solutions with n>=2k: [(7, 3)]  (n<2k, i.e. symmetric/out of range: [])
+data/surv_k4_D200.txt: k=4 survivors=5 exact solutions with n>=2k: [(10, 4), (14, 4)]  (n<2k, i.e. symmetric/out of range: [(6, 4), (5, 4), (7, 4)])
+data/surv_k5_D200.txt: k=5 survivors=1 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [(6, 5)])
+data/surv_k6_D200.txt: k=6 survivors=3 exact solutions with n>=2k: [(15, 6)]  (n<2k, i.e. symmetric/out of range: [(10, 6), (7, 6)])
+data/surv_k7_D200.txt: k=7 survivors=0 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [])
+data/surv_k8_D200.txt: k=8 survivors=0 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [])
+data/surv_k9_D200.txt: k=9 survivors=1 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [(15, 9)])
+data/surv_k10_D200.txt: k=10 survivors=2 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [(14, 10), (11, 10)])
+data/surv_k11_D200.txt: k=11 survivors=0 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [])
+data/surv_k12_D200.txt: k=12 survivors=1 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [(13, 12)])
+data/surv_k13_D200.txt: k=13 survivors=1 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [(15, 13)])
+data/surv_k14_D200.txt: k=14 survivors=1 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [(15, 14)])
+data/surv_k15_D200.txt: k=15 survivors=0 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [])
+data/surv_k16_D200.txt: k=16 survivors=1 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [(17, 16)])
+data/surv_k17_D200.txt: k=17 survivors=1 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [])
+data/surv_k18_D200.txt: k=18 survivors=1 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [(19, 18)])
+env PYTHON=/Users/nacho/Workspace/erdos/.venv/bin/python CC=clang sh  18 200  102,29s user 0,41s system 99% cpu 1:43,19 total

@@ -1,0 +1,2 @@
+# k=11 D=200 A=189901 NQ=20 q0=1048583 expected_pass_fraction=1.037e-04
+# done k=11 starts=17160 blocks=7868298 stage1=803 survivors=0 max_pb=195029 lim=5065.687206

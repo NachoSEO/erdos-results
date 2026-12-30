@@ -1,0 +1,4 @@
+data/surv_k19_D200.txt: k=19 survivors=15 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [(21, 19)])
+data/surv_k20_D200.txt: k=20 survivors=0 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [])
+data/surv_k21_D200.txt: k=21 survivors=21 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [])
+data/surv_k22_D200.txt: k=22 survivors=1 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [(23, 22)])

@@ -1,0 +1,9 @@
+negative controls:
+  (a) corrupted k! residue: known k=4 solutions lost (as expected)
+  (b) A(4) truncated to 6: (14,4) missing (as expected)
+  (c) exact check rejects fake block 5..11 for k=3 and accepts 5..7 = C(7,3)
+  (d) R_3 inflated by 3/2: A(3) 16141 -> 11503 (would fail the data comparison)
+  (e) planted extra expected solution (16,3): driver fails (as expected)
+  (f) windows of 777 starts = one window: 71047 blocks, 5 survivors
+  positive control: k=2..6, N=10^20 gives exactly the known pairs
+SELF-TEST PASS

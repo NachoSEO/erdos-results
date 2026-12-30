@@ -1,0 +1,506 @@
+[
+ {
+  "k": 2,
+  "D": 200,
+  "need": 921.0340371976183,
+  "schoenfeld": {
+   "T0": 2010760,
+   "steps_at_T0": 357,
+   "theta_lower_at_T0": 5181.506324534079
+  },
+  "dusart2010": {
+   "T0": 396738,
+   "steps_at_T0": 79,
+   "theta_lower_at_T0": 1018.3914799825795
+  },
+  "T0_used": 2010760,
+  "theorem_used": "schoenfeld",
+  "Pthr": 4,
+  "n_thin_tested": 149687,
+  "n_thin_survivors": 5661,
+  "max_thin_survivor": 63929,
+  "P_top": 63929,
+  "n1": 200,
+  "A": 63929
+ },
+ {
+  "k": 3,
+  "D": 200,
+  "need": 1381.5510557964276,
+  "schoenfeld": {
+   "T0": 2010760,
+   "steps_at_T0": 569,
+   "theta_lower_at_T0": 8258.479267954877
+  },
+  "dusart2010": {
+   "T0": 396738,
+   "steps_at_T0": 126,
+   "theta_lower_at_T0": 1624.2699554152534
+  },
+  "T0_used": 2010760,
+  "theorem_used": "schoenfeld",
+  "Pthr": 18,
+  "n_thin_tested": 149682,
+  "n_thin_survivors": 5405,
+  "max_thin_survivor": 54193,
+  "P_top": 54193,
+  "n1": 300,
+  "A": 54193
+ },
+ {
+  "k": 4,
+  "D": 200,
+  "need": 1842.0680743952366,
+  "schoenfeld": {
+   "T0": 2010760,
+   "steps_at_T0": 357,
+   "theta_lower_at_T0": 5181.506324534079
+  },
+  "dusart2010": {
+   "T0": 3119689,
+   "steps_at_T0": 124,
+   "theta_lower_at_T0": 1854.2022405409393
+  },
+  "T0_used": 2010760,
+  "theorem_used": "schoenfeld",
+  "Pthr": 24,
+  "n_thin_tested": 149680,
+  "n_thin_survivors": 10175,
+  "max_thin_survivor": 113233,
+  "P_top": 113233,
+  "n1": 400,
+  "A": 113233
+ },
+ {
+  "k": 5,
+  "D": 200,
+  "need": 2302.5850929940457,
+  "schoenfeld": {
+   "T0": 2010760,
+   "steps_at_T0": 474,
+   "theta_lower_at_T0": 6879.647052742726
+  },
+  "dusart2010": {
+   "T0": 2476216,
+   "steps_at_T0": 157,
+   "theta_lower_at_T0": 2311.3920169944495
+  },
+  "T0_used": 2010760,
+  "theorem_used": "schoenfeld",
+  "Pthr": 150,
+  "n_thin_tested": 149654,
+  "n_thin_survivors": 9653,
+  "max_thin_survivor": 103123,
+  "P_top": 103123,
+  "n1": 500,
+  "A": 103123
+ },
+ {
+  "k": 6,
+  "D": 200,
+  "need": 2763.102111592855,
+  "schoenfeld": {
+   "T0": 2010760,
+   "steps_at_T0": 474,
+   "theta_lower_at_T0": 6879.647052742726
+  },
+  "dusart2010": {
+   "T0": 4919425,
+   "steps_at_T0": 180,
+   "theta_lower_at_T0": 2773.566398109595
+  },
+  "T0_used": 2010760,
+  "theorem_used": "schoenfeld",
+  "Pthr": 150,
+  "n_thin_tested": 149654,
+  "n_thin_survivors": 11115,
+  "max_thin_survivor": 118493,
+  "P_top": 118493,
+  "n1": 600,
+  "A": 118493
+ },
+ {
+  "k": 7,
+  "D": 200,
+  "need": 3223.619130191664,
+  "schoenfeld": {
+   "T0": 2010760,
+   "steps_at_T0": 437,
+   "theta_lower_at_T0": 6342.62818997589
+  },
+  "dusart2010": {
+   "T0": 12379814,
+   "steps_at_T0": 198,
+   "theta_lower_at_T0": 3233.652404573295
+  },
+  "T0_used": 2010760,
+  "theorem_used": "schoenfeld",
+  "Pthr": 980,
+  "n_thin_tested": 149524,
+  "n_thin_survivors": 13355,
+  "max_thin_survivor": 155921,
+  "P_top": 155921,
+  "n1": 700,
+  "A": 155921
+ },
+ {
+  "k": 8,
+  "D": 200,
+  "need": 3684.1361487904733,
+  "schoenfeld": {
+   "T0": 2010760,
+   "steps_at_T0": 508,
+   "theta_lower_at_T0": 7373.123845555496
+  },
+  "dusart2010": {
+   "T0": 11605669,
+   "steps_at_T0": 227,
+   "theta_lower_at_T0": 3692.609963296025
+  },
+  "T0_used": 2010760,
+  "theorem_used": "schoenfeld",
+  "Pthr": 2240,
+  "n_thin_tested": 149356,
+  "n_thin_survivors": 13095,
+  "max_thin_survivor": 145219,
+  "P_top": 145219,
+  "n1": 848,
+  "A": 145219
+ },
+ {
+  "k": 9,
+  "D": 200,
+  "need": 4144.653167389282,
+  "schoenfeld": {
+   "T0": 2010760,
+   "steps_at_T0": 422,
+   "theta_lower_at_T0": 6124.91784020555
+  },
+  "dusart2010": {
+   "T0": 41936900,
+   "steps_at_T0": 237,
+   "theta_lower_at_T0": 4159.747369744678
+  },
+  "T0_used": 2010760,
+  "theorem_used": "schoenfeld",
+  "Pthr": 5670,
+  "n_thin_tested": 148942,
+  "n_thin_survivors": 16674,
+  "max_thin_survivor": 198997,
+  "P_top": 198997,
+  "n1": 2529,
+  "A": 198997
+ },
+ {
+  "k": 10,
+  "D": 200,
+  "need": 4605.170185988091,
+  "schoenfeld": {
+   "T0": 2010760,
+   "steps_at_T0": 422,
+   "theta_lower_at_T0": 6124.91784020555
+  },
+  "dusart2010": {
+   "T0": 66430374,
+   "steps_at_T0": 256,
+   "theta_lower_at_T0": 4610.986227100679
+  },
+  "T0_used": 2010760,
+  "theorem_used": "schoenfeld",
+  "Pthr": 5670,
+  "n_thin_tested": 148942,
+  "n_thin_survivors": 18206,
+  "max_thin_survivor": 214993,
+  "P_top": 214993,
+  "n1": 2530,
+  "A": 214993
+ },
+ {
+  "k": 11,
+  "D": 200,
+  "need": 5065.6872045869,
+  "schoenfeld": {
+   "T0": 2010760,
+   "steps_at_T0": 528,
+   "theta_lower_at_T0": 7663.404311915949
+  },
+  "dusart2010": {
+   "T0": 37351181,
+   "steps_at_T0": 291,
+   "theta_lower_at_T0": 5073.839650857034
+  },
+  "T0_used": 2010760,
+  "theorem_used": "schoenfeld",
+  "Pthr": 76230,
+  "n_thin_tested": 142188,
+  "n_thin_survivors": 9309,
+  "max_thin_survivor": 189901,
+  "P_top": 189901,
+  "n1": 27731,
+  "A": 189901
+ },
+ {
+  "k": 12,
+  "D": 200,
+  "need": 5526.20422318571,
+  "schoenfeld": {
+   "T0": 2010760,
+   "steps_at_T0": 412,
+   "theta_lower_at_T0": 5979.777607025324
+  },
+  "dusart2010": {
+   "T0": 173012389,
+   "steps_at_T0": 292,
+   "theta_lower_at_T0": 5538.911138683507
+  },
+  "T0_used": 2010760,
+  "theorem_used": "schoenfeld",
+  "Pthr": 60984,
+  "n_thin_tested": 143544,
+  "n_thin_survivors": 16647,
+  "max_thin_survivor": 260213,
+  "P_top": 260213,
+  "n1": 27732,
+  "A": 260213
+ },
+ {
+  "k": 13,
+  "D": 200,
+  "need": 5986.721241784519,
+  "schoenfeld": {
+   "T0": 2010760,
+   "steps_at_T0": 499,
+   "theta_lower_at_T0": 7242.497635693293
+  },
+  "dusart2010": {
+   "T0": 101463125,
+   "steps_at_T0": 325,
+   "theta_lower_at_T0": 5991.441946731765
+  },
+  "T0_used": 2010760,
+  "theorem_used": "schoenfeld",
+  "Pthr": 936936,
+  "n_thin_tested": 75717,
+  "n_thin_survivors": 0,
+  "max_thin_survivor": null,
+  "P_top": 936935,
+  "n1": 360373,
+  "A": 936935
+ },
+ {
+  "k": 14,
+  "D": 200,
+  "need": 6447.238260383328,
+  "schoenfeld": {
+   "T0": 4057757,
+   "steps_at_T0": 424,
+   "theta_lower_at_T0": 6451.643748324549
+  },
+  "dusart2010": {
+   "T0": 398678583,
+   "steps_at_T0": 326,
+   "theta_lower_at_T0": 6455.995146588012
+  },
+  "T0_used": 4057757,
+  "theorem_used": "schoenfeld",
+  "Pthr": 780780,
+  "n_thin_tested": 224464,
+  "n_thin_survivors": 0,
+  "max_thin_survivor": null,
+  "P_top": 780779,
+  "n1": 360374,
+  "A": 780779
+ },
+ {
+  "k": 15,
+  "D": 200,
+  "need": 6907.7552789821375,
+  "schoenfeld": {
+   "T0": 6951753,
+   "steps_at_T0": 439,
+   "theta_lower_at_T0": 6916.227438602976
+  },
+  "dusart2010": {
+   "T0": 559257745,
+   "steps_at_T0": 343,
+   "theta_lower_at_T0": 6908.7475054501865
+  },
+  "T0_used": 6951753,
+  "theorem_used": "schoenfeld",
+  "Pthr": 780780,
+  "n_thin_tested": 411068,
+  "n_thin_survivors": 0,
+  "max_thin_survivor": null,
+  "P_top": 780779,
+  "n1": 360375,
+  "A": 780779
+ },
+ {
+  "k": 16,
+  "D": 200,
+  "need": 7368.2722975809465,
+  "schoenfeld": {
+   "T0": 2010760,
+   "steps_at_T0": 513,
+   "theta_lower_at_T0": 7445.6939621456095
+  },
+  "dusart2010": {
+   "T0": 238211849,
+   "steps_at_T0": 382,
+   "theta_lower_at_T0": 7368.272305788288
+  },
+  "T0_used": 2010760,
+  "theorem_used": "schoenfeld",
+  "Pthr": 1921920,
+  "n_thin_tested": 6135,
+  "n_thin_survivors": 0,
+  "max_thin_survivor": null,
+  "P_top": 1921919,
+  "n1": 720736,
+  "A": 1921919
+ },
+ {
+  "k": 17,
+  "D": 200,
+  "need": 7828.789316179756,
+  "schoenfeld": {
+   "T0": 29755440,
+   "steps_at_T0": 550,
+   "theta_lower_at_T0": 9464.687391710342
+  },
+  "dusart2010": {
+   "T0": 525461814,
+   "steps_at_T0": 390,
+   "theta_lower_at_T0": 7831.1173510473645
+  },
+  "T0_used": 29755440,
+  "theorem_used": "schoenfeld",
+  "Pthr": 29755440,
+  "n_thin_tested": 0,
+  "n_thin_survivors": 0,
+  "max_thin_survivor": null,
+  "P_top": 29755439,
+  "n1": 12252257,
+  "A": 29755439
+ },
+ {
+  "k": 18,
+  "D": 200,
+  "need": 8289.306334778565,
+  "schoenfeld": {
+   "T0": 29755440,
+   "steps_at_T0": 550,
+   "theta_lower_at_T0": 9464.687391710342
+  },
+  "dusart2010": {
+   "T0": 700578028,
+   "steps_at_T0": 407,
+   "theta_lower_at_T0": 8289.538436764178
+  },
+  "T0_used": 29755440,
+  "theorem_used": "schoenfeld",
+  "Pthr": 29755440,
+  "n_thin_tested": 0,
+  "n_thin_survivors": 0,
+  "max_thin_survivor": null,
+  "P_top": 29755439,
+  "n1": 12252258,
+  "A": 29755439
+ },
+ {
+  "k": 19,
+  "D": 200,
+  "need": 8749.823353377375,
+  "schoenfeld": {
+   "T0": 631865520,
+   "steps_at_T0": 729,
+   "theta_lower_at_T0": 14772.592428456486
+  },
+  "dusart2010": {
+   "T0": 631865520,
+   "steps_at_T0": 451,
+   "theta_lower_at_T0": 9139.148402241255
+  },
+  "T0_used": 631865520,
+  "theorem_used": "schoenfeld",
+  "Pthr": 631865520,
+  "n_thin_tested": 0,
+  "n_thin_survivors": 0,
+  "max_thin_survivor": null,
+  "P_top": 631865519,
+  "n1": 232792579,
+  "A": 631865519
+ },
+ {
+  "k": 20,
+  "D": 200,
+  "need": 9210.340371976183,
+  "schoenfeld": {
+   "T0": 552882330,
+   "steps_at_T0": 627,
+   "theta_lower_at_T0": 12621.921156525683
+  },
+  "dusart2010": {
+   "T0": 1386188860,
+   "steps_at_T0": 438,
+   "theta_lower_at_T0": 9219.822908083175
+  },
+  "T0_used": 552882330,
+  "theorem_used": "schoenfeld",
+  "Pthr": 552882330,
+  "n_thin_tested": 0,
+  "n_thin_survivors": 0,
+  "max_thin_survivor": null,
+  "P_top": 552882329,
+  "n1": 232792580,
+  "A": 552882329
+ },
+ {
+  "k": 21,
+  "D": 200,
+  "need": 9670.857390574993,
+  "schoenfeld": {
+   "T0": 552882330,
+   "steps_at_T0": 627,
+   "theta_lower_at_T0": 12621.921156525683
+  },
+  "dusart2010": {
+   "T0": 1785718794,
+   "steps_at_T0": 454,
+   "theta_lower_at_T0": 9671.60143300362
+  },
+  "T0_used": 552882330,
+  "theorem_used": "schoenfeld",
+  "Pthr": 552882330,
+  "n_thin_tested": 0,
+  "n_thin_survivors": 0,
+  "max_thin_survivor": null,
+  "P_top": 552882329,
+  "n1": 232792581,
+  "A": 552882329
+ },
+ {
+  "k": 22,
+  "D": 200,
+  "need": 10131.3744091738,
+  "schoenfeld": {
+   "T0": 491450960,
+   "steps_at_T0": 538,
+   "theta_lower_at_T0": 10766.925521411471
+  },
+  "dusart2010": {
+   "T0": 5164452559,
+   "steps_at_T0": 453,
+   "theta_lower_at_T0": 10131.37441935456
+  },
+  "T0_used": 491450960,
+  "theorem_used": "schoenfeld",
+  "Pthr": 491450960,
+  "n_thin_tested": 0,
+  "n_thin_survivors": 0,
+  "max_thin_survivor": null,
+  "P_top": 491450959,
+  "n1": 232792582,
+  "A": 491450959
+ }
+]

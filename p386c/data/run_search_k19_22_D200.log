@@ -1,0 +1,14 @@
+k=19 D=200 A=631865519 starts=32899355 blocks=15024873483 stage1=1554882 survivors=15 max_pb=631874041 expected_frac=1.03e-04
+k=20 D=200 A=552882329 starts=28988846 blocks=14035281266 stage1=119 survivors=0 max_pb=552891631 expected_frac=7.90e-09
+k=21 D=200 A=552882329 starts=28988846 blocks=14737767196 stage1=1529823 survivors=21 max_pb=552892069 expected_frac=1.04e-04
+k=22 D=200 A=491450959 starts=25928904 blocks=13897362400 stage1=121 survivors=1 max_pb=491460637 expected_frac=7.93e-09
+data/surv_k19_D200.txt: k=19 survivors=15 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [(21, 19)])
+data/surv_k20_D200.txt: k=20 survivors=0 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [])
+data/surv_k21_D200.txt: k=21 survivors=21 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [])
+data/surv_k22_D200.txt: k=22 survivors=1 exact solutions with n>=2k: []  (n<2k, i.e. symmetric/out of range: [(23, 22)])
+k=19 blocks.c time:  1001,06 real 993,22 user 1,69 sys
+k=20 blocks.c time:  756,32 real 748,54 user 1,67 sys
+k=21 blocks.c time:  1006,93 real 997,72 user 2,06 sys
+k=22 blocks.c time:  724,84 real 719,13 user 1,19 sys
+exact.py time (4 files):  38,03 real 36,37 user 1,33 sys
+machine: Apple M4 (shared with other jobs), clang -O2, one core per process

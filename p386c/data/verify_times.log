@@ -1,0 +1,18 @@
+# CPU times of checks/verify.py (/usr/bin/time -l; Apple M4 shared with other jobs, nice 5, one core per process)
+# First run (30 Dec 2026, ~17:15-17:40 CET). The raw /usr/bin/time files of this run were in a scratch folder
+# (work.noindex) that has since been deleted; the numbers below were copied from them during the session.
+k=19      real  882.12 s  user 841.73 s  sys 4.43 s  max RSS 3,035,742,208 B
+k=20      real  485.67 s  user 480.15 s  sys 1.81 s  max RSS 2,842,542,080 B
+k=21      real  767.05 s  user 747.17 s  sys 2.68 s  max RSS 2,905,915,392 B
+k=22      real  537.56 s  user 516.74 s  sys 2.61 s  max RSS 2,693,414,912 B
+k=2..18   real  110.05 s  user 106.04 s  sys 0.80 s  max RSS 1,670,299,648 B
+# Rerun (30 Dec 2026, ~18:20 CET) after adding the assertion that the blocks tested in all windows equal nblocks.
+# Raw /usr/bin/time output: verify_k20_20_D200.time, verify_k22_22_D200.time, verify_k2_18_D200.time.
+# The verify_k20_20, verify_k22_22 and verify_k2_18 logs are from this rerun; their result rows are identical
+# to the first run (and k=2..18 to ackvqu's verify_D200.log).
+20_20     418,95 real 398,30 user 5,52 sys
+ 2355478528 maximum resident set size
+22_22     409,27 real 388,96 user 5,08 sys
+ 2392784896 maximum resident set size
+2_18      77,07 real 73,80 user 2,08 sys
+ 1364295680 maximum resident set size

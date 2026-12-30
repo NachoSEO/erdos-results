@@ -1,0 +1,2 @@
+{"k": 22, "L": 232792560, "R": "19/9", "n1": 232792582, "Pthr": 491450960, "T0": 491450960, "thin_survivors": 0, "A": 491450959, "blocks": 13897362400, "filter_survivors": 1, "solutions": []}
+VERIFIED: for 22 <= k <= 22 and 2k <= n <= 10^200, the only n with C(n,k) a product of consecutive primes are []
