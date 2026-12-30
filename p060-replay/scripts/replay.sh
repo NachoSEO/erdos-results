@@ -30,6 +30,8 @@ cd "$WORK/src" || exit 1
 (cd erdos-60 && shasum -a 256 -c <(/usr/bin/grep -v '^#' "$REPO/logs/source-sha256.txt") > "$LOGS/source-sha256.check") \
   || { echo "source hash mismatch"; /usr/bin/grep -v ': OK$' "$LOGS/source-sha256.check"; exit 1; }
 echo "$(/usr/bin/grep -c ': OK$' "$LOGS/source-sha256.check") files match logs/source-sha256.txt"
+# keep a hash-checked copy of the manifest outside the sandbox-writable area, before any sandboxed code runs
+/bin/cp "$WORK/src/erdos-60/lake-manifest.json" "$ROOT/lake-manifest.json" || exit 1
 
 say "2. static audit (no code run)"
 "$REPO/scripts/audit_sources.sh" "$WORK/src/erdos-60" | tee "$LOGS/audit.txt" || { echo "audit failed"; exit 1; }
@@ -48,7 +50,7 @@ tail -2 "$LOGS/fetch.log" | tr '\r' '\n' | tail -2
 # accept only 40-hex commit ids, and require each to equal its rev in lake-manifest.json
 "$RUN" build-offline.sb /bin/bash -c 'for d in .lake/packages/*; do printf "%s %s\n" "$(basename "$d")" "$(head -c 41 "$d/.git/HEAD")"; done' \
   > "$LOGS/packages.raw" 2>&1 || { echo "package read failed"; exit 1; }
-python3 -I - "$LOGS/packages.raw" "$WORK/src/erdos-60/lake-manifest.json" > "$LOGS/packages.txt" <<'PY' || { cat "$LOGS/packages.txt"; exit 1; }
+python3 -I - "$LOGS/packages.raw" "$ROOT/lake-manifest.json" > "$LOGS/packages.txt" <<'PY' || { cat "$LOGS/packages.txt"; exit 1; }
 import json, re, sys
 raw = open(sys.argv[1]).read().split("\n")
 man = {p["name"]: p.get("rev") for p in json.load(open(sys.argv[2]))["packages"]}
@@ -63,6 +65,9 @@ for line in raw:
     ok = man.get(name) == rev
     print(f"{name} {rev} {'matches manifest' if ok else 'MISMATCH with manifest'}")
     bad |= not ok
+seen = {l.split()[0] for l in raw if re.fullmatch(r"[A-Za-z0-9_.-]+ [0-9a-f]{40}", l.strip())}
+if not seen or seen != set(man):
+    print(f"PACKAGE SET MISMATCH: reported {sorted(seen)}, manifest {sorted(man)}"); bad = 1
 sys.exit(bad)
 PY
 cat "$LOGS/packages.txt"; rm -f "$LOGS/packages.raw"
