@@ -1,0 +1,19 @@
+# anneal838 runs (exact counts; files in data/anneal/, recounted by verify_witness.py)
+data/anneal/r15_s1.txt 15 points, total 1171
+data/anneal/r15_s2.txt 15 points, total 1171
+data/anneal/r15_s3.txt 15 points, total 1171
+data/anneal/r15_s4.txt 15 points, total 1171
+data/anneal/r15_s5.txt 15 points, total 1171
+data/anneal/r15_s6.txt 15 points, total 1176
+data/anneal/r16_from4_s3.txt 16 points, total 1522
+data/anneal/r16_from62_s5.txt 16 points, total 1522
+data/anneal/r16_from67_s1.txt 16 points, total 1532
+data/anneal/r16_from67_s2.txt 16 points, total 1522
+data/anneal/r16_s1.txt 16 points, total 1526
+data/anneal/r16_s2.txt 16 points, total 1522
+data/anneal/r16_s3.txt 16 points, total 1522
+data/anneal/r16_s4.txt 16 points, total 1530
+data/anneal/r16_s5.txt 16 points, total 1522
+data/anneal/r16_s6.txt 16 points, total 1522
+data/anneal/r16_s7.txt 16 points, total 1522
+r16_from*: started from a 15-point realization (coordinates x300) plus the point (123457, -987651); r16_from67_s1: 2e6 iterations, others 1e7

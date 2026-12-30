@@ -1,0 +1,15 @@
+Cross-checks of the budget-594 run (N=15, K=8) with the separately written second838.cpp
+(pair-by-pair sign assignment, direct axiom tests, no counting identities, own canonical form).
+
+second838 count 9  -> order types on 4..9 points: 2 3 16 135 3315 158830   (chain838 gives the same)
+
+step from level m (all parents, or every s-th parent from offset o) ; children compared with the
+chain838 level m+1 file re-encoded in second838's canonical form:
+  level 8 -> 9   all 265 parents      : 3826 children, set IDENTICAL to chain838 level 9 (3826)
+  level 9 -> 10  all 3826 parents     : 45555 children, set IDENTICAL to chain838 level 10 (45555)
+  level 10 -> 11 every 100th (456)    : 34789 children, 0 missing from chain838 level 11 (506913)
+  level 11 -> 12 every 1000th (507)   : 18813 children, 0 missing from chain838 level 12 (2821081)
+  level 12 -> 13 every 5000th (565)   : 7326 children, 0 missing from chain838 level 13 (4642190)
+
+consistency with the budget-580 run: the budget-594 level files filtered to W <= 580
+(levelstats.py) give 190939 patterns at size 11 and 491451 at size 12, the published counts.

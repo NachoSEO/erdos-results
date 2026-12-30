@@ -1,0 +1,26 @@
+chain838 N=15 B=580 K=8 threads=2
+  m=4 L=1 coef: 1365
+  m=5 L=5 coef: 1365 15015
+  m=6 L=30 coef: 2730 15015 150150
+  m=7 L=105 coef: 4095 15015 75075 675675
+  m=8 L=280 coef: 5460 15015 50050 225225 1801800
+  m=9 L=252 coef: 2730 6006 15015 45045 180180
+  m=10 L=2520 coef: 16380 30030 60060 135135 360360
+  m=11 L=2310 coef: 9555 15015 25025 45045 90090
+  m=12 L=27720 coef: 76440 105105 150150 225225 360360
+  m=13 L=25740 coef: 49140 60060 75075 96525 128700
+  m=14 L=24024 coef: 32760 36036 40040 45045 51480
+  m=15 L=45045 coef: 45045 45045 45045 45045 45045
+level  4: patterns 1  (nodes 13, complete 4, badT 0, kept-with-dups 4)  t=0.0s
+level  5: patterns 1  (nodes 42, complete 12, badT 0, kept-with-dups 12)  t=0.0s
+level  6: patterns 5  (nodes 110, complete 26, badT 0, kept-with-dups 26)  t=0.0s
+level  7: patterns 26  (nodes 1198, complete 236, badT 0, kept-with-dups 236)  t=0.0s
+level  8: patterns 228  (nodes 11948, complete 1530, badT 0, kept-with-dups 1530)  t=0.0s
+level  9: patterns 2675  (nodes 198904, complete 17494, badT 0, kept-with-dups 17336)  t=0.0s
+level 10: patterns 27086  (nodes 4104205, complete 194785, badT 0, kept-with-dups 187148)  t=0.6s
+level 11: patterns 190939  (nodes 73037572, complete 1530621, badT 0, kept-with-dups 1372003)  t=9.0s
+level 12: patterns 491451  (nodes 877671094, complete 5008287, badT 0, kept-with-dups 3711145)  t=113.3s
+level 13: patterns 165618  (nodes 3903136568, complete 2757487, badT 0, kept-with-dups 1301409)  t=1083.7s
+level 14: patterns 192  (nodes 2208853333, complete 38469, badT 0, kept-with-dups 1592)  t=1517.0s
+level 15: patterns 0  (nodes 4059977, complete 0, badT 0, kept-with-dups 0)  t=1517.8s
+./chain838 15 580 8 2 -  2164,88s user 6,41s system 143% cpu 25:17,77 total

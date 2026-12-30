@@ -1,0 +1,229 @@
+# bfp838.py on data/survivors15_B594.bin (3-term relations; LP search, exact multipliers)
+pattern 0: total 1168: certificate with 418 inequalities
+pattern 1: total 1170: certificate with 412 inequalities
+pattern 2: total 1170: certificate with 410 inequalities
+pattern 3: total 1170: LP feasible (no BFP certificate)
+pattern 4: total 1170: LP feasible (no BFP certificate)
+pattern 5: total 1170: certificate with 394 inequalities
+pattern 6: total 1170: certificate with 382 inequalities
+pattern 7: total 1170: certificate with 397 inequalities
+pattern 8: total 1170: certificate with 388 inequalities
+pattern 9: total 1170: certificate with 412 inequalities
+pattern 10: total 1168: certificate with 411 inequalities
+pattern 11: total 1168: certificate with 412 inequalities
+pattern 12: total 1170: certificate with 397 inequalities
+pattern 13: total 1169: LP feasible (no BFP certificate)
+pattern 14: total 1170: LP feasible (no BFP certificate)
+pattern 15: total 1170: LP feasible (no BFP certificate)
+pattern 16: total 1170: LP feasible (no BFP certificate)
+pattern 17: total 1170: certificate with 387 inequalities
+pattern 18: total 1168: certificate with 409 inequalities
+pattern 19: total 1170: certificate with 411 inequalities
+pattern 20: total 1170: certificate with 403 inequalities
+pattern 21: total 1170: certificate with 408 inequalities
+pattern 22: total 1170: certificate with 413 inequalities
+pattern 23: total 1170: certificate with 403 inequalities
+pattern 24: total 1170: certificate with 404 inequalities
+pattern 25: total 1170: certificate with 399 inequalities
+pattern 26: total 1170: certificate with 409 inequalities
+pattern 27: total 1170: certificate with 405 inequalities
+pattern 28: total 1170: certificate with 410 inequalities
+pattern 29: total 1170: certificate with 400 inequalities
+pattern 30: total 1170: certificate with 391 inequalities
+pattern 31: total 1170: certificate with 404 inequalities
+pattern 32: total 1168: certificate with 404 inequalities
+pattern 33: total 1170: certificate with 395 inequalities
+pattern 34: total 1170: certificate with 405 inequalities
+pattern 35: total 1170: certificate with 407 inequalities
+pattern 36: total 1170: certificate with 403 inequalities
+pattern 37: total 1170: certificate with 398 inequalities
+pattern 38: total 1170: certificate with 391 inequalities
+pattern 39: total 1170: certificate with 401 inequalities
+pattern 40: total 1170: certificate with 403 inequalities
+pattern 41: total 1170: certificate with 409 inequalities
+pattern 42: total 1170: certificate with 411 inequalities
+pattern 43: total 1170: certificate with 412 inequalities
+pattern 44: total 1170: certificate with 409 inequalities
+pattern 45: total 1170: certificate with 400 inequalities
+pattern 46: total 1170: certificate with 403 inequalities
+pattern 47: total 1170: certificate with 401 inequalities
+pattern 48: total 1169: certificate with 406 inequalities
+pattern 49: total 1170: certificate with 402 inequalities
+pattern 50: total 1169: certificate with 403 inequalities
+pattern 51: total 1168: certificate with 406 inequalities
+pattern 52: total 1169: certificate with 406 inequalities
+pattern 53: total 1170: certificate with 396 inequalities
+pattern 54: total 1170: certificate with 397 inequalities
+pattern 55: total 1170: certificate with 402 inequalities
+pattern 56: total 1168: certificate with 410 inequalities
+pattern 57: total 1168: certificate with 413 inequalities
+pattern 58: total 1170: certificate with 403 inequalities
+pattern 59: total 1170: LP feasible (no BFP certificate)
+pattern 60: total 1170: LP feasible (no BFP certificate)
+pattern 61: total 1170: LP feasible (no BFP certificate)
+pattern 62: total 1168: LP feasible (no BFP certificate)
+pattern 63: total 1170: LP feasible (no BFP certificate)
+pattern 64: total 1170: LP feasible (no BFP certificate)
+pattern 65: total 1170: LP feasible (no BFP certificate)
+pattern 66: total 1170: LP feasible (no BFP certificate)
+pattern 67: total 1167: LP feasible (no BFP certificate)
+pattern 68: total 1170: certificate with 405 inequalities
+pattern 69: total 1170: certificate with 379 inequalities
+pattern 70: total 1170: certificate with 412 inequalities
+pattern 71: total 1170: certificate with 408 inequalities
+pattern 72: total 1170: certificate with 389 inequalities
+pattern 73: total 1170: certificate with 371 inequalities
+pattern 74: total 1170: certificate with 399 inequalities
+pattern 75: total 1170: certificate with 397 inequalities
+pattern 76: total 1170: certificate with 406 inequalities
+pattern 77: total 1170: certificate with 411 inequalities
+pattern 78: total 1170: certificate with 397 inequalities
+pattern 79: total 1169: certificate with 399 inequalities
+pattern 80: total 1170: certificate with 406 inequalities
+pattern 81: total 1170: certificate with 404 inequalities
+pattern 82: total 1170: certificate with 411 inequalities
+pattern 83: total 1170: certificate with 400 inequalities
+pattern 84: total 1170: certificate with 401 inequalities
+pattern 85: total 1169: certificate with 404 inequalities
+pattern 86: total 1170: LP feasible (no BFP certificate)
+pattern 87: total 1170: LP feasible (no BFP certificate)
+pattern 88: total 1170: LP feasible (no BFP certificate)
+pattern 89: total 1170: LP feasible (no BFP certificate)
+pattern 90: total 1170: LP feasible (no BFP certificate)
+pattern 91: total 1168: LP feasible (no BFP certificate)
+pattern 92: total 1169: LP feasible (no BFP certificate)
+pattern 93: total 1170: LP feasible (no BFP certificate)
+pattern 94: total 1168: LP feasible (no BFP certificate)
+pattern 95: total 1170: LP feasible (no BFP certificate)
+pattern 96: total 1170: LP feasible (no BFP certificate)
+pattern 97: total 1168: LP feasible (no BFP certificate)
+pattern 98: total 1170: LP feasible (no BFP certificate)
+pattern 99: total 1169: LP feasible (no BFP certificate)
+pattern 100: total 1170: LP feasible (no BFP certificate)
+pattern 101: total 1168: certificate with 398 inequalities
+pattern 102: total 1169: certificate with 396 inequalities
+pattern 103: total 1170: certificate with 385 inequalities
+pattern 104: total 1170: certificate with 399 inequalities
+pattern 105: total 1170: certificate with 394 inequalities
+pattern 106: total 1170: certificate with 407 inequalities
+pattern 107: total 1170: certificate with 404 inequalities
+pattern 108: total 1168: certificate with 410 inequalities
+pattern 109: total 1170: certificate with 407 inequalities
+pattern 110: total 1170: certificate with 402 inequalities
+pattern 111: total 1170: certificate with 408 inequalities
+pattern 112: total 1167: certificate with 409 inequalities
+pattern 113: total 1170: LP feasible (no BFP certificate)
+pattern 114: total 1170: LP feasible (no BFP certificate)
+pattern 115: total 1170: certificate with 400 inequalities
+pattern 116: total 1170: certificate with 407 inequalities
+pattern 117: total 1170: certificate with 403 inequalities
+pattern 118: total 1168: certificate with 402 inequalities
+pattern 119: total 1168: certificate with 409 inequalities
+pattern 120: total 1170: certificate with 411 inequalities
+pattern 121: total 1170: certificate with 411 inequalities
+pattern 122: total 1170: LP feasible (no BFP certificate)
+pattern 123: total 1170: LP feasible (no BFP certificate)
+pattern 124: total 1170: LP feasible (no BFP certificate)
+pattern 125: total 1168: LP feasible (no BFP certificate)
+pattern 126: total 1170: certificate with 398 inequalities
+pattern 127: total 1170: certificate with 397 inequalities
+pattern 128: total 1170: certificate with 391 inequalities
+pattern 129: total 1170: certificate with 395 inequalities
+pattern 130: total 1168: certificate with 405 inequalities
+pattern 131: total 1170: certificate with 405 inequalities
+pattern 132: total 1170: certificate with 395 inequalities
+pattern 133: total 1170: certificate with 399 inequalities
+pattern 134: total 1170: certificate with 396 inequalities
+pattern 135: total 1170: certificate with 390 inequalities
+pattern 136: total 1168: certificate with 413 inequalities
+pattern 137: total 1169: certificate with 399 inequalities
+pattern 138: total 1168: certificate with 402 inequalities
+pattern 139: total 1170: certificate with 404 inequalities
+pattern 140: total 1170: certificate with 395 inequalities
+pattern 141: total 1170: certificate with 413 inequalities
+pattern 142: total 1170: certificate with 409 inequalities
+pattern 143: total 1170: certificate with 409 inequalities
+pattern 144: total 1170: certificate with 400 inequalities
+pattern 145: total 1169: certificate with 409 inequalities
+pattern 146: total 1170: certificate with 398 inequalities
+pattern 147: total 1169: certificate with 399 inequalities
+pattern 148: total 1170: certificate with 386 inequalities
+pattern 149: total 1170: certificate with 385 inequalities
+pattern 150: total 1169: LP feasible (no BFP certificate)
+pattern 151: total 1170: LP feasible (no BFP certificate)
+pattern 152: total 1170: LP feasible (no BFP certificate)
+pattern 153: total 1169: LP feasible (no BFP certificate)
+pattern 154: total 1170: certificate with 410 inequalities
+pattern 155: total 1170: certificate with 409 inequalities
+pattern 156: total 1170: certificate with 401 inequalities
+pattern 157: total 1170: certificate with 405 inequalities
+pattern 158: total 1168: certificate with 413 inequalities
+pattern 159: total 1170: LP feasible (no BFP certificate)
+pattern 160: total 1170: LP feasible (no BFP certificate)
+pattern 161: total 1170: LP feasible (no BFP certificate)
+pattern 162: total 1170: LP feasible (no BFP certificate)
+pattern 163: total 1170: LP feasible (no BFP certificate)
+pattern 164: total 1168: LP feasible (no BFP certificate)
+pattern 165: total 1170: LP feasible (no BFP certificate)
+pattern 166: total 1168: LP feasible (no BFP certificate)
+pattern 167: total 1169: certificate with 401 inequalities
+pattern 168: total 1169: certificate with 403 inequalities
+pattern 169: total 1170: certificate with 391 inequalities
+pattern 170: total 1170: certificate with 385 inequalities
+pattern 171: total 1170: certificate with 390 inequalities
+pattern 172: total 1170: certificate with 388 inequalities
+pattern 173: total 1170: certificate with 405 inequalities
+pattern 174: total 1170: certificate with 408 inequalities
+pattern 175: total 1167: certificate with 407 inequalities
+pattern 176: total 1170: certificate with 404 inequalities
+pattern 177: total 1170: certificate with 408 inequalities
+pattern 178: total 1170: certificate with 405 inequalities
+pattern 179: total 1169: certificate with 391 inequalities
+pattern 180: total 1169: certificate with 396 inequalities
+pattern 181: total 1170: certificate with 397 inequalities
+pattern 182: total 1170: certificate with 403 inequalities
+pattern 183: total 1170: certificate with 402 inequalities
+pattern 184: total 1170: certificate with 411 inequalities
+pattern 185: total 1170: certificate with 398 inequalities
+pattern 186: total 1169: certificate with 405 inequalities
+pattern 187: total 1170: certificate with 408 inequalities
+pattern 188: total 1170: certificate with 400 inequalities
+pattern 189: total 1170: certificate with 408 inequalities
+pattern 190: total 1170: certificate with 407 inequalities
+pattern 191: total 1170: certificate with 418 inequalities
+pattern 192: total 1170: certificate with 411 inequalities
+pattern 193: total 1170: certificate with 415 inequalities
+pattern 194: total 1170: certificate with 404 inequalities
+pattern 195: total 1170: certificate with 403 inequalities
+pattern 196: total 1170: certificate with 382 inequalities
+pattern 197: total 1170: certificate with 391 inequalities
+pattern 198: total 1170: LP feasible (no BFP certificate)
+pattern 199: total 1170: certificate with 389 inequalities
+pattern 200: total 1170: LP feasible (no BFP certificate)
+pattern 201: total 1170: LP feasible (no BFP certificate)
+
+# realize838.py (numerical search, exact integer check)
+pattern 67: REALIZED
+pattern 97: no realization found in 400 starts (least number of wrong triples 4)
+pattern 13: no realization found in 400 starts (least number of wrong triples 5)
+pattern 153: REALIZED
+pattern 62: REALIZED
+pattern 125: no realization found in 400 starts (least number of wrong triples 3)
+pattern 92: REALIZED
+pattern 91: REALIZED
+pattern 164: REALIZED
+pattern 99: no realization found in 400 starts (least number of wrong triples 4)
+pattern 94: REALIZED
+pattern 166: REALIZED
+pattern 150: REALIZED
+pattern 4: REALIZED (300 starts)
+
+# walk838.py completeness probe (T = 1170)
+real15/real_150.txt: 10780 accepted moves, 1 distinct labelled order types written to walk/w_150.bin
+real15/real_4.txt: 4632 accepted moves, 1 distinct labelled order types written to walk/w_4.bin
+real15/real_62.txt: 6910 accepted moves, 5 distinct labelled order types written to walk/w_62.bin
+real15/real_67.txt: 6886 accepted moves, 4 distinct labelled order types written to walk/w_67.bin
+distinct order types visited (second838 canonical form): 8; not among the 202 survivors: 0
+survivors visited: 4 61 62 63 64 65 67 150
+relabel838.py: walk point sets matched to survivors 61 62 63 64 65 67 (same as second838)
+relabel838.py control: data/anneal/r15_s1.txt (1171) and Txena's published 1171 set: NOT among the survivors
