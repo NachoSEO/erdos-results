@@ -1,0 +1,195 @@
+== stored lists, witnesses, counting code
+  OK  C4: brute 1 = trace 1 = 1
+  OK  K4: brute 3 = trace 3 = 3
+  OK  K5: brute 15 = trace 15 = 15
+  OK  K_{3,3}: brute 9 = trace 9 = 9
+  OK  cube Q3: brute 6 = trace 6 = 6
+  OK  Petersen: brute 0 = trace 0 = 0
+  OK  c4_free rejects C4, K4, K_{3,3}, Q3 and accepts Petersen
+  OK  one added edge: (A^3)[u][v] = brute-force count (20 random C4-free graphs on 9 vertices, all non-edges): 0 mismatches
+  OK  two added edges: method 1 = method 2 = brute force (3000 pairs): 0 mismatches
+  OK  reduction at n=7: min #C4 over all graphs with 10 edges = 1; L(n,ex)+1: 1; L(n,ex-1)+2: 1
+  OK  reduction at n=8: min #C4 over all graphs with 12 edges = 1; L(n,ex)+1: 1; L(n,ex-1)+2: 1
+  OK  reduction at n=9: min #C4 over all graphs with 14 edges = 1; L(n,ex)+1: 1; L(n,ex-1)+2: 1
+TMP/L_10_15.g6: 1 graphs; n=10, e=15, C4-free: True; pairwise non-isomorphic: True
+  OK  list check accepts the Petersen graph as L_10_15
+TMP/L_10_14.g6: 1 graphs; n=10, e=14, C4-free: False; pairwise non-isomorphic: True
+  OK  list check rejects a wrong edge count
+TMP/L_8_12.g6: 1 graphs; n=8, e=12, C4-free: False; pairwise non-isomorphic: True
+  OK  list check rejects a graph with 4-cycles (cube)
+TMP/L_10_15.g6: 2 graphs; n=10, e=15, C4-free: True; pairwise non-isomorphic: False
+  OK  list check rejects an isomorphic duplicate (relabelled Petersen)
+SELF-TEST PASSED
+n=20: 47 edges (ex+1 = 47), 4-cycles: brute force 3, trace 3, claimed 3: OK
+n=20: 47 edges (ex+1 = 47), 4-cycles: brute force 3, trace 3, claimed 3: OK
+n=21: 51 edges (ex+1 = 51), 4-cycles: brute force 3, trace 3, claimed 3: OK
+n=21: 51 edges (ex+1 = 51), 4-cycles: brute force 3, trace 3, claimed 3: OK
+n=22: 53 edges (ex+1 = 53), 4-cycles: brute force 1, trace 1, claimed 1: OK
+n=22: 53 edges (ex+1 = 53), 4-cycles: brute force 1, trace 1, claimed 1: OK
+n=23: 57 edges (ex+1 = 57), 4-cycles: brute force 3, trace 3, claimed 3: OK
+n=23: 57 edges (ex+1 = 57), 4-cycles: brute force 3, trace 3, claimed 3: OK
+n=28: 77 edges (ex+1 = 77), 4-cycles: brute force 3, trace 3, claimed 3: OK
+n=28: 77 edges (ex+1 = 77), 4-cycles: brute force 3, trace 3, claimed 3: OK
+n=29: 81 edges (ex+1 = 81), 4-cycles: brute force 3, trace 3, claimed 3: OK
+n=29: 81 edges (ex+1 = 81), 4-cycles: brute force 3, trace 3, claimed 3: OK
+n=34: 103 edges (ex+1 = 103), 4-cycles: brute force 3, trace 3, claimed 3: OK
+n=34: 103 edges (ex+1 = 103), 4-cycles: brute force 3, trace 3, claimed 3: OK
+WITNESSES OK
+lists/L_20_45.g6: 16 graphs; n=20, e=45, C4-free: True; pairwise non-isomorphic: True
+lists/L_20_46.g6: 1 graphs; n=20, e=46, C4-free: True; pairwise non-isomorphic: True
+lists/L_21_49.g6: 4 graphs; n=21, e=49, C4-free: True; pairwise non-isomorphic: True
+lists/L_21_50.g6: 1 graphs; n=21, e=50, C4-free: True; pairwise non-isomorphic: True
+lists/L_22_51.g6: 958 graphs; n=22, e=51, C4-free: True; pairwise non-isomorphic: True
+lists/L_22_52.g6: 13 graphs; n=22, e=52, C4-free: True; pairwise non-isomorphic: True
+lists/L_23_55.g6: 85 graphs; n=23, e=55, C4-free: True; pairwise non-isomorphic: True
+lists/L_23_56.g6: 1 graphs; n=23, e=56, C4-free: True; pairwise non-isomorphic: True
+lists/L_24_59.g6: 20 graphs; n=24, e=59, C4-free: True; pairwise non-isomorphic: True
+lists/L_25_63.g6: 9 graphs; n=25, e=63, C4-free: True; pairwise non-isomorphic: True
+lists/L_26_67.g6: 8 graphs; n=26, e=67, C4-free: True; pairwise non-isomorphic: True
+lists/L_27_71.g6: 7 graphs; n=27, e=71, C4-free: True; pairwise non-isomorphic: True
+lists/L_28_75.g6: 23 graphs; n=28, e=75, C4-free: True; pairwise non-isomorphic: True
+lists/L_28_76.g6: 1 graphs; n=28, e=76, C4-free: True; pairwise non-isomorphic: True
+lists/L_29_79.g6: 44 graphs; n=29, e=79, C4-free: True; pairwise non-isomorphic: True
+lists/L_29_80.g6: 2 graphs; n=29, e=80, C4-free: True; pairwise non-isomorphic: True
+lists/L_34_101.g6: 7 graphs; n=34, e=101, C4-free: True; pairwise non-isomorphic: True
+lists/L_34_102.g6: 1 graphs; n=34, e=102, C4-free: True; pairwise non-isomorphic: True
+LISTS OK
+== Afzaly-McKay census files
+c4_n20e46.s6: OK
+c4_n21e50.s6: OK
+c4_n22e52.s6: OK
+c4_n23e56.s6: OK
+c4_n24e59.s6: OK
+c4_n25e63.s6: OK
+c4_n26e67.s6: OK
+c4_n27e71.s6: OK
+c4_n28e76.s6: OK
+c4_n29e80.s6: OK
+c4_n33e96.s6: OK
+c4_n34e102.s6: OK
+== small-n controls against geng -f
+OK  unpruned L(11,15): 2966 vs geng 2966
+OK  unpruned L(11,16): 971 vs geng 971
+OK  unpruned L(11,17): 146 vs geng 146
+OK  unpruned L(11,18): 11 vs geng 11
+OK  unpruned L(12,18): 5836 vs geng 5836
+OK  unpruned L(12,19): 1013 vs geng 1013
+OK  unpruned L(12,20): 82 vs geng 82
+OK  unpruned L(12,21): 3 vs geng 3
+OK  unpruned L(13,21): 9448 vs geng 9448
+OK  unpruned L(13,22): 916 vs geng 916
+OK  unpruned L(13,23): 39 vs geng 39
+OK  unpruned L(13,24): 2 vs geng 2
+OK  unpruned L(14,24): 14129 vs geng 14129
+OK  unpruned L(14,25): 818 vs geng 818
+OK  unpruned L(14,26): 24 vs geng 24
+OK  unpruned L(14,27): 1 vs geng 1
+OK  unpruned L(15,27): 22167 vs geng 22167
+OK  unpruned L(15,28): 852 vs geng 852
+OK  unpruned L(15,29): 22 vs geng 22
+OK  unpruned L(15,30): 2 vs geng 2
+OK  pruned top L(14,25): 818 vs geng 818
+OK  pruned top L(14,26): 24 vs geng 24
+OK  pruned top L(14,27): 1 vs geng 1
+OK  pruned level C(11,16,k=2) [top n=14]: 130 vs geng 130
+OK  pruned level C(11,17,k=1) [top n=14]: 144 vs geng 144
+OK  pruned level C(11,18,k=1) [top n=14]: 11 vs geng 11
+OK  pruned level C(12,19,k=2) [top n=14]: 550 vs geng 550
+OK  pruned level C(12,20,k=1) [top n=14]: 82 vs geng 82
+OK  pruned level C(12,21,k=1) [top n=14]: 3 vs geng 3
+OK  pruned level C(13,22,k=2) [top n=14]: 786 vs geng 786
+OK  pruned level C(13,23,k=1) [top n=14]: 39 vs geng 39
+OK  pruned level C(13,24,k=0) [top n=14]: 2 vs geng 2
+OK  pruned top L(15,27): 22167 vs geng 22167
+OK  pruned top L(15,28): 852 vs geng 852
+OK  pruned top L(15,29): 22 vs geng 22
+OK  pruned top L(15,30): 2 vs geng 2
+OK  pruned level C(11,15,k=2) [top n=15]: 25 vs geng 25
+OK  pruned level C(11,16,k=1) [top n=15]: 721 vs geng 721
+OK  pruned level C(11,17,k=1) [top n=15]: 146 vs geng 146
+OK  pruned level C(11,18,k=0) [top n=15]: 11 vs geng 11
+OK  pruned level C(12,18,k=2) [top n=15]: 1051 vs geng 1051
+OK  pruned level C(12,19,k=1) [top n=15]: 1006 vs geng 1006
+OK  pruned level C(12,20,k=1) [top n=15]: 82 vs geng 82
+OK  pruned level C(12,21,k=0) [top n=15]: 3 vs geng 3
+OK  pruned level C(13,21,k=2) [top n=15]: 5173 vs geng 5173
+OK  pruned level C(13,22,k=1) [top n=15]: 916 vs geng 916
+OK  pruned level C(13,23,k=1) [top n=15]: 39 vs geng 39
+OK  pruned level C(13,24,k=0) [top n=15]: 2 vs geng 2
+OK  pruned level C(14,24,k=2) [top n=15]: 11616 vs geng 11616
+OK  pruned level C(14,25,k=1) [top n=15]: 818 vs geng 818
+OK  pruned level C(14,26,k=0) [top n=15]: 24 vs geng 24
+OK  pruned level C(14,27,k=-1) [top n=15]: 1 vs geng 1
+OK  pruned top L(16,31): 1186 vs geng 1186
+OK  pruned top L(16,32): 26 vs geng 26
+OK  pruned top L(16,33): 2 vs geng 2
+OK  pruned level C(11,16,k=2) [top n=16]: 130 vs geng 130
+OK  pruned level C(11,17,k=1) [top n=16]: 144 vs geng 144
+OK  pruned level C(11,18,k=1) [top n=16]: 11 vs geng 11
+OK  pruned level C(12,19,k=2) [top n=16]: 550 vs geng 550
+OK  pruned level C(12,20,k=1) [top n=16]: 82 vs geng 82
+OK  pruned level C(12,21,k=1) [top n=16]: 3 vs geng 3
+OK  pruned level C(13,22,k=2) [top n=16]: 786 vs geng 786
+OK  pruned level C(13,23,k=1) [top n=16]: 39 vs geng 39
+OK  pruned level C(13,24,k=1) [top n=16]: 2 vs geng 2
+OK  pruned level C(14,25,k=2) [top n=16]: 795 vs geng 795
+OK  pruned level C(14,26,k=1) [top n=16]: 24 vs geng 24
+OK  pruned level C(14,27,k=1) [top n=16]: 1 vs geng 1
+OK  pruned level C(15,28,k=2) [top n=16]: 843 vs geng 843
+OK  pruned level C(15,29,k=1) [top n=16]: 22 vs geng 22
+OK  pruned level C(15,30,k=0) [top n=16]: 2 vs geng 2
+OK  star L(14,26): 24 vs geng 24
+OK  star L(14,27): 1 vs geng 1
+OK  star L(15,28): 852 vs geng 852
+OK  star L(15,29): 22 vs geng 22
+OK  star L(15,30): 2 vs geng 2
+OK  star L(16,31): 1186 vs geng 1186
+OK  star L(16,32): 26 vs geng 26
+OK  star L(16,33): 2 vs geng 2
+OK  nested star L(15,28): 852 vs geng 852
+OK  nested star L(16,31): 1186 vs geng 1186
+ALL CONTROLS OK
+== ex(n) for n <= 29 by induction (builds L(n, ex(n)) and the lists the induction needs)
+n= 2 ex=  1: geng -f: 1 graphs with ex edges, 0 with ex+1
+n= 3 ex=  3: geng -f: 1 graphs with ex edges, 0 with ex+1
+n= 4 ex=  4: geng -f: 1 graphs with ex edges, 0 with ex+1
+n= 5 ex=  6: geng -f: 1 graphs with ex edges, 0 with ex+1
+n= 6 ex=  7: geng -f: 4 graphs with ex edges, 0 with ex+1
+n= 7 ex=  9: geng -f: 5 graphs with ex edges, 0 with ex+1
+n= 8 ex= 11: geng -f: 5 graphs with ex edges, 0 with ex+1
+n= 9 ex= 13: geng -f: 10 graphs with ex edges, 0 with ex+1
+n=10 ex= 16: geng -f: 2 graphs with ex edges, 0 with ex+1
+n=11 ex= 18: |L(n,ex)| = 11 (Afzaly-McKay 11); L(n,ex+1) empty: 0 3-extensions of L(10,16)
+n=12 ex= 21: |L(n,ex)| = 3 (Afzaly-McKay 3); L(n,ex+1) empty: by counting
+n=13 ex= 24: |L(n,ex)| = 2 (Afzaly-McKay 2); L(n,ex+1) empty: by counting
+n=14 ex= 27: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: 0 4-extensions of L(13,24)
+n=15 ex= 30: |L(n,ex)| = 2 (Afzaly-McKay 2); L(n,ex+1) empty: 0 4-extensions of L(14,27)
+n=16 ex= 33: |L(n,ex)| = 2 (Afzaly-McKay 2); L(n,ex+1) empty: 0 4-extensions of L(15,30)
+n=17 ex= 36: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: 0 4-extensions of L(16,33)
+n=18 ex= 39: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: 0 4-extensions of L(17,36)
+n=19 ex= 42: |L(n,ex)| = 5 (Afzaly-McKay 5); L(n,ex+1) empty: 0 4-extensions of L(18,39)
+n=20 ex= 46: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: by counting
+n=21 ex= 50: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: by counting
+n=22 ex= 52: |L(n,ex)| = 13 (Afzaly-McKay 13); L(n,ex+1) empty: 0 3-extensions of L(21,50), 0 4-extensions of L(21,49)
+n=23 ex= 56: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: by counting
+n=24 ex= 59: |L(n,ex)| = 20 (Afzaly-McKay 20); L(n,ex+1) empty: 0 4-extensions of L(23,56), 0 5-extensions of L(23,55)
+n=25 ex= 63: |L(n,ex)| = 9 (Afzaly-McKay 9); L(n,ex+1) empty: 0 5-extensions of L(24,59)
+n=26 ex= 67: |L(n,ex)| = 8 (Afzaly-McKay 8); L(n,ex+1) empty: 0 5-extensions of L(25,63)
+n=27 ex= 71: |L(n,ex)| = 7 (Afzaly-McKay 7); L(n,ex+1) empty: 0 5-extensions of L(26,67)
+n=28 ex= 76: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: by counting
+n=29 ex= 80: |L(n,ex)| = 2 (Afzaly-McKay 2); L(n,ex+1) empty: 0 5-extensions of L(28,76)
+n=34 ex=102: L(34,103) empty by counting (103 - ex(33) = 7 > floor(2*103/34) = 6)
+Traceback (most recent call last):
+  File "verify_ex.py", line 65, in <module>
+    main()
+  File "verify_ex.py", line 57, in main
+    c5 = ext(5, os.path.join(D, 'n34', 'L_34_102.g6'), 34); c6 = ext(6, os.path.join(D, 'n34', 'L_34_101.g6'), 34)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "verify_ex.py", line 29, in ext
+    out = subprocess.run([os.path.join(HERE, 'c4ext'), 'ext', str(d), '-1', str(n), '0', '1'], stdin=open(f),
+                                                                                                     ^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/n34/L_34_102.g6'
+
+real	18m21.212s
+user	26m57.881s
+sys	0m35.726s

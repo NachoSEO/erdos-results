@@ -1,0 +1,6 @@
+n=23 ex=56: |L(n,ex)|=1, |L(n,ex-1)|=85, pairs checked=1657755
+  min #C4 after adding 1 edge to L(n,ex):    3  witness ('V????gKCgUCOK?I?c_caGQHECaACSI_`@D@?_cOKOPA?', [(0, 11)])
+  min #C4 after adding 2 edges to L(n,ex-1): 3  witness ('V_??`?EAO?_D?a?PBA@H@I__T@C?FaOIPCICkB?EF_??', [(0, 2), (4, 5)])
+  witness recount: edges 57, 4-cycles brute force 3, trace formula 3
+  witness recount: edges 57, 4-cycles brute force 3, trace formula 3
+=> h(23) = 3  (lower bound: every graph with ex+1 edges and <= 2 four-cycles is one of these augmentations; upper bound: the witness)

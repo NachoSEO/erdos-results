@@ -1,0 +1,35 @@
+n= 2 ex=  1: geng -f: 1 graphs with ex edges, 0 with ex+1
+n= 3 ex=  3: geng -f: 1 graphs with ex edges, 0 with ex+1
+n= 4 ex=  4: geng -f: 1 graphs with ex edges, 0 with ex+1
+n= 5 ex=  6: geng -f: 1 graphs with ex edges, 0 with ex+1
+n= 6 ex=  7: geng -f: 4 graphs with ex edges, 0 with ex+1
+n= 7 ex=  9: geng -f: 5 graphs with ex edges, 0 with ex+1
+n= 8 ex= 11: geng -f: 5 graphs with ex edges, 0 with ex+1
+n= 9 ex= 13: geng -f: 10 graphs with ex edges, 0 with ex+1
+n=10 ex= 16: geng -f: 2 graphs with ex edges, 0 with ex+1
+n=11 ex= 18: |L(n,ex)| = 11 (Afzaly-McKay 11); L(n,ex+1) empty: 0 3-extensions of L(10,16)
+n=12 ex= 21: |L(n,ex)| = 3 (Afzaly-McKay 3); L(n,ex+1) empty: by counting
+n=13 ex= 24: |L(n,ex)| = 2 (Afzaly-McKay 2); L(n,ex+1) empty: by counting
+n=14 ex= 27: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: 0 4-extensions of L(13,24)
+n=15 ex= 30: |L(n,ex)| = 2 (Afzaly-McKay 2); L(n,ex+1) empty: 0 4-extensions of L(14,27)
+n=16 ex= 33: |L(n,ex)| = 2 (Afzaly-McKay 2); L(n,ex+1) empty: 0 4-extensions of L(15,30)
+n=17 ex= 36: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: 0 4-extensions of L(16,33)
+n=18 ex= 39: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: 0 4-extensions of L(17,36)
+n=19 ex= 42: |L(n,ex)| = 5 (Afzaly-McKay 5); L(n,ex+1) empty: 0 4-extensions of L(18,39)
+n=20 ex= 46: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: by counting
+n=21 ex= 50: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: by counting
+n=22 ex= 52: |L(n,ex)| = 13 (Afzaly-McKay 13); L(n,ex+1) empty: 0 3-extensions of L(21,50), 0 4-extensions of L(21,49)
+n=23 ex= 56: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: by counting
+n=24 ex= 59: |L(n,ex)| = 20 (Afzaly-McKay 20); L(n,ex+1) empty: 0 4-extensions of L(23,56), 0 5-extensions of L(23,55)
+n=25 ex= 63: |L(n,ex)| = 9 (Afzaly-McKay 9); L(n,ex+1) empty: 0 5-extensions of L(24,59)
+n=26 ex= 67: |L(n,ex)| = 8 (Afzaly-McKay 8); L(n,ex+1) empty: 0 5-extensions of L(25,63)
+n=27 ex= 71: |L(n,ex)| = 7 (Afzaly-McKay 7); L(n,ex+1) empty: 0 5-extensions of L(26,67)
+n=28 ex= 76: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: by counting
+n=29 ex= 80: |L(n,ex)| = 2 (Afzaly-McKay 2); L(n,ex+1) empty: 0 5-extensions of L(28,76)
+n=34 ex=102: L(34,103) empty by counting (103 - ex(33) = 7 > floor(2*103/34) = 6)
+n=35 ex=106: L(35,107) empty: 0 5-extensions of L(34,102), 0 6-extensions of L(34,101)
+EX VALUES CONFIRMED
+
+real	0m2.102s
+user	0m1.094s
+sys	0m1.178s

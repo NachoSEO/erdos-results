@@ -1,0 +1,164 @@
+== n = 34 from the census list L(33,96)
+ext d=5 k=-1 dmax=33: in 18 cand 18 out 7 nauty 31
+ext d=6 k=-1 dmax=33: in 18 cand 3 out 1 nauty 5
+== ex(n) for n <= 29 by induction (builds L(n, ex(n)) and the lists the induction needs)
+n= 2 ex=  1: geng -f: 1 graphs with ex edges, 0 with ex+1
+n= 3 ex=  3: geng -f: 1 graphs with ex edges, 0 with ex+1
+n= 4 ex=  4: geng -f: 1 graphs with ex edges, 0 with ex+1
+n= 5 ex=  6: geng -f: 1 graphs with ex edges, 0 with ex+1
+n= 6 ex=  7: geng -f: 4 graphs with ex edges, 0 with ex+1
+n= 7 ex=  9: geng -f: 5 graphs with ex edges, 0 with ex+1
+n= 8 ex= 11: geng -f: 5 graphs with ex edges, 0 with ex+1
+n= 9 ex= 13: geng -f: 10 graphs with ex edges, 0 with ex+1
+n=10 ex= 16: geng -f: 2 graphs with ex edges, 0 with ex+1
+n=11 ex= 18: |L(n,ex)| = 11 (Afzaly-McKay 11); L(n,ex+1) empty: 0 3-extensions of L(10,16)
+n=12 ex= 21: |L(n,ex)| = 3 (Afzaly-McKay 3); L(n,ex+1) empty: by counting
+n=13 ex= 24: |L(n,ex)| = 2 (Afzaly-McKay 2); L(n,ex+1) empty: by counting
+n=14 ex= 27: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: 0 4-extensions of L(13,24)
+n=15 ex= 30: |L(n,ex)| = 2 (Afzaly-McKay 2); L(n,ex+1) empty: 0 4-extensions of L(14,27)
+n=16 ex= 33: |L(n,ex)| = 2 (Afzaly-McKay 2); L(n,ex+1) empty: 0 4-extensions of L(15,30)
+n=17 ex= 36: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: 0 4-extensions of L(16,33)
+n=18 ex= 39: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: 0 4-extensions of L(17,36)
+n=19 ex= 42: |L(n,ex)| = 5 (Afzaly-McKay 5); L(n,ex+1) empty: 0 4-extensions of L(18,39)
+n=20 ex= 46: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: by counting
+n=21 ex= 50: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: by counting
+n=22 ex= 52: |L(n,ex)| = 13 (Afzaly-McKay 13); L(n,ex+1) empty: 0 3-extensions of L(21,50), 0 4-extensions of L(21,49)
+n=23 ex= 56: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: by counting
+n=24 ex= 59: |L(n,ex)| = 20 (Afzaly-McKay 20); L(n,ex+1) empty: 0 4-extensions of L(23,56), 0 5-extensions of L(23,55)
+n=25 ex= 63: |L(n,ex)| = 9 (Afzaly-McKay 9); L(n,ex+1) empty: 0 5-extensions of L(24,59)
+n=26 ex= 67: |L(n,ex)| = 8 (Afzaly-McKay 8); L(n,ex+1) empty: 0 5-extensions of L(25,63)
+n=27 ex= 71: |L(n,ex)| = 7 (Afzaly-McKay 7); L(n,ex+1) empty: 0 5-extensions of L(26,67)
+n=28 ex= 76: |L(n,ex)| = 1 (Afzaly-McKay 1); L(n,ex+1) empty: by counting
+n=29 ex= 80: |L(n,ex)| = 2 (Afzaly-McKay 2); L(n,ex+1) empty: 0 5-extensions of L(28,76)
+n=34 ex=102: L(34,103) empty by counting (103 - ex(33) = 7 > floor(2*103/34) = 6)
+n=35 ex=106: L(35,107) empty: 0 5-extensions of L(34,102), 0 6-extensions of L(34,101)
+EX VALUES CONFIRMED
+== n = 20..23 (controls), 28, 29
+# D=5: R levels [(14, 24, 2, 0), (14, 25, 2, 1), (14, 26, 2, 2), (14, 27, 2, 3)]
+# D=6: R levels [(13, 23, 2, 0), (13, 24, 2, 1)]
+L(20,45) = 16  (raw solutions 48)
+# D=5: R levels [(16, 28, 0, 0), (16, 29, 0, 1), (16, 30, 0, 2), (16, 31, 0, 3), (16, 32, 0, 4), (16, 33, 0, 5)]
+# D=6: R levels [(15, 27, 0, 0), (15, 28, 0, 1), (15, 29, 0, 2), (15, 30, 0, 3)]
+# D=7: R levels [(14, 27, 0, 0)]
+L(22,51) = 958  (raw solutions 5570)
+# D=6: R levels [(21, 45, 3, 0), (21, 46, 3, 1), (21, 47, 3, 2), (21, 48, 3, 3), (21, 49, 3, 4), (21, 50, 3, 5)]
+# D=7: R levels [(20, 45, 3, 0), (20, 46, 3, 1)]
+L(28,75) = 23  (raw solutions 191)
+# min degree 3: extensions of data/star_28_76/L_28_76.g6
+# min degree 4: extensions of data/star_28_75/L_28_75.g6
+# D=6: R levels [(22, 48, 4, 0), (22, 49, 4, 1), (22, 50, 4, 2), (22, 51, 4, 3), (22, 52, 4, 4)]
+#   R-list L(22,48) [min degree >= 4, --dmax 5]: 18158592 graphs
+#   R-list L(22,49) [min degree >= 4, --dmax 6 --maxtop 1]: 1560069 graphs
+#   R-list L(22,50) [min degree >= 4, --dmax 6 --maxtop 2]: 38574 graphs
+#   R-list L(22,51) [min degree >= 4, --dmax 6 --maxtop 3]: 425 graphs
+#   R-list L(22,52) [min degree >= 4, --dmax 6 --maxtop 4]: 7 graphs
+# D=7: R levels [(21, 48, 4, 0), (21, 49, 4, 1), (21, 50, 4, 2)]
+#   R-list L(21,48) [min degree >= 4, --dmax 6]: 84 graphs
+#   R-list L(21,49) [min degree >= 4, --dmax 7 --maxtop 1]: 2 graphs
+#   R-list L(21,50) [min degree >= 4, --dmax 7 --maxtop 2]: 1 graphs
+L(29,79) = 44  (raw solutions 44)
+== cross-checks: fully nested star for L(23,55); L(28,75) and L(29,80) split by minimum degree
+# D=5: R levels [(17, 31, 2, 0), (17, 32, 2, 1), (17, 33, 2, 2), (17, 34, 2, 3), (17, 35, 2, 4), (17, 36, 2, 5)]
+#   R-list L(17,31) [min degree >= 2, --dmax 4]: 621362 graphs
+#   R-list L(17,32) [min degree >= 2, --dmax 5 --maxtop 1]: 256212 graphs
+#   R-list L(17,33) [min degree >= 2, --dmax 5 --maxtop 2]: 29395 graphs
+#   R-list L(17,34) [min degree >= 2, --dmax 5 --maxtop 3]: 1188 graphs
+#   R-list L(17,35) [min degree >= 2, --dmax 5 --maxtop 4]: 22 graphs
+#   R-list L(17,36) [min degree >= 2, --dmax 5 --maxtop 5]: 0 graphs
+# D=6: R levels [(16, 30, 2, 0), (16, 31, 2, 1), (16, 32, 2, 2), (16, 33, 2, 3)]
+#   R-list L(16,30) [min degree >= 2, --dmax 5]: 36978 graphs
+#   R-list L(16,31) [min degree >= 2, --dmax 6 --maxtop 1]: 1180 graphs
+#   R-list L(16,32) [min degree >= 2, --dmax 6 --maxtop 2]: 26 graphs
+#   R-list L(16,33) [min degree >= 2, --dmax 6 --maxtop 3]: 2 graphs
+# D=7: R levels [(15, 30, 2, 0)]
+#   R-list L(15,30) [min degree >= 2, --dmax 6]: 2 graphs
+L(23,55) = 85  (raw solutions 356)
+data/nested_23_55/L_23_55.g6: 85 graphs, 85 classes;  lists/L_23_55.g6: 85 graphs, 85 classes;  only first 0, only second 0;  SAME=True
+# D=6: R levels [(21, 45, 4, 0), (21, 46, 4, 1), (21, 47, 4, 2), (21, 48, 4, 3), (21, 49, 4, 4), (21, 50, 4, 5)]
+# D=7: R levels [(20, 45, 4, 0), (20, 46, 4, 1)]
+L(28,75) = 4  (raw solutions 29)
+ext d=4 k=-1 dmax=27: in 7 cand 39 out 19 nauty 28
+data/split_28_75.g6: 23 graphs, 23 classes;  data/star_28_75/L_28_75.g6: 23 graphs, 23 classes;  only first 0, only second 0;  SAME=True
+# D=6: R levels [(22, 49, 4, 0), (22, 50, 4, 1), (22, 51, 4, 2), (22, 52, 4, 3)]
+# D=7: R levels [(21, 49, 4, 0), (21, 50, 4, 1)]
+L(29,80) = 0  (raw solutions 0)
+ext d=4 k=-1 dmax=28: in 1 cand 3 out 2 nauty 4
+data/split_29_80.g6: 2 graphs, 2 classes;  data/star_29_80/L_29_80.g6: 2 graphs, 2 classes;  only first 0, only second 0;  SAME=True
+== rebuilt lists = stored lists; extremal lists = census
+data/star_20_45/L_20_45.g6: 16 graphs, 16 classes;  lists/L_20_45.g6: 16 graphs, 16 classes;  only first 0, only second 0;  SAME=True
+data/star_20_46/L_20_46.g6: 1 graphs, 1 classes;  lists/L_20_46.g6: 1 graphs, 1 classes;  only first 0, only second 0;  SAME=True
+data/star_21_49/L_21_49.g6: 4 graphs, 4 classes;  lists/L_21_49.g6: 4 graphs, 4 classes;  only first 0, only second 0;  SAME=True
+data/star_21_50/L_21_50.g6: 1 graphs, 1 classes;  lists/L_21_50.g6: 1 graphs, 1 classes;  only first 0, only second 0;  SAME=True
+data/star_22_51/L_22_51.g6: 958 graphs, 958 classes;  lists/L_22_51.g6: 958 graphs, 958 classes;  only first 0, only second 0;  SAME=True
+data/star_22_52/L_22_52.g6: 13 graphs, 13 classes;  lists/L_22_52.g6: 13 graphs, 13 classes;  only first 0, only second 0;  SAME=True
+data/star_23_55/L_23_55.g6: 85 graphs, 85 classes;  lists/L_23_55.g6: 85 graphs, 85 classes;  only first 0, only second 0;  SAME=True
+data/star_23_56/L_23_56.g6: 1 graphs, 1 classes;  lists/L_23_56.g6: 1 graphs, 1 classes;  only first 0, only second 0;  SAME=True
+data/star_24_59/L_24_59.g6: 20 graphs, 20 classes;  lists/L_24_59.g6: 20 graphs, 20 classes;  only first 0, only second 0;  SAME=True
+data/star_25_63/L_25_63.g6: 9 graphs, 9 classes;  lists/L_25_63.g6: 9 graphs, 9 classes;  only first 0, only second 0;  SAME=True
+data/star_26_67/L_26_67.g6: 8 graphs, 8 classes;  lists/L_26_67.g6: 8 graphs, 8 classes;  only first 0, only second 0;  SAME=True
+data/star_27_71/L_27_71.g6: 7 graphs, 7 classes;  lists/L_27_71.g6: 7 graphs, 7 classes;  only first 0, only second 0;  SAME=True
+data/star_28_75/L_28_75.g6: 23 graphs, 23 classes;  lists/L_28_75.g6: 23 graphs, 23 classes;  only first 0, only second 0;  SAME=True
+data/star_28_76/L_28_76.g6: 1 graphs, 1 classes;  lists/L_28_76.g6: 1 graphs, 1 classes;  only first 0, only second 0;  SAME=True
+data/star_29_79/L_29_79.g6: 44 graphs, 44 classes;  lists/L_29_79.g6: 44 graphs, 44 classes;  only first 0, only second 0;  SAME=True
+data/star_29_80/L_29_80.g6: 2 graphs, 2 classes;  lists/L_29_80.g6: 2 graphs, 2 classes;  only first 0, only second 0;  SAME=True
+data/n34/L_34_101.g6: 7 graphs, 7 classes;  lists/L_34_101.g6: 7 graphs, 7 classes;  only first 0, only second 0;  SAME=True
+data/n34/L_34_102.g6: 1 graphs, 1 classes;  lists/L_34_102.g6: 1 graphs, 1 classes;  only first 0, only second 0;  SAME=True
+data/star_20_46/L_20_46.g6: 1 graphs, 1 classes;  $CENSUS_DIR/c4_n20e46.s6: 1 graphs, 1 classes;  only first 0, only second 0;  SAME=True
+data/star_21_50/L_21_50.g6: 1 graphs, 1 classes;  $CENSUS_DIR/c4_n21e50.s6: 1 graphs, 1 classes;  only first 0, only second 0;  SAME=True
+data/star_22_52/L_22_52.g6: 13 graphs, 13 classes;  $CENSUS_DIR/c4_n22e52.s6: 13 graphs, 13 classes;  only first 0, only second 0;  SAME=True
+data/star_23_56/L_23_56.g6: 1 graphs, 1 classes;  $CENSUS_DIR/c4_n23e56.s6: 1 graphs, 1 classes;  only first 0, only second 0;  SAME=True
+data/star_24_59/L_24_59.g6: 20 graphs, 20 classes;  $CENSUS_DIR/c4_n24e59.s6: 20 graphs, 20 classes;  only first 0, only second 0;  SAME=True
+data/star_25_63/L_25_63.g6: 9 graphs, 9 classes;  $CENSUS_DIR/c4_n25e63.s6: 9 graphs, 9 classes;  only first 0, only second 0;  SAME=True
+data/star_26_67/L_26_67.g6: 8 graphs, 8 classes;  $CENSUS_DIR/c4_n26e67.s6: 8 graphs, 8 classes;  only first 0, only second 0;  SAME=True
+data/star_27_71/L_27_71.g6: 7 graphs, 7 classes;  $CENSUS_DIR/c4_n27e71.s6: 7 graphs, 7 classes;  only first 0, only second 0;  SAME=True
+data/star_28_76/L_28_76.g6: 1 graphs, 1 classes;  $CENSUS_DIR/c4_n28e76.s6: 1 graphs, 1 classes;  only first 0, only second 0;  SAME=True
+data/star_29_80/L_29_80.g6: 2 graphs, 2 classes;  $CENSUS_DIR/c4_n29e80.s6: 2 graphs, 2 classes;  only first 0, only second 0;  SAME=True
+data/n34/L_34_102.g6: 1 graphs, 1 classes;  $CENSUS_DIR/c4_n34e102.s6: 1 graphs, 1 classes;  only first 0, only second 0;  SAME=True
+== h(n) from the rebuilt lists
+n=20 ex=46: |L(n,ex)|=1, |L(n,ex-1)|=16, pairs checked=167040
+  min #C4 after adding 1 edge to L(n,ex):    3  witness ('S????}OaIDCdS?K?OOSGBPC_aPIOQ`OL?', [(0, 3)])
+  min #C4 after adding 2 edges to L(n,ex-1): 3  witness ('S????OV_cGr?P@G`i@@__OSc`HaS@@W?c', [(0, 3), (0, 4)])
+  witness recount: edges 47, 4-cycles brute force 3, trace formula 3
+  witness recount: edges 47, 4-cycles brute force 3, trace formula 3
+=> h(20) = 3  (lower bound: every graph with ex+1 edges and <= 2 four-cycles is one of these augmentations; upper bound: the witness)
+n=21 ex=50: |L(n,ex)|=1, |L(n,ex-1)|=4, pairs checked=51520
+  min #C4 after adding 1 edge to L(n,ex):    3  witness ('T?ACC@CHGd@LB?D?`Q?a`Ga_`DACBIACrw??', [(0, 1)])
+  min #C4 after adding 2 edges to L(n,ex-1): 3  witness ('T??CCBwO_QaQA_OOcOOaPGPOcW?gEGWGPC?p', [(0, 1), (0, 5)])
+  witness recount: edges 51, 4-cycles brute force 3, trace formula 3
+  witness recount: edges 51, 4-cycles brute force 3, trace formula 3
+=> h(21) = 3  (lower bound: every graph with ex+1 edges and <= 2 four-cycles is one of these augmentations; upper bound: the witness)
+n=22 ex=52: |L(n,ex)|=13, |L(n,ex-1)|=958, pairs checked=15433380
+  min #C4 after adding 1 edge to L(n,ex):    1  witness ('U_??OG`CdwG?O?G`?oWaIAOc_QG`D?PGCCSDo{??', [(0, 2)])
+  min #C4 after adding 2 edges to L(n,ex-1): 1  witness ('U_????CAG``OCPGcCH@HKD_OL?kF?ACX@@R?m??_', [(0, 2), (1, 5)])
+  witness recount: edges 53, 4-cycles brute force 1, trace formula 1
+  witness recount: edges 53, 4-cycles brute force 1, trace formula 1
+=> h(22) = 1  (lower bound: every graph with ex+1 edges and <= 2 four-cycles is one of these augmentations; upper bound: the witness)
+n=23 ex=56: |L(n,ex)|=1, |L(n,ex-1)|=85, pairs checked=1657755
+  min #C4 after adding 1 edge to L(n,ex):    3  witness ('V????gKCgUCOK?I?c_caGQHECaACSI_`@D@?_cOKOPA?', [(0, 11)])
+  min #C4 after adding 2 edges to L(n,ex-1): 3  witness ('V_??`?EAO?_D?a?PBA@H@I__T@C?FaOIPCICkB?EF_??', [(0, 2), (4, 5)])
+  witness recount: edges 57, 4-cycles brute force 3, trace formula 3
+  witness recount: edges 57, 4-cycles brute force 3, trace formula 3
+=> h(23) = 3  (lower bound: every graph with ex+1 edges and <= 2 four-cycles is one of these augmentations; upper bound: the witness)
+n=28 ex=76: |L(n,ex)|=1, |L(n,ex-1)|=23, pairs checked=1052319
+  min #C4 after adding 1 edge to L(n,ex):    3  witness ('[?UkAC__@?AACAOG????@KoF?IS`BB?h?AA`?HD??ao?HCOAg?KAE?B_g_A_GE@P', [(6, 9)])
+  min #C4 after adding 2 edges to L(n,ex-1): 3  witness ('[_?G?C??G_C?AD@IE??s?HOABBc@_s?WDA_?OS?A_SPK?iAIGGGDCGC?o_KGQOAc', [(0, 14), (2, 7)])
+  witness recount: edges 77, 4-cycles brute force 3, trace formula 3
+  witness recount: edges 77, 4-cycles brute force 3, trace formula 3
+=> h(28) = 3  (lower bound: every graph with ex+1 edges and <= 2 four-cycles is one of these augmentations; upper bound: the witness)
+n=29 ex=80: |L(n,ex)|=2, |L(n,ex-1)|=44, pairs checked=2345244
+  min #C4 after adding 1 edge to L(n,ex):    3  witness ('\\G???_A@?O?K?FcAOgCP?_c?OAOOGOCDGCDAK?BaO@ECOGKP?DGSKOAGX@?PQ__GHIGC?', [(0, 7)])
+  min #C4 after adding 2 edges to L(n,ex-1): 3  witness ('\\???_G_@GC@HS?W??OGABCOCAO_`?OPHC?yOGP`@{??O??qa?CJ`?gOS@@?IGQCGQCB?G', [(0, 2), (1, 4)])
+  witness recount: edges 81, 4-cycles brute force 3, trace formula 3
+  witness recount: edges 81, 4-cycles brute force 3, trace formula 3
+=> h(29) = 3  (lower bound: every graph with ex+1 edges and <= 2 four-cycles is one of these augmentations; upper bound: the witness)
+n=34 ex=102: |L(n,ex)|=1, |L(n,ex-1)|=7, pairs checked=738990
+  min #C4 after adding 1 edge to L(n,ex):    3  witness ('atbCO???I?@?@??_c@?_S?aCGKa?GA?AC`F?GGAP?`CAG?_CCOPCHC_?W@P_Q?A_@OG?CCaCS?Oc_O_DB?AOCSGAGO]?G??', [(0, 33)])
+  min #C4 after adding 2 edges to L(n,ex-1): 3  witness ('a??G?caG@?aACAC?a?`?@G?SI?oKAOOaGCGaAG_?HG??gA@AOACOd?_OPO_C?GOTO?cDQ@O@CAAO@CA@AAOE?__oC~?????', [(0, 1), (0, 16)])
+  witness recount: edges 103, 4-cycles brute force 3, trace formula 3
+  witness recount: edges 103, 4-cycles brute force 3, trace formula 3
+=> h(34) = 3  (lower bound: every graph with ex+1 edges and <= 2 four-cycles is one of these augmentations; upper bound: the witness)
+== run_all.sh finished
+
+real	41m11.027s
+user	107m20.782s
+sys	1m47.011s
