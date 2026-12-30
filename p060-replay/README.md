@@ -183,3 +183,10 @@ Credit for the theorem goes to Howe, Huffman, Kohlmeyer and Kruer, and for the L
 MIT for the files written here (see [`LICENSE`](LICENSE)). Leung's development is Apache-2.0 and is not
 redistributed. The FC statement quoted in the files under `lean/` comes from google-deepmind/formal-conjectures
 at commit 384a0d0 and is Apache-2.0 (The Formal Conjectures Authors); each of those files says so in its header.
+
+### Hardening of the replay script (30 Dec 2026, after an automated security review)
+- `scripts/replay.sh` now refuses a non-empty work folder and uses `set -o pipefail`; the hash, audit, statement and Mathlib-definition checks all stop the run on failure.
+- The sandbox may write only inside `<work>/sb`. The logs and the fetched FC statement live outside it, in `<work>/logs` and `<work>/fc60.lean`, so code run inside the sandbox cannot edit the evidence.
+- Git runs with hooks and fsmonitor disabled and no global or system config. Package commits are read from `.git/HEAD` files rather than by running git in sandbox-writable repositories.
+- The sandbox profiles also deny Apple events, opening apps (`lsopen`), launchd job creation, and the pasteboard and LaunchServices services. The profiles are still `(allow default)` with targeted denials, not a full `(deny default)` allowlist; for stronger isolation use a disposable VM or a separate user account.
+- The Lean checks were re-run under the hardened profile: axioms standard, M1–M3 rejected, P0 shows sorryAx, `ALL LEAN CHECKS PASS`.

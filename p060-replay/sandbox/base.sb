@@ -13,6 +13,11 @@
 ;; reads: no file contents in the user's home (ssh keys, gh tokens, git credentials, other projects)
 (deny file-read-data (subpath (param "USERHOME")))
 (allow file-read-data (subpath (param "WORK")) (subpath (param "TOOLCHAINS")))
+;; no Apple events, no launching apps or launchd jobs, no pasteboard
+(deny appleevent-send)
+(deny lsopen)
+(deny job-creation)
+(deny mach-lookup (global-name "com.apple.pasteboard.1") (global-name "com.apple.coreservices.launchservicesd"))
 ;; no keychain services
 (deny mach-lookup (global-name "com.apple.SecurityServer") (global-name "com.apple.security.agent")
   (global-name "com.apple.secd"))
