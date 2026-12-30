@@ -28,6 +28,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #942 | explicit n with 14..22 powerful numbers between n² and (n+1)²; η₂(14) ≤ 2.55·10^14 | [p942/](p942/) |
 | #386 | C(n,k) is a product of consecutive primes only for the 4 known pairs, for 3 ≤ k ≤ 18 and n ≤ 10^200 | [p386/](p386/) |
 | #838 | f(15) = 1167 exactly (minimum number of convex subsets of 15 points in general position), unique minimiser type; 1488 ≤ f(16) ≤ 1522 | [p838/](p838/) |
+| #1204 | explicit admissible k-sets with S(k) below every public bound, 269 ≤ k ≤ 371 | [p1204/](p1204/) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.
