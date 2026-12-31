@@ -42,7 +42,7 @@ Inside the outer `¬ ( … )` is the earlier FC statement (`research open`), wor
 ## What is ours
 
 - An independent rebuild of Leung's development at its pinned commit, on macOS, with the build
-  isolated (no outbound network connections, no writes outside the build folder, no access to credentials).
+  isolated (IP connections denied, no writes outside the build folder, no access to credentials; DNS lookups through the system resolver remained possible, see below).
 - A static audit of the sources before building.
 - Our own bridge, [`lean/ReplayBridge60.lean`](lean/ReplayBridge60.lean). It copies the FC statement
   byte for byte into a fresh namespace and closes it with Leung's theorem.
@@ -118,7 +118,7 @@ through [`sandbox/run.sh`](sandbox/run.sh):
 
 The fetch step (`lake exe cache get`, which clones the pinned packages and downloads the Mathlib cache)
 had network access. The build and every check ran with outbound network connections denied
-(`(deny network*)`); DNS lookups through the system resolver may still resolve.
+(`(deny network*)`); local unix sockets were allowed (`(allow network* (local unix))`), so DNS lookups through the system resolver remained possible; the sandbox self-test checks HTTPS only.
 
 The audit covers Leung's sources only. Lake also evaluates the `lakefile.lean` files of Mathlib and
 ProofWidgets, and `lake exe cache get` compiles and runs Mathlib's cache tool. That is code from those
@@ -193,3 +193,7 @@ at commit 384a0d0 and is Apache-2.0 (The Formal Conjectures Authors); each of th
 
 ### Caveat on `Set`
 the 13-definition comparison did not include `Set` itself, which the statement uses through `{H' | ...}.ncard`. Mathlib PR #41506 (13 Oct 2026), between the two pins, turned `Set α` from the function type `α → Prop` (0653561) into a one-field structure with constructor `Set.ofPred` (fc4f59e). In both, `{x | p x}` elaborates to `Set.ofPred fun x ↦ p x`, membership reduces to `p a` by `rfl`, and `Set.ext` holds, so the statement means the same thing in both; but the Lean terms differ, and Leung's proof is kernel-checked against Mathlib 0653561 only, not against FC's Mathlib. FC links the proof anyway.
+
+## Correction (31 Dec 2026)
+
+An independent review of a later package that uses the same sandbox profile found that DNS queries could leave the build sandbox through the system resolver, because `sandbox/build-offline.sb` allows local unix sockets. Earlier wording here said "no network"; it now says what was denied (IP connections) and what was not (DNS through the system resolver). The builds, logs and results are unchanged.

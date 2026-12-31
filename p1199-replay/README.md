@@ -44,7 +44,7 @@ separate statement with its own proof link, and a `test` lemma. Neither is part 
 ## What is ours
 
 - An independent rebuild of Leung's development at its pinned commit, on macOS, with the build
-  sandboxed: no network, writes only inside the build folder, and no reads of the home folder
+  sandboxed: IP connections denied (DNS lookups through the system resolver remained possible), writes only inside the build folder, and no reads of the home folder
   outside it.
 - A static audit of the sources before building, with a self-test showing that the audit flags
   each pattern it looks for.
@@ -216,7 +216,7 @@ read as data by `python3 -I`.
 
 The two fetch steps (`lake exe cache get`, which clones the pinned packages and downloads Mathlib's
 cache) had network access, inside the sandbox. The build and every check ran with outbound network connections denied
-(`(deny network*)`); DNS lookups through the system resolver may still resolve.
+(`(deny network*)`); local unix sockets were allowed (`(allow network* (local unix))`), so DNS lookups through the system resolver remained possible; the sandbox self-test checks HTTPS only.
 
 **Limits.** The profiles start from `(allow default)` and deny specific things: writes, reads of the
 home folder, network, keychain and the services above. Anything not named there is allowed, for
@@ -299,3 +299,7 @@ Owings, and for the Lean proof to Mira Leung.
 
 MIT for the files written here (see [`LICENSE`](LICENSE)). Leung's development is Apache-2.0 and is not
 redistributed. The FC statement quoted in `lean/` is Apache-2.0 (The Formal Conjectures Authors).
+
+## Correction (31 Dec 2026)
+
+An independent review of a later package that uses the same sandbox profile found that DNS queries could leave the build sandbox through the system resolver, because `sandbox/build-offline.sb` allows local unix sockets. Earlier wording here said "no network"; it now says what was denied (IP connections) and what was not (DNS through the system resolver). The builds, logs and results are unchanged.
