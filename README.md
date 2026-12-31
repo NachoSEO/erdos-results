@@ -45,6 +45,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #604 | explicit upper bound for every n: f(n) < n/√log n for all n ≥ 2 and f(n) ≤ 0.70454·n/√log n·(1+1.62/log n), from a new explicit one-sided Landau bound for Löschian numbers | [p604g/](p604g/) |
 | #688 | L(n) = 5 for every 523 ≤ n ≤ 646 (extends 301–522), exclusion trees of depth 3–7 with exact certificates | [p688b/](p688b/) |
 | #1175 | follow-up: answers Beltran's question (c) (Sierpiński graphs have triangle-free subgraphs of chromatic number exactly κ, ZFC); Lemma B, Theorem W; Theorem F: consistently no witness for ℵ1 below a large continuum | [p1175c/](p1175c/) |
+| #1191 | follow-up: upper bounds for the quadratic Golomb profile ρ_n at every 61 ≤ n ≤ 100 (31 explicit rulers; 61–70 improve our VERIFIED cguyku) | [p1191b/](p1191b/) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.
