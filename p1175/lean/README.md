@@ -252,3 +252,11 @@ from google-deepmind/formal-conjectures and are Apache-2.0 (The Formal Conjectur
 Nacho Mascort directed the work and set the isolation rules. Claude (Anthropic, Claude Opus 5.5, in
 Claude Code) wrote the Lean, the scripts and this text. No human has checked the Lean.
 The evidence is the Lean kernel: the build, `leanchecker` and the axiom reports.
+
+## Known limits of the scripts
+
+An automated security review of the helper scripts (31 Dec 2026) found the following. None of them affects the result: Lean's kernel checks the proofs, and `leanchecker` replays our modules. They matter only if you build untrusted code with these scripts.
+
+- `scripts/build.sh` writes the build log into a folder that the sandboxed build can write, and `build.sh` and `check.sh` run `rsync --delete` into `proj/` from outside the sandbox. A malicious build could plant a symlink there and redirect those writes. The scripts do not reject a symlinked `proj/` or log path.
+- `scripts/audit_sources.py` is a simple lexer. It does not handle Lean character literals or raw strings (`r"…"`, `r#"…"#`) exactly, and its list of forbidden commands is a denylist (for example, `run_meta` and `builtin_initialize` are not on it). Read it as a quick screen, not a guarantee.
+- `scripts/setup.sh` checks only that the reused Mathlib checkout's `.git/HEAD` names the pinned commit. It does not verify the working tree or the prebuilt `.olean` files against a trusted manifest, and `leanchecker` replays our modules, not Mathlib's. A fully independent check would fetch Mathlib at the pinned commit from the official cache, or replay the imported Mathlib modules as well.

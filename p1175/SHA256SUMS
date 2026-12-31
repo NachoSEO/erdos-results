@@ -13,7 +13,7 @@ c86bf960545f5c8790a0250a7b505175a41e5e414abf0d3c3e6532665ed50913  ./lean/LICENSE
 d801da155cb766d07b1f0ceb4c2b59ca8da9f8313e75ee4dfe3f33dece2d5726  ./lean/logs/check-lean.txt
 92b987645fd2096f980d9d1e0e3c75a2995c7c3674de3fa9c448590871f4f50c  ./lean/logs/sandbox-selftest.txt
 88e1a42410452fcab2617fdbf209c85fbd34cfeb83153233aa8882cee59132a2  ./lean/logs/statements.txt
-5f68392de08b49517fc7a1ef320edc3c0adccd07a2cb6a471511fa1073c8594f  ./lean/README.md
+fe9b75044d1e2d3b18585caae2124e6a9725207c8443a6b1ecce873a8e72aa72  ./lean/README.md
 b1e20fe1244dc98296d1a922f7e3b5d3f618c8d1e51be8635b627b3974abc7de  ./lean/sandbox/build-offline.sb
 ceaa8faad61498ae3b3cc3b20ea3076d5de447ac70fe540aacc09352fe75923f  ./lean/sandbox/fetch-online.sb
 b3ffd176a041a0479bee52950c9b8ee5f41a2c9908c71adcc88d384b2205f218  ./lean/sandbox/run.sh
