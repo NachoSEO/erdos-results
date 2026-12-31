@@ -1,0 +1,147 @@
+
+=== fresh build of our modules (lake build ShiftGraph1175)
+✔ [1047/1053] Built ShiftGraph1175.FC.ChromaticCardinal (4.7s)
+✔ [1048/1053] Built ShiftGraph1175.FC.Erdos1175 (959ms)
+✔ [1049/1053] Built ShiftGraph1175.Defs (1.0s)
+✔ [1050/1053] Built ShiftGraph1175.TheoremS (1.2s)
+✔ [1051/1053] Built ShiftGraph1175.TheoremSPlus (1.1s)
+✔ [1052/1053] Built ShiftGraph1175 (866ms)
+Build completed successfully (1053 jobs).
+exit=0
+BUILD: PASS (no errors, no warnings, no sorry)
+
+=== statements and axiom reports (checks/Axioms.lean)
+def SimpleGraph.chromaticCardinal.{u} : {V : Type u} → SimpleGraph V → Cardinal.{u} :=
+fun {V} G => sInf {κ | ∃ C, ∃ (_ : Cardinal.mk C = κ), Nonempty (G.Coloring C)}
+def ShiftGraph1175.shiftGraph.{u_1} : (α : Type u_1) → [inst : LinearOrder α] → SimpleGraph { p // p.1 < p.2 } :=
+fun α [LinearOrder α] => { Adj := fun p q => (↑p).2 = (↑q).1 ∨ (↑q).2 = (↑p).1, symm := ⋯, loopless := ⋯ }
+def ShiftGraph1175.TheoremS.{u} : Prop :=
+∀ (κ : Cardinal.{u}),
+  Cardinal.aleph0 < κ →
+    κ.IsRegular →
+      ∀ (ν : Cardinal.{u}),
+        κ ^< κ ≤ ν →
+          ν.ord.cof = κ →
+            ∀ (μ : Cardinal.{u}),
+              Order.succ ν ≤ μ →
+                ∀ (α : Type u) [inst : LinearOrder α] [WellFoundedLT α],
+                  Cardinal.mk α = μ → ∃ H, H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ
+def ShiftGraph1175.NegSquareBracket.{u} : Cardinal.{u} → Cardinal.{u} → Prop :=
+fun lam θ =>
+  ∃ T,
+    ∃ (_ : Cardinal.mk T = θ),
+      ∃ f, ∀ (A : Set lam.ord.ToType), Cardinal.mk ↑A = lam → f '' ShiftGraph1175.pairsIn A = Set.univ
+def ShiftGraph1175.CitedTheoremA.{u} : Prop :=
+∀ (ρ : Cardinal.{u}), ρ.IsRegular → ShiftGraph1175.NegSquareBracket (Order.succ ρ) (Order.succ ρ)
+def ShiftGraph1175.CitedTheoremB.{u} : Prop :=
+∀ (ρ : Cardinal.{u}), Cardinal.aleph0 ≤ ρ → ρ.ord.cof < ρ → ShiftGraph1175.NegSquareBracket (Order.succ ρ) ρ.ord.cof
+def ShiftGraph1175.TheoremSPlus.{u} : Prop :=
+∀ (κ : Cardinal.{u}),
+  Cardinal.aleph0 < κ →
+    κ.IsRegular →
+      ∀ (ρ : Cardinal.{u}),
+        κ ^< κ ≤ ρ →
+          κ ≤ ρ.ord.cof →
+            ∀ (μ : Cardinal.{u}),
+              Order.succ ρ ≤ μ →
+                ∀ (α : Type u) [inst : LinearOrder α] [WellFoundedLT α],
+                  Cardinal.mk α = μ → ∃ H, H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ
+def ShiftGraph1175.Corollary.{u} : Prop :=
+∀ (κ : Cardinal.{u}),
+  Cardinal.aleph0 < κ →
+    κ.IsRegular →
+      ∀ (μ : Cardinal.{u}),
+        2 ^ κ < μ →
+          ∀ (α : Type u) [inst : LinearOrder α] [WellFoundedLT α],
+            Cardinal.mk α = μ → ∃ H, H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ
+ShiftGraph1175.theorem_S_plus : ShiftGraph1175.CitedTheoremA →
+  ShiftGraph1175.CitedTheoremB → ShiftGraph1175.TheoremSPlus
+ShiftGraph1175.corollary : ShiftGraph1175.CitedTheoremA → ShiftGraph1175.CitedTheoremB → ShiftGraph1175.Corollary
+ShiftGraph1175.exists_threshold_of_citedA : ShiftGraph1175.CitedTheoremA →
+  ∀ (κ : Cardinal.{u_1}),
+    Cardinal.aleph0 < κ →
+      ∃ μ₀,
+        ∀ (α : Type u_1) [inst : LinearOrder α] [WellFoundedLT α],
+          μ₀ ≤ Cardinal.mk α → ∃ H, H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ
+'ShiftGraph1175.theorem_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.theorem_S_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.claim1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.claim2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.cliqueFree_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.exists_admissible_nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.exists_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.theorem_S_aleph_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.le_cof_powerlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.claim1_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.of_negSquareBracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.theorem_S_plus_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.theorem_S_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.theorem_S_plus_of_not_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraph1175.exists_threshold_of_citedA' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+AXIOMS: PASS (16/16 reports are exactly [propext, Classical.choice, Quot.sound])
+
+=== positive control P1 (Theorem S written out in full; must be accepted)
+exit=0
+CONTROL P1: PASS (accepted)
+
+=== tampered control M1_chromatic_succ (must be rejected)
+checks/controls/M1_chromatic_succ.lean:10:2: error: Type mismatch
+  theorem_S
+has type
+  TheoremS
+but is expected to have type
+  ∀ (κ : Cardinal.{0}),
+    ℵ₀ < κ →
+      κ.IsRegular →
+exit=1
+CONTROL M1_chromatic_succ: PASS (rejected)
+
+=== tampered control M2_cliquefree_two (must be rejected)
+checks/controls/M2_cliquefree_two.lean:10:2: error: Type mismatch
+  theorem_S
+has type
+  TheoremS
+but is expected to have type
+  ∀ (κ : Cardinal.{0}),
+    ℵ₀ < κ →
+      κ.IsRegular →
+exit=1
+CONTROL M2_cliquefree_two: PASS (rejected)
+
+=== tampered control M3_aleph0 (must be rejected)
+checks/controls/M3_aleph0.lean:10:2: error: Type mismatch
+  theorem_S
+has type
+  TheoremS
+but is expected to have type
+  ∀ (κ : Cardinal.{0}),
+    ℵ₀ ≤ κ →
+      ∀ (ν : Cardinal.{0}),
+exit=1
+CONTROL M3_aleph0: PASS (rejected)
+
+=== placeholder control P0 (sorry must appear as sorryAx in every report)
+checks/controls/P0_sorry_placeholder.lean:3:8: warning: declaration uses `sorry`
+checks/controls/P0_sorry_placeholder.lean:4:8: warning: declaration uses `sorry`
+'p0_S' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'p0_Splus' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit=0
+CONTROL P0: PASS (sorryAx in 2/2 reports)
+
+=== leanchecker: kernel replay, one module per call
+leanchecker ShiftGraph1175.FC.ChromaticCardinal: exit=0, replayed: ShiftGraph1175.FC.ChromaticCardinal 
+LEANCHECKER ShiftGraph1175.FC.ChromaticCardinal: PASS
+leanchecker ShiftGraph1175.FC.Erdos1175: exit=0, replayed: ShiftGraph1175.FC.Erdos1175 
+LEANCHECKER ShiftGraph1175.FC.Erdos1175: PASS
+leanchecker ShiftGraph1175.Defs: exit=0, replayed: ShiftGraph1175.Defs 
+LEANCHECKER ShiftGraph1175.Defs: PASS
+leanchecker ShiftGraph1175.TheoremS: exit=0, replayed: ShiftGraph1175.TheoremS 
+LEANCHECKER ShiftGraph1175.TheoremS: PASS
+leanchecker ShiftGraph1175.TheoremSPlus: exit=0, replayed: ShiftGraph1175.TheoremSPlus 
+LEANCHECKER ShiftGraph1175.TheoremSPlus: PASS
+leanchecker ShiftGraph1175: exit=0, replayed: ShiftGraph1175.Defs ShiftGraph1175.TheoremSPlus ShiftGraph1175.TheoremS ShiftGraph1175.FC.ChromaticCardinal ShiftGraph1175.FC.Erdos1175 ShiftGraph1175 
+LEANCHECKER ShiftGraph1175: PASS
+
+CHECK_LEAN: ALL PASS

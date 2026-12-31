@@ -1,0 +1,8 @@
+env: GIT_ASKPASS=/usr/bin/false GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 HOME=~/Workspace/erdos/pipeline/p1175/lean.noindex LANG=C.UTF-8 LEAN_NUM_THREADS=2 PATH=~/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin:/usr/bin:/bin PWD=~/Workspace/erdos/pipeline/p1175/lean.noindex/proj SHLVL=1 SSH_ASKPASS=/usr/bin/false TMPDIR=~/Workspace/erdos/pipeline/p1175/lean.noindex/tmp XDG_CACHE_HOME=~/Workspace/erdos/pipeline/p1175/lean.noindex/.cache _=/usr/bin/env 
+curl: (7) Failed to connect to github.com port 443 after 25 ms: Couldn't connect to server
+NETWORK: denied (good)
+READ lean/ (outside WORK): denied (good)
+READ ~/.gitconfig: denied (good)
+WRITE lean/logs: denied (good)
+WRITE inside WORK: allowed (good)
+Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)

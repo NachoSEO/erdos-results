@@ -475,6 +475,16 @@ AI checks, not human ones.
 - No human has checked the proofs.
 - Nothing here settles #1175 or #739.
 
+## Lean formalization (added 31 Dec 2026, after submission uepndq)
+
+Theorem S is formalized in Lean 4 with Mathlib, in [`lean/`](lean/): no `sorry`, no `axiom`, no `native_decide`. `#print axioms ShiftGraph1175.theorem_S` reports exactly `[propext, Classical.choice, Quot.sound]`, and so do the other 15 main declarations (`lean/logs/check-lean.txt`).
+
+* **Statement.** `ShiftGraph1175.TheoremS` in `lean/ShiftGraph1175/Defs.lean`. It uses Formal Conjectures' `SimpleGraph.chromaticCardinal`, copied verbatim from FC at 384a0d0 with its Apache-2.0 header, and has the same shape as the conclusion of FC's `erdos_1175`: a subgraph `H` with `H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ`. The FC copies are checked byte for byte against FC's git objects (`lean/logs/statements.txt`). `exists_admissible_nu` shows that the hypotheses are satisfiable for every regular uncountable κ.
+* **Also formalized.** Claims 1 and 2, the Lemma cf(κ^{<κ}) ≥ κ, and Theorem S⁺ and the Corollary. S⁺ and the Corollary are proved from the Todorcevic and Shelah colouring theorems, stated as explicit hypotheses (`CitedTheoremA`, `CitedTheoremB`), not axioms. Their Lean wording is ours and has not been reviewed. §3.0 and Theorem S′ are not formalized.
+* **Checks.** `lean/scripts/check.sh` runs the statement check, a source audit, a fresh build with no warnings, negative controls (three tampered statements are rejected, and a `sorry` version reports `sorryAx`) and a `leanchecker` kernel replay of every module.
+* **Environment.** Lean v4.35.0-rc2, Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55. Builds ran offline in a macOS sandbox. FC main is now on Lean v4.36.0; the copied definitions mean the same on both pins.
+* **One observation from formalizing, not refereed and not claimed:** the proof of S⁺ does not use the regularity of κ (`theorem_S_plus_of_not_regular`, from Todorcevic's theorem with ρ = (κ^{<κ})⁺). If confirmed, this would cover singular κ for shift graphs, which §5 lists as not covered.
+
 ## References
 
 - [EH68] P. Erdős, A. Hajnal, On chromatic number of infinite graphs, in: Theory of Graphs (Tihany 1966),
