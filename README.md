@@ -39,6 +39,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #60 | [p060-replay/](p060-replay/) | NOT OUR PROOF: Lean replay of Leung's formalisation of the HHKK disproof, bridged to the Formal Conjectures statement |
 | #1199 | [p1199-replay/](p1199-replay/) | NOT OUR PROOF: Lean replay of Leung's formalisation of Xiao–Xu–Zhang et al., bridged to the Formal Conjectures statement, checked on both Mathlib pins |
 | #143 | [p143-replay/](p143-replay/) | NOT OUR PROOF: Lean replay of the Left to Solve proofs of parts (i) and (ii) and of Vogel's formalisation of the ε = 1 case of KLL Theorem 1, plus our own Lean bridge to the Formal Conjectures statement of part (iii) |
+| #866 | [p866/](p866/) | exact g_7(N) for 11 ≤ N ≤ 22; g_k(N) for N ≤ 2k−4 and g_k(2k−3) ≥ 2k−5 for all k ≥ 4 |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.
