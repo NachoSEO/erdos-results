@@ -161,6 +161,14 @@ The limits of this isolation:
 - The profiles are `(allow default)` with targeted denials, not a whitelist; a disposable VM would isolate more strongly.
 - The audit covers the Left to Solve and Vogel sources only. Upstream code also runs inside the sandbox: Lake evaluates the lakefiles of Mathlib's dependencies, `lake exe cache get` runs Mathlib's cache tool, and building FC's 143 module runs FC's own helper libraries and linters (FormalConjecturesUtil). All of these are at the pinned revisions.
 
+## Known limits of the scripts (automated security review, 31 Dec 2026)
+
+An automated review of the published scripts found these gaps. They matter only if code inside the sandbox were hostile, which the source audit is meant to rule out (no macros, elaborators, IO or `#eval` in the third-party files), but they are real:
+- After sandboxed steps, `replay.sh` and `recheck.sh` copy files out of the work folder (`out-*/*.out`, the LtsOne/LtsTwo sources) outside the sandbox without refusing symlinks, so sandboxed code could make that copy read or write elsewhere.
+- `strip_lean_comments.py` does not model char literals such as `'"'`, raw strings or interpolated strings, so the audit could be misled by them (the audited files contain no string literals).
+- `audit_sources.sh` matches `macro`/`elab`/`axiom`/`opaque` only at line start and does not parse `lakefile.toml`.
+- `sandbox/run.sh` does not kill background processes that outlive the sandboxed command.
+
 ## Reproduce
 
 ```bash
