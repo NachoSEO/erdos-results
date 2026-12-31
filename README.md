@@ -46,6 +46,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #688 | L(n) = 5 for every 523 ≤ n ≤ 646 (extends 301–522), exclusion trees of depth 3–7 with exact certificates | [p688b/](p688b/) |
 | #1175 | follow-up: answers Beltran's question (c) (Sierpiński graphs have triangle-free subgraphs of chromatic number exactly κ, ZFC); Lemma B, Theorem W; Theorem F: consistently no witness for ℵ1 below a large continuum | [p1175c/](p1175c/) |
 | #1191 | follow-up: upper bounds for the quadratic Golomb profile ρ_n at every 61 ≤ n ≤ 100 (31 explicit rulers; 61–70 improve our VERIFIED cguyku) | [p1191b/](p1191b/) |
+| #1175 | [p1175d/](p1175d/) | second follow-up: the singular-successor case at κ = ℵ1. Lemma P″ (from a measurable, ℵ_{ω+1} fails if a host exists), the rectangular lemma, the label-layer theorem on small-agreement graphs A(μ,ν), and where question (K) holds |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.
