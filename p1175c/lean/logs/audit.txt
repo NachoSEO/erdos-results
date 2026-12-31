@@ -1,0 +1,2 @@
+audited 18 files
+AUDIT: PASS (none of 20 patterns found; imports are Mathlib or Sierpinski1175 only)

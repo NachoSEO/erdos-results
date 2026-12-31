@@ -1,0 +1,292 @@
+
+=== fresh build of our modules (lake build Sierpinski1175)
+✔ [1744/1753] Built Sierpinski1175.FC.ChromaticCardinal (990ms)
+✔ [1745/1753] Built Sierpinski1175.FC.Erdos1175 (1.0s)
+✔ [1746/1753] Built Sierpinski1175.Defs (1.4s)
+✔ [1747/1753] Built Sierpinski1175.Chromatic (1.2s)
+✔ [1748/1753] Built Sierpinski1175.LemmaB (1.5s)
+✔ [1749/1753] Built Sierpinski1175.ErdosRado (2.2s)
+✔ [1750/1753] Built Sierpinski1175.CorollaryB2 (1.6s)
+✔ [1751/1753] Built Sierpinski1175.TheoremW (1.7s)
+✔ [1752/1753] Built Sierpinski1175 (1.2s)
+Build completed successfully (1753 jobs).
+exit=0
+BUILD: PASS (no errors, no warnings, no sorry)
+
+=== statements and axiom reports (checks/Axioms.lean)
+def SimpleGraph.chromaticCardinal.{u} : {V : Type u} → SimpleGraph V → Cardinal.{u} :=
+fun {V} G => sInf {κ | ∃ C, ∃ (_ : Cardinal.mk C = κ), Nonempty (G.Coloring C)}
+structure Sierpinski1175.IsCompleteIdeal.{u} {V : Type u} (κ : Cardinal.{u}) (I : Set (Set V)) : Prop
+number of parameters: 3
+fields:
+  Sierpinski1175.IsCompleteIdeal.empty_mem : ∅ ∈ I
+  Sierpinski1175.IsCompleteIdeal.subset_mem : ∀ ⦃S T : Set V⦄, T ∈ I → S ⊆ T → S ∈ I
+  Sierpinski1175.IsCompleteIdeal.iUnion_mem : ∀ (J : Type u) (S : J → Set V),
+      Cardinal.mk J < κ → (∀ (j : J), S j ∈ I) → ⋃ j, S j ∈ I
+constructor:
+  Sierpinski1175.IsCompleteIdeal.mk.{u} {V : Type u} {κ : Cardinal.{u}} {I : Set (Set V)} (empty_mem : ∅ ∈ I)
+    (subset_mem : ∀ ⦃S T : Set V⦄, T ∈ I → S ⊆ T → S ∈ I)
+    (iUnion_mem : ∀ (J : Type u) (S : J → Set V), Cardinal.mk J < κ → (∀ (j : J), S j ∈ I) → ⋃ j, S j ∈ I) :
+    Sierpinski1175.IsCompleteIdeal κ I
+def Sierpinski1175.blowUp.{u} : {V ι : Type u} → (G : SimpleGraph V) → SimpleGraph ι → (ι → Set V) → G.Subgraph :=
+fun {V ι} G E A =>
+  { verts := ⋃ ξ, A ξ, Adj := fun x y => G.Adj x y ∧ ∃ ξ ξ', E.Adj ξ ξ' ∧ x ∈ A ξ ∧ y ∈ A ξ', adj_sub := ⋯,
+    edge_vert := ⋯, symm := ⋯ }
+def Sierpinski1175.LemmaB.{u} : Prop :=
+∀ (κ : Cardinal.{u}) (V ι : Type u) (G : SimpleGraph V) (E : SimpleGraph ι) (A : ι → Set V) (I : ι → Set (Set V)),
+  Pairwise (Function.onFun Disjoint A) →
+    (∀ (ξ : ι), Sierpinski1175.IsCompleteIdeal κ (I ξ)) →
+      (∀ (ξ : ι), A ξ ∉ I ξ) →
+        E.chromaticCardinal = κ →
+          (∀ (ξ ξ' : ι), E.Adj ξ ξ' → ∀ B ⊆ A ξ, B ∉ I ξ → ∀ B' ⊆ A ξ', B' ∉ I ξ' → ∃ x ∈ B, ∃ y ∈ B', G.Adj x y) →
+            (Sierpinski1175.blowUp G E A).coe.chromaticCardinal = κ ∧
+              (E.CliqueFree 3 → (Sierpinski1175.blowUp G E A).coe.CliqueFree 3) ∧
+                (G.CliqueFree 3 → (Sierpinski1175.blowUp G E A).coe.CliqueFree 3)
+structure Sierpinski1175.Triple.{u} (α : Type u) [LinearOrder α] : Type u
+number of parameters: 2
+fields:
+  Sierpinski1175.Triple.a : α
+  Sierpinski1175.Triple.b : α
+  Sierpinski1175.Triple.c : α
+  Sierpinski1175.Triple.hab : self.a < self.b
+  Sierpinski1175.Triple.hbc : self.b < self.c
+constructor:
+  Sierpinski1175.Triple.mk.{u} {α : Type u} [LinearOrder α] (a b c : α) (hab : a < b) (hbc : b < c) :
+    Sierpinski1175.Triple α
+def Sierpinski1175.ErdosRadoArrow.{u} : {α : Type u} →
+  [inst : LinearOrder α] → Sierpinski1175.Triple α → Sierpinski1175.Triple α → Prop :=
+fun {α} [LinearOrder α] s t => s.b < t.a ∧ t.a < s.c ∧ s.c < t.b
+def Sierpinski1175.erdosRadoGraph.{u} : (α : Type u) → [inst : LinearOrder α] → SimpleGraph (Sierpinski1175.Triple α) :=
+fun α [LinearOrder α] =>
+  { Adj := fun s t => Sierpinski1175.ErdosRadoArrow s t ∨ Sierpinski1175.ErdosRadoArrow t s, symm := ⋯, loopless := ⋯ }
+def Sierpinski1175.ErdosRado.{u} : Prop :=
+∀ (κ : Cardinal.{u}),
+  κ.IsRegular →
+    ∀ (α : Type u) [inst : LinearOrder α],
+      Cardinal.mk α = κ →
+        (∀ (b : α), Cardinal.mk ↑(Set.Iio b) < κ) →
+          Cardinal.mk (Sierpinski1175.Triple α) = κ ∧
+            (Sierpinski1175.erdosRadoGraph α).CliqueFree 3 ∧ (Sierpinski1175.erdosRadoGraph α).chromaticCardinal = κ
+def Sierpinski1175.sierpinskiGraph.{u} : {X : Type u} → [LinearOrder X] → (X → X → Prop) → SimpleGraph X :=
+fun {X} [LinearOrder X] w => { Adj := fun x y => x < y ∧ w x y ∨ y < x ∧ w y x, symm := ⋯, loopless := ⋯ }
+def Sierpinski1175.disagreementGraph.{u} : {X : Type u} → [LinearOrder X] → (X → X → Prop) → SimpleGraph X :=
+fun {X} [LinearOrder X] w => { Adj := fun x y => x < y ∧ w y x ∨ y < x ∧ w x y, symm := ⋯, loopless := ⋯ }
+def Sierpinski1175.CorollaryB2.{u} : Prop :=
+∀ (κ : Cardinal.{u}),
+  κ.IsRegular →
+    ∀ (X : Type u) [inst : LinearOrder X] (w : X → X → Prop) [IsWellOrder X w] (Y : Set X),
+      Cardinal.mk ↑Y = κ →
+        (∀ y ∈ Y, Cardinal.mk ↑{x | x ∈ Y ∧ w x y} < κ) →
+          (¬∃ f, StrictAnti f ∧ ∀ (i : κ.ord.ToType), f i ∈ Y) →
+            ∃ H, H.verts ⊆ Y ∧ H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ
+def Sierpinski1175.SierpinskiReals : Prop :=
+∀ (w : ℝ → ℝ → Prop) [IsWellOrder ℝ w] (κ : Cardinal.{0}),
+  Cardinal.aleph0 < κ →
+    κ.IsRegular →
+      κ ≤ Cardinal.continuum →
+        ∃ H, H.verts ⊆ {x | Cardinal.mk ↑{y | w y x} < κ} ∧ H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ
+def Sierpinski1175.AnswerC : Prop :=
+∀ (w : ℝ → ℝ → Prop) [IsWellOrder ℝ w], ∃ H, H.coe.CliqueFree 3 ∧ Cardinal.aleph0 < H.coe.chromaticCardinal
+def Sierpinski1175.SierpinskiRealsAll : Prop :=
+∀ (w : ℝ → ℝ → Prop) [IsWellOrder ℝ w] (κ : Cardinal.{0}),
+  Cardinal.aleph0 < κ →
+    κ ≤ Cardinal.continuum →
+      (∃ H, H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ) ∧ ∃ H, H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ
+def Sierpinski1175.SierpinskiRealsInduced : Prop :=
+∀ (w : ℝ → ℝ → Prop) [IsWellOrder ℝ w] (κ : Cardinal.{0}) (Y : Set ℝ),
+  Cardinal.aleph0 < κ →
+    κ.IsRegular → κ ≤ Cardinal.mk ↑Y → ∃ H, H.verts ⊆ Y ∧ H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ
+def Sierpinski1175.TheoremW.{u} : Prop :=
+∀ (ν : Cardinal.{u}),
+  Cardinal.aleph0 ≤ ν →
+    ∀ (X : Type u) [inst : LinearOrder X] (w : X → X → Prop) [IsWellOrder X w],
+      Cardinal.mk X = Order.succ ν →
+        (∀ (x : X), Cardinal.mk ↑{y | w y x} < Order.succ ν) →
+          (Sierpinski1175.sierpinskiGraph w).chromaticCardinal = Order.succ ν →
+            ∃ H, H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = Order.succ ν
+Sierpinski1175.lemma_B : Sierpinski1175.LemmaB
+Sierpinski1175.erdos_rado : Sierpinski1175.ErdosRado
+Sierpinski1175.corollary_B2 : Sierpinski1175.CorollaryB2
+@Sierpinski1175.corollary_B2_of_wellFoundedOn : ∀ {X : Type u_1} [inst : LinearOrder X] {w : X → X → Prop}
+  [IsWellOrder X w] {κ : Cardinal.{u_1}},
+  κ.IsRegular →
+    ∀ (Y : Set X),
+      Cardinal.mk ↑Y = κ →
+        (∀ y ∈ Y, Cardinal.mk ↑{x | x ∈ Y ∧ w x y} < κ) →
+          (∀ Z ⊆ Y, (Z.WellFoundedOn fun x1 x2 => x1 > x2) → Cardinal.mk ↑Z < κ) →
+            ∃ H, H.verts ⊆ Y ∧ H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ
+Sierpinski1175.sierpinski_reals : Sierpinski1175.SierpinskiReals
+@Sierpinski1175.exists_subgraph_of_no_decreasing : ∀ {X : Type u_1} [inst : LinearOrder X] (w : X → X → Prop)
+  [IsWellOrder X w],
+  (∀ (θ : Cardinal.{u_1}), Cardinal.aleph0 < θ → ¬∃ f, StrictAnti f) →
+    ∀ {κ : Cardinal.{u_1}},
+      Cardinal.aleph0 < κ → κ ≤ Cardinal.mk X → ∃ H, H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ
+Sierpinski1175.sierpinski_reals_all : Sierpinski1175.SierpinskiRealsAll
+Sierpinski1175.answer_c : Sierpinski1175.AnswerC
+Sierpinski1175.sierpinski_reals_induced_aleph_one : ∀ (w : ℝ → ℝ → Prop) [IsWellOrder ℝ w] {Y : Set ℝ},
+  ¬Y.Countable → ∃ H, H.verts ⊆ Y ∧ H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = Cardinal.aleph 1
+@Sierpinski1175.sierpinskiGraph_adj_iff_agree : ∀ {X : Type u_1} [inst : LinearOrder X] {w : X → X → Prop}
+  [IsWellOrder X w] {x y : X}, (Sierpinski1175.sierpinskiGraph w).Adj x y ↔ x ≠ y ∧ (w x y ↔ x < y)
+@Sierpinski1175.disagreementGraph_adj_iff_disagree : ∀ {X : Type u_1} [inst : LinearOrder X] {w : X → X → Prop}
+  [IsWellOrder X w] {x y : X}, (Sierpinski1175.disagreementGraph w).Adj x y ↔ x ≠ y ∧ (w x y ↔ y < x)
+Sierpinski1175.sierpinski_reals_induced : Sierpinski1175.SierpinskiRealsInduced
+Sierpinski1175.theorem_W : Sierpinski1175.TheoremW
+Sierpinski1175.theoremW_hypotheses_nonvacuous : ∀ (ν : Cardinal.{u_1}),
+  ∃ X x w,
+    ∃ (_ : IsWellOrder X w),
+      Cardinal.mk X = Order.succ ν ∧
+        (∀ (x : X), Cardinal.mk ↑{y | w y x} < Order.succ ν) ∧
+          (Sierpinski1175.sierpinskiGraph w).chromaticCardinal = Order.succ ν
+'Sierpinski1175.lemma_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.blowUp_chromaticCardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.blowUp_cliqueFree_of_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.blowUp_cliqueFree_of_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.erdos_rado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.erdosRadoGraph_cliqueFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.le_mk_of_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.exists_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.exists_wellFoundedOn_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.small_of_not_exists_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.exists_adj_of_le_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.corollary_B2_of_wellFoundedOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.corollary_B2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.not_exists_strictAnti_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.sierpinski_reals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.chromaticCardinal_coe_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.iSup_cliqueFree_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.chromaticCardinal_iSup_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.mk_setOf_mk_pred_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.le_mk_setOf_mk_pred_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.not_exists_strictAnti_real_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.exists_subgraph_of_no_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.sierpinski_reals_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.sierpinski_reals_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.answer_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.sierpinski_reals_induced_aleph_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.sierpinskiGraph_adj_iff_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.disagreementGraph_adj_iff_disagree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.exists_decreasing_of_wellFoundedOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.exists_adj_of_up_ssubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.exists_disjoint_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.exists_piece_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.theorem_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sierpinski1175.theoremW_hypotheses_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+AXIOMS: PASS (34/34 reports are exactly [propext, Classical.choice, Quot.sound])
+
+=== positive control P1 (Corollary B2, its cases for R and Theorem W written out in full; must be accepted)
+exit=0
+CONTROL P1: PASS (accepted)
+
+=== tampered control M1_chromatic_succ (must be rejected)
+checks/controls/M1_chromatic_succ.lean:12:2: error: Type mismatch
+  corollary_B2
+has type
+  CorollaryB2
+but is expected to have type
+  ∀ (κ : Cardinal.{0}),
+    κ.IsRegular →
+      ∀ (X : Type) [inst : LinearOrder X] (w : X → X → Prop) [IsWellOrder X w] (Y : Set X),
+exit=1
+CONTROL M1_chromatic_succ: PASS (rejected)
+
+=== tampered control M2_cliquefree_two (must be rejected)
+checks/controls/M2_cliquefree_two.lean:12:2: error: Type mismatch
+  theorem_W
+has type
+  TheoremW
+but is expected to have type
+  ∀ (ν : Cardinal.{0}),
+    ℵ₀ ≤ ν →
+      ∀ (X : Type) [inst : LinearOrder X] (w : X → X → Prop) [IsWellOrder X w],
+exit=1
+CONTROL M2_cliquefree_two: PASS (rejected)
+
+=== tampered control M3_no_decreasing_dropped (must be rejected)
+checks/controls/M3_no_decreasing_dropped.lean:11:2: error: Type mismatch
+  corollary_B2
+has type
+  CorollaryB2
+but is expected to have type
+  ∀ (κ : Cardinal.{0}),
+    κ.IsRegular →
+      ∀ (X : Type) [inst : LinearOrder X] (w : X → X → Prop) [IsWellOrder X w] (Y : Set X),
+exit=1
+CONTROL M3_no_decreasing_dropped: PASS (rejected)
+
+=== tampered control M4_chromatic_hyp_dropped (must be rejected)
+checks/controls/M4_chromatic_hyp_dropped.lean:11:2: error: Type mismatch
+  theorem_W
+has type
+  TheoremW
+but is expected to have type
+  ∀ (ν : Cardinal.{0}),
+    ℵ₀ ≤ ν →
+      ∀ (X : Type) [inst : LinearOrder X] (w : X → X → Prop) [IsWellOrder X w],
+exit=1
+CONTROL M4_chromatic_hyp_dropped: PASS (rejected)
+
+=== tampered control M5_reals_countable (must be rejected)
+checks/controls/M5_reals_countable.lean:9:2: error: Type mismatch
+  sierpinski_reals
+has type
+  SierpinskiReals
+but is expected to have type
+  ∀ (w : ℝ → ℝ → Prop) [IsWellOrder ℝ w] (κ : Cardinal.{0}),
+    ℵ₀ ≤ κ →
+      κ.IsRegular → κ ≤ 𝔠 → ∃ H, H.verts ⊆ {x | #↑{y | w y x} < κ} ∧ H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ
+exit=1
+CONTROL M5_reals_countable: PASS (rejected)
+
+=== tampered control M6_reals_all_no_bound (must be rejected)
+checks/controls/M6_reals_all_no_bound.lean:9:2: error: Type mismatch
+  sierpinski_reals_all
+has type
+  SierpinskiRealsAll
+but is expected to have type
+  ∀ (w : ℝ → ℝ → Prop) [IsWellOrder ℝ w] (κ : Cardinal.{0}),
+    ℵ₀ < κ →
+      (∃ H, H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ) ∧ ∃ H, H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ
+exit=1
+CONTROL M6_reals_all_no_bound: PASS (rejected)
+
+=== tampered control M7_induced_no_size (must be rejected)
+checks/controls/M7_induced_no_size.lean:9:2: error: Type mismatch
+  sierpinski_reals_induced
+has type
+  SierpinskiRealsInduced
+but is expected to have type
+  ∀ (w : ℝ → ℝ → Prop) [IsWellOrder ℝ w] (κ : Cardinal.{0}) (Y : Set ℝ),
+    ℵ₀ < κ → κ.IsRegular → ∃ H, H.verts ⊆ Y ∧ H.coe.CliqueFree 3 ∧ H.coe.chromaticCardinal = κ
+exit=1
+CONTROL M7_induced_no_size: PASS (rejected)
+
+=== placeholder control P0 (sorry must appear as sorryAx in every report)
+checks/controls/P0_sorry_placeholder.lean:3:8: warning: declaration uses `sorry`
+checks/controls/P0_sorry_placeholder.lean:4:8: warning: declaration uses `sorry`
+'p0_B2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'p0_W' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit=0
+CONTROL P0: PASS (sorryAx in 2/2 reports)
+
+=== leanchecker: kernel replay, one module per call
+leanchecker Sierpinski1175.FC.ChromaticCardinal: exit=0, replayed: Sierpinski1175.FC.ChromaticCardinal 
+LEANCHECKER Sierpinski1175.FC.ChromaticCardinal: PASS
+leanchecker Sierpinski1175.FC.Erdos1175: exit=0, replayed: Sierpinski1175.FC.Erdos1175 
+LEANCHECKER Sierpinski1175.FC.Erdos1175: PASS
+leanchecker Sierpinski1175.Defs: exit=0, replayed: Sierpinski1175.Defs 
+LEANCHECKER Sierpinski1175.Defs: PASS
+leanchecker Sierpinski1175.Chromatic: exit=0, replayed: Sierpinski1175.Chromatic 
+LEANCHECKER Sierpinski1175.Chromatic: PASS
+leanchecker Sierpinski1175.LemmaB: exit=0, replayed: Sierpinski1175.LemmaB 
+LEANCHECKER Sierpinski1175.LemmaB: PASS
+leanchecker Sierpinski1175.ErdosRado: exit=0, replayed: Sierpinski1175.ErdosRado 
+LEANCHECKER Sierpinski1175.ErdosRado: PASS
+leanchecker Sierpinski1175.CorollaryB2: exit=0, replayed: Sierpinski1175.CorollaryB2 
+LEANCHECKER Sierpinski1175.CorollaryB2: PASS
+leanchecker Sierpinski1175.TheoremW: exit=0, replayed: Sierpinski1175.TheoremW 
+LEANCHECKER Sierpinski1175.TheoremW: PASS
+leanchecker Sierpinski1175: exit=0, replayed: Sierpinski1175.Defs Sierpinski1175.TheoremW Sierpinski1175.Chromatic Sierpinski1175.LemmaB Sierpinski1175.ErdosRado Sierpinski1175.CorollaryB2 Sierpinski1175.FC.ChromaticCardinal Sierpinski1175.FC.Erdos1175 Sierpinski1175 
+LEANCHECKER Sierpinski1175: PASS
+
+CHECK_LEAN: ALL PASS

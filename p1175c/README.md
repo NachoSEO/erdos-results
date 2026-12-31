@@ -916,6 +916,7 @@ These are AI checks, not human ones.
 ## 10. How to check, and scope
 
 **How to check.**
+- **Lean (ZFC results):** run `lean/scripts/check.sh` after `lean/scripts/setup.sh`. It should end with `CHECK_LEAN: ALL PASS`.
 - **Lemma B.** Three short bullets: triangles, the upper bound, and the lower bound through
   κ-completeness and χ(E) = κ.
 - **Key claim of B2.** The two initial segments D, D′ and the κ^op construction. For the reals, the
@@ -931,7 +932,7 @@ These are AI checks, not human ones.
 **Scope.**
 - Proved in ZFC: Lemma B, the key claim, Corollary B2, the answer to (c), and Theorem W.
 - Proved as consistency results (relative to Con(ZFC)): Theorem F and Corollaries F1–F4.
-- There is no code, and nothing is formalised in Lean.
+- **Lean:** Lemma B, Corollary B2, the answer to (c) (every κ with ℵ0 < κ ≤ 𝔠, both graphs, every uncountable set of reals) and Theorem W are formalised in Lean 4 with Mathlib, in `lean/`. There is no `sorry`, `axiom` or `native_decide`. Every main theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` replays all 9 modules, and the statements copy FC's `chromaticCardinal` and `erdos_1175` byte for byte. Theorem F (forcing) is not formalised. See `lean/README.md`.
 - No human has checked the proofs.
 - Nothing here settles #1175.
 

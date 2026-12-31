@@ -1,0 +1,5 @@
+The files Sierpinski1175/FC/ChromaticCardinal.lean and Sierpinski1175/FC/Erdos1175.lean contain code
+copied verbatim from google-deepmind/formal-conjectures (commit 384a0d0), Copyright 2025 The Formal
+Conjectures Authors, licensed under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0). Their Apache headers are kept. Everything else in
+this folder is under the MIT License in LICENSE.

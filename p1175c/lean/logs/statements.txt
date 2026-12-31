@@ -1,0 +1,7 @@
+PASS  pinned commit 384a0d0e79b08027ae992a3feda8fa75c794806a exists in the clone
+PASS  FC block is the chromaticCardinal definition
+PASS  chromaticCardinal (docstring, signature, body) byte-identical to FC 384a0d0e79b08027ae992a3feda8fa75c794806a, Vertex.lean lines 129-133
+PASS  ChromaticCardinal.lean licence header = FC Vertex.lean header (14 lines)
+PASS  erdos_1175_statement body byte-identical to FC 384a0d0e79b08027ae992a3feda8fa75c794806a, 1175.lean lines 56-59 (FC's trailing ' := by' dropped)
+PASS  Erdos1175.lean licence header = FC 1175.lean header (14 lines)
+STATEMENTS: PASS
