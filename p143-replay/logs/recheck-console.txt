@@ -1,0 +1,50 @@
+
+##### R1. sandbox self-test with the hardened run.sh and profiles (terminal detach, no /dev/tty*)  [2026-12-30T23:12:40Z]
+PASS lines: 35
+SANDBOX SELF-TEST: PASS
+
+##### R2. statement checks (text only)  [2026-12-30T23:12:46Z]
+STATEMENT CHECKS: PASS
+
+##### R3. our Lean on FC's pins (fcpin), offline sandbox, after renaming the two unused binders in FcPin143.lean  [2026-12-30T23:12:47Z]
+=== fcpin: lake build FormalConjectures.ErdosProblems.«143» (already built in step 5; must be up to date and succeed)
+=== fcpin: compile our Reduction143.lean
+exit=0
+=== fcpin: compile our FcPin143.lean
+exit=0
+=== fcpin: axiom reports (each must be exactly [propext, Classical.choice, Quot.sound])
+AXIOMS: PASS (2/2 reports are exactly [propext, Classical.choice, Quot.sound])
+=== fcpin: tampered control M1_behrend_bound (must be rejected)
+exit=1
+CONTROL M1_behrend_bound: PASS (rejected)
+=== fcpin: tampered control M2_negated_target (must be rejected)
+exit=1
+CONTROL M2_negated_target: PASS (rejected)
+=== fcpin: tampered control M3_iii_eq_loglog (must be rejected)
+exit=1
+CONTROL M3_iii_eq_loglog: PASS (rejected)
+=== fcpin: tampered control M4_i_eq_one (must be rejected)
+exit=1
+CONTROL M4_i_eq_one: PASS (rejected)
+=== fcpin: tampered control M5_ii_eq_unnegated (must be rejected)
+exit=1
+CONTROL M5_ii_eq_unnegated: PASS (rejected)
+=== fcpin: placeholder control (sorry must show up as sorryAx in every report)
+exit=0
+CONTROL P0: PASS (sorryAx detected in 1/1 reports)
+=== fcpin: leanchecker, kernel replay, one module per call
+stack limit: 65520 KB
+LEANCHECKER FormalConjectures.ErdosProblems.«143»: PASS
+LEANCHECKER Reduction143: PASS
+LEANCHECKER FcPin143: PASS
+ALL LEAN CHECKS PASS (fcpin)
+check_lean fcpin exit=0, wall 386 s
+
+##### R4. the sources are unchanged (sha256, no git)  [2026-12-30T23:19:13Z]
+lts: 5 files unchanged
+dd: 16 files unchanged
+fc9097: 291 files unchanged
+fcmain: 319 files unchanged
+LtsOne.lean, LtsTwo.lean: byte-identical to the pinned LtS files
+
+RECHECK: ALL CHECKS PASS

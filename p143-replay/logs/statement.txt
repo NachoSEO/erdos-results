@@ -1,0 +1,50 @@
+FC main 384a0d0 143.lean sha256 f6f02c7a732998736e96a64960129f54f49bca23d3614709330aa6455406af24
+FC 9097e2f 143.lean sha256 ed54c06dd2149bbdf67400d985063f9a19143a1e68a63c62b625bdf8b6a20af2
+PASS  FC main marks erdos_143.parts.i `research solved`
+PASS  FC main marks erdos_143.parts.ii `research solved`
+PASS  FC main marks erdos_143.parts.iii `research solved`
+PASS  FC main marks erdos_143.variants.behrend_bound `research open` (not claimed)
+PASS  Bridge143.lean: WellSeparatedSet byte-identical to FC main
+PASS  Bridge143.lean: erdos_143.parts.iii byte-identical to FC main
+PASS  Bridge143.lean: erdos_143.parts.i byte-identical to FC main
+PASS  Bridge143LtS.lean: WellSeparatedSet byte-identical to FC main
+PASS  Bridge143LtS.lean: erdos_143.parts.i byte-identical to FC main
+PASS  Bridge143LtS.lean: erdos_143.parts.ii byte-identical to FC main
+PASS  FcPin143.lean: WellSeparatedSet byte-identical to FC main
+PASS  FcPin143.lean: parts_i_eq compares FC's own erdos_143.parts.i with FC main's text
+PASS  FcPin143.lean: parts_ii_eq compares FC's own erdos_143.parts.ii with FC main's text
+PASS  FcPin143.lean: parts_iii_eq compares FC's own erdos_143.parts.iii with FC main's text
+PASS  FC 9097e2f: WellSeparatedSet identical to FC main
+PASS  FC 9097e2f: erdos_143.parts.i identical to FC main
+PASS  FC main erdos_143.parts.ii = ¬ (FC 9097e2f's erdos_143.parts.ii as a ∀ statement)
+PASS  FcPin143.lean: parts_ii_lts_form_eq states the negation of FC 9097e2f's erdos_143.parts.ii (binder h renamed _h)
+PASS  FC 9097e2f has no erdos_143.parts.iii (added on main in FC #6777)
+PASS  DD Erdos143/Basic.lean: WellSeparatedSet byte-identical to FC main
+PASS  DD Erdos143.lean: erdos_143.parts.i byte-identical to FC main
+      DD erdos_143_log_sum: (A : Set ℝ) (hA : WellSeparatedSet A) : Tendsto (fun x : ℝ => (∑' α : ↑(A ∩ Set.Icc (1 : ℝ) x), (1 : ℝ) / (α : ℝ)) / Real.log x) atTop (nhds 0)
+PASS  FcPin143.lean: hypothesis kll is Erdos143.erdos_143_log_sum's statement word for word (binder hA renamed _hA)
+PASS  Reduction143.lean: hypothesis hlog is Erdos143.erdos_143_log_sum's conclusion word for word
+PASS  LtS (i): theorem OMA.solution : type_of% @Erdos143.erdos_143.parts.i
+PASS  LtS (ii): theorem OMA.disproof : ¬ (type_of% @Erdos143.erdos_143.parts.ii)
+PASS  LtS (i): declares nothing in Erdos143 or OMA.Erdos143 (the statement guard issue does not arise)
+PASS  LtS (ii): declares nothing in Erdos143 or OMA.Erdos143 (the statement guard issue does not arise)
+PASS  control dd/M1_loglog.lean: one change ('(fun n : ℕ ↦ Real.log n)' -> '(fun n : ℕ ↦ Real.log (Real.log n))'), same proof as erdos_143.parts.iii
+PASS  control dd/M2_counting.lean: one change ('Set.Iio (n : ℝ), 1 / x)' -> 'Set.Iio (n : ℝ), (1 : ℝ))'), same proof as erdos_143.parts.iii
+PASS  control dd/M3_no_separation.lean: one change ('WellSeparatedSet A →' -> 'A ⊆ Set.Ioi 1 →'), same proof as erdos_143.parts.iii
+PASS  control dd/M4_part_i_one.lean: one change ('atTop = 0' -> 'atTop = 1'), same proof as erdos_143.parts.i
+PASS  control lts/M1_i_one.lean: one change ('atTop = 0' -> 'atTop = 1'), same proof as erdos_143.parts.i
+PASS  control lts/M2_i_limsup.lean: one change ('liminf' -> 'limsup'), same proof as erdos_143.parts.i
+PASS  control lts/M3_i_no_separation.lean: one change ('WellSeparatedSet A →' -> 'A ⊆ Set.Ioi 1 →'), same proof as erdos_143.parts.i
+PASS  control lts/M4_ii_no_negation.lean: one change ('¬ ∀' -> '∀'), same proof as erdos_143.parts.ii
+PASS  control lts/M5_ii_squared.lean: one change ('1 / (x * Real.log x)' -> '1 / (x * Real.log x) ^ 2'), same proof as erdos_143.parts.ii
+PASS  control lts/M6_ii_integers.lean: one change ('WellSeparatedSet A →' -> 'WellSeparatedSet A ∧ A ⊆ Set.range ((↑) : ℕ → ℝ) →'), same proof as erdos_143.parts.ii
+PASS  control fcpin/M1_behrend_bound.lean: one change ('@Erdos143.erdos_143.parts.iii' -> '@Erdos143.erdos_143.variants.behrend_bound'), same proof as parts_iii_of_kll_theorem1
+PASS  control fcpin/M2_negated_target.lean: one change ('    type_of% @Erdos143.erdos_143.parts.iii' -> '    ¬ type_of% @Erdos143.erdos_143.parts.iii'), same proof as parts_iii_of_kll_theorem1
+PASS  control fcpin/M3_iii_eq_loglog.lean: parts_iii_eq with one change ('(fun n : ℕ ↦ Real.log n)' -> '(fun n : ℕ ↦ Real.log (Real.log n))'), same proof (rfl)
+PASS  control fcpin/M4_i_eq_one.lean: parts_i_eq with one change ('atTop = 0' -> 'atTop = 1'), same proof (rfl)
+PASS  control fcpin/M5_ii_eq_unnegated.lean: parts_ii_eq with one change ('(¬ ∀' -> '(∀'), same proof (rfl)
+PASS  placeholder dd/P0_sorry_placeholder.lean: unchanged statement(s) of erdos_143.parts.iii, proved by sorry
+PASS  placeholder lts/P0_sorry_placeholder.lean: unchanged statement(s) of erdos_143.parts.i, erdos_143.parts.ii, proved by sorry
+PASS  placeholder fcpin/P0_sorry_placeholder.lean: unchanged statement(s) of parts_iii_of_kll_theorem1, proved by sorry
+
+STATEMENT CHECKS: PASS

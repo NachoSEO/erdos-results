@@ -1,0 +1,32 @@
+run_cmd/run_tac/run_elab       Planted.lean:3 
+#eval/#exit/other # cmds       Planted.lean:2 
+initialize                     Planted.lean:4 
+IO                             Planted.lean:4 
+extern/implemented_by          Planted.lean:5 
+unsafe/partial                 Planted.lean:6 
+macro/elab/syntax decls        Planted.lean:7 
+notation decls                 Planted.lean:8 
+import Lean (meta code)        Planted.lean:1 
+axiom/opaque/constant          Planted.lean:9 
+sorry/admit                    Planted.lean:10 
+native_decide/ofReduceBool     Planted.lean:11 
+skipKernelTC/debug opts        Planted.lean:12 
+set_option                     Planted.lean:12 
+attribute commands             Planted.lean:13 
+instance decls                 Planted.lean:17 
+meta decls (module system)     Planted.lean:14 
+init/csimp/export attrs        Planted.lean:15 
+Lean.Elab/Meta/Environment     Planted.lean:16 
+planted patterns detected: 19/19
+  !! lakefile.lean present (Lean code run by Lake)
+  !! lakefile.toml declares scripts, executables or custom targets
+  !! not allowed: Lean
+AUDIT: FAIL (forbidden pattern found)
+audit exit on planted folder: 1
+AUDIT: PASS (no forbidden pattern, no sorry, imports as allowed)
+audit exit on clean folder: 0
+  !! not allowed: Other.Thing
+AUDIT: FAIL (forbidden pattern found)
+audit exit on a forbidden import: 1
+
+AUDIT SELF-TEST: PASS

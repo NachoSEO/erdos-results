@@ -1,0 +1,10 @@
+$ROOT/sb/ours/lean/controls/fcpin/M5_ii_eq_unnegated.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/fcpin/M5_ii_eq_unnegated.lean:11:2: error: Tactic `rfl` failed: The left-hand side
+  ¬∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x)
+is not definitionally equal to the right-hand side
+  ∀ (A : Set ℝ), WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x)
+
+⊢ (¬∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x)) =
+    ∀ (A : Set ℝ), WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x)

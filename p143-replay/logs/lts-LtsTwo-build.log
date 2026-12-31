@@ -1,0 +1,44 @@
+$ROOT/sb/lts/src/LtsTwo.lean:538:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/lts/src/LtsTwo.lean:627:56: warning: `Real.finset_prod_rpow` has been deprecated: Use `Real.finsetProd_rpow` instead
+$ROOT/sb/lts/src/LtsTwo.lean:778:7: warning: `Real.finset_prod_rpow` has been deprecated: Use `Real.finsetProd_rpow` instead
+$ROOT/sb/lts/src/LtsTwo.lean:874:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/lts/src/LtsTwo.lean:1540:8: warning: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+$ROOT/sb/lts/src/LtsTwo.lean:1541:26: warning: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+$ROOT/sb/lts/src/LtsTwo.lean:2442:12: warning: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead
+$ROOT/sb/lts/src/LtsTwo.lean:2539:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+$ROOT/sb/lts/src/LtsTwo.lean:2572:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+$ROOT/sb/lts/src/LtsTwo.lean:2577:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+$ROOT/sb/lts/src/LtsTwo.lean:2585:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+$ROOT/sb/lts/src/LtsTwo.lean:2901:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+$ROOT/sb/lts/src/LtsTwo.lean:2902:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+$ROOT/sb/lts/src/LtsTwo.lean:3307:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+$ROOT/sb/lts/src/LtsTwo.lean:3307:50: warning: Unused tactic linter: `(push_cast; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

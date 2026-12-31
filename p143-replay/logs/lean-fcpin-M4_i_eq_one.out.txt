@@ -1,0 +1,10 @@
+$ROOT/sb/ours/lean/controls/fcpin/M4_i_eq_one.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/fcpin/M4_i_eq_one.lean:12:2: error: Tactic `rfl` failed: The left-hand side
+  ∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 0
+is not definitionally equal to the right-hand side
+  ∀ (A : Set ℝ), WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 1
+
+⊢ (∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 0) =
+    ∀ (A : Set ℝ), WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 1

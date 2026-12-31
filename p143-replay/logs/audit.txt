@@ -1,0 +1,142 @@
+=== Left to Solve proof files
+Lean files: 2, lines: 13524
+
+no lakefile audited (the files are compiled inside another, upstream project)
+
+pattern                        hits (file:line)
+run_cmd/run_tac/run_elab       none
+#eval/#exit/other # cmds       none
+initialize                     none
+IO                             none
+extern/implemented_by          none
+unsafe/partial                 none
+macro/elab/syntax decls        none
+notation decls                 none
+import Lean (meta code)        none
+axiom/opaque/constant          none
+sorry/admit                    none
+native_decide/ofReduceBool     none
+skipKernelTC/debug opts        none
+set_option                     Erdos143.erdos_143.parts.i.lean:5600 
+attribute commands             none
+instance decls                 Erdos143.erdos_143.parts.i.lean:1518 
+meta decls (module system)     none
+init/csimp/export attrs        none
+Lean.Elab/Meta/Environment     none
+
+set_option lines (distinct, with counts):
+     1 set_option maxHeartbeats 800000
+attribute lines:
+instance lines:
+  Erdos143.erdos_143.parts.i.lean:1518:private noncomputable instance (a b : ℝ) : Decidable (smallBracket a b) := Classical.propDecidable _
+imports (each must match ^(Mathlib|FormalConjectures\.ErdosProblems\.«143»)$):
+  FormalConjectures.ErdosProblems.«143»
+  Mathlib
+  (end)
+
+AUDIT: PASS (no forbidden pattern, no sorry, imports as allowed)
+
+=== DanDaDaDanDan Erdos143 modules
+Lean files: 10, lines: 17538
+
+lakefile.toml (must be declarative: packages, requires, lean_libs only):
+  | name = "lean"
+  | version = "0.1.0"
+  | keywords = ["math", "lean4", "erdos-problems", "formal-verification"]
+  | defaultTargets = ["Erdos338", "Erdos998", "Erdos293", "Erdos143", "Jsp0863", "Jsp0083"]
+  | 
+  | [leanOptions]
+  | pp.unicode.fun = true
+  | autoImplicit = false
+  | relaxedAutoImplicit = false
+  | 
+  | [[require]]
+  | name = "mathlib"
+  | scope = "leanprover-community"
+  | rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+  | 
+  | [[lean_lib]]
+  | name = "Erdos338"
+  | 
+  | [[lean_lib]]
+  | name = "Erdos998"
+  | 
+  | [[lean_lib]]
+  | name = "Erdos293"
+  | 
+  | [[lean_lib]]
+  | name = "Erdos143"
+  | 
+  | [[lean_lib]]
+  | name = "Jsp0863"
+  | 
+  | [[lean_lib]]
+  | name = "Jsp0083"
+  no lakefile.lean
+
+pattern                        hits (file:line)
+run_cmd/run_tac/run_elab       none
+#eval/#exit/other # cmds       none
+initialize                     none
+IO                             none
+extern/implemented_by          none
+unsafe/partial                 none
+macro/elab/syntax decls        none
+notation decls                 none
+import Lean (meta code)        none
+axiom/opaque/constant          none
+sorry/admit                    none
+native_decide/ofReduceBool     none
+skipKernelTC/debug opts        none
+set_option                     Erdos143.lean:1159 Erdos143/Behrend.lean:603 Erdos143/GCDGraphs.lean:1383 Erdos143/GCDStructure.lean:315 Erdos143/GCDStructure.lean:654 Erdos143/GCDStructure.lean:901 Erdos143/OverlapRational.lean:442 Erdos143/OverlapRational.lean:662 Erdos143/OverlapRational.lean:1633 Erdos143/OverlapRational.lean:1954 Erdos143/OverlapRational.lean:2799 Erdos143/RationalProp.lean:651 Erdos143/RationalProp.lean:1631 
+attribute commands             none
+instance decls                 none
+meta decls (module system)     none
+init/csimp/export attrs        none
+Lean.Elab/Meta/Environment     none
+
+set_option lines (distinct, with counts):
+     6 set_option maxHeartbeats 1600000
+     7 set_option maxHeartbeats 800000
+attribute lines:
+instance lines:
+imports (each must match ^(Mathlib(\..+)?|Erdos143(\..+)?)$):
+  Erdos143.AnalyticNT
+  Erdos143.Basic
+  Erdos143.Behrend
+  Erdos143.Bipartite
+  Erdos143.GCDGraphs
+  Erdos143.GCDStructure
+  Erdos143.OverlapBasic
+  Erdos143.OverlapRational
+  Erdos143.RationalProp
+  Mathlib.Algebra.BigOperators.Group.Finset.Basic
+  Mathlib.Analysis.Complex.ExponentialBounds
+  Mathlib.Analysis.Fourier.AddCircle
+  Mathlib.Analysis.MeanInequalities
+  Mathlib.Analysis.MeanInequalitiesPow
+  Mathlib.Analysis.SpecialFunctions.Log.Deriv
+  Mathlib.Analysis.SpecialFunctions.Pow.Real
+  Mathlib.Combinatorics.SetFamily.LYM
+  Mathlib.Data.Finset.Basic
+  Mathlib.Data.Nat.Factorization.Basic
+  Mathlib.Data.Nat.Prime.Basic
+  Mathlib.Data.Nat.Squarefree
+  Mathlib.Data.Rat.Cast.Order
+  Mathlib.Data.Real.Basic
+  Mathlib.Data.Set.Countable
+  Mathlib.Data.ZMod.Basic
+  Mathlib.FieldTheory.Finite.Basic
+  Mathlib.MeasureTheory.Integral.Bochner.Set
+  Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+  Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+  Mathlib.NumberTheory.AbelSummation
+  Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+  Mathlib.NumberTheory.Chebyshev
+  Mathlib.NumberTheory.Padics.PadicVal.Basic
+  Mathlib.Tactic.FieldSimp
+  Mathlib.Tactic.Linarith
+  Mathlib.Tactic.Positivity
+  (end)
+
+AUDIT: PASS (no forbidden pattern, no sorry, imports as allowed)

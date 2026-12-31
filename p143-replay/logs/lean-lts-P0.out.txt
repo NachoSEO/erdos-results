@@ -1,0 +1,7 @@
+$ROOT/sb/ours/lean/controls/lts/P0_sorry_placeholder.lean:6:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/lts/P0_sorry_placeholder.lean:9:8: warning: declaration uses `sorry`
+$ROOT/sb/ours/lean/controls/lts/P0_sorry_placeholder.lean:14:8: warning: declaration uses `sorry`
+'Replay143.control' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Replay143.control2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

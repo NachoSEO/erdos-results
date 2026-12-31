@@ -1,0 +1,16 @@
+$ROOT/sb/ours/lean/controls/fcpin/M1_behrend_bound.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/fcpin/M1_behrend_bound.lean:15:2: error: Type mismatch
+  Replay143Reduction.reduction hA.left
+    (fun x hx y hy hxy =>
+      Eq.mp
+        (congrArg (LE.le 1)
+          (congrArg abs
+            (congrFun' (congrArg HSub.hSub (Eq.trans (congrFun' (congrArg HMul.hMul Nat.cast_one) x) (one_mul x))) y)))
+        (hA.right.right.right x hx y hy hxy 1 le_rfl))
+    (kll A hA)
+has type
+  (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log ↑n
+but is expected to have type
+  (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =O[atTop] fun n => Real.log ↑n / √(Real.log (Real.log ↑n))

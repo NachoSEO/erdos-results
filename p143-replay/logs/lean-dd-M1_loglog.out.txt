@@ -1,0 +1,6 @@
+$ROOT/sb/ours/lean/controls/dd/M1_loglog.lean:12:2: error: Type mismatch
+  Replay143Reduction.reduction hA.left (one_le_abs_sub hA) (Erdos143.erdos_143_log_sum A hA)
+has type
+  (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log ↑n
+but is expected to have type
+  (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log (Real.log ↑n)

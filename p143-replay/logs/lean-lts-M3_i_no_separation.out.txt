@@ -1,0 +1,9 @@
+$ROOT/sb/ours/lean/controls/lts/M3_i_no_separation.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/lts/M3_i_no_separation.lean:11:2: error: Type mismatch
+  OMA.solution
+has type
+  ∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 0
+but is expected to have type
+  ∀ A ⊆ Set.Ioi 1, liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 0

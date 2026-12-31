@@ -1,0 +1,17 @@
+✔ [2759/2782] Built Erdos143.Basic (4.9s)
+✔ [3018/3035] Built Erdos143.Bipartite (5.9s)
+✔ [3024/3035] Built Erdos143.AnalyticNT (20s)
+✔ [3026/3035] Built Erdos143.OverlapBasic (8.1s)
+✔ [3028/3035] Built Erdos143.OverlapRational (69s)
+✔ [3030/3035] Built Erdos143.GCDGraphs (108s)
+✔ [3031/3035] Built Erdos143.Behrend (25s)
+✔ [3032/3035] Built Erdos143.GCDStructure (26s)
+ℹ [3033/3035] Built Erdos143.RationalProp (60s)
+info: Erdos143/RationalProp.lean:3333:23: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3034/3035] Built Erdos143 (45s)
+Build completed successfully (3035 jobs).

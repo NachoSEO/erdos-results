@@ -1,0 +1,121 @@
+
+=== lts: lake build FormalConjectures.ErdosProblems.«143» (already built in step 5; must be up to date and succeed)
+Build completed successfully (8987 jobs).
+
+=== lts: compile our Bridge143LtS.lean
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay143.erdos_143.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay143.erdos_143.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+
+=== lts: axiom reports (each must be exactly [propext, Classical.choice, Quot.sound])
+  Replay143.erdos_143.parts.i: standard
+  Replay143.erdos_143.parts.ii: standard
+  OMA.solution: standard
+  OMA.disproof: standard
+AXIOMS: PASS (4/4 reports are exactly [propext, Classical.choice, Quot.sound])
+
+=== lts: tampered control M1_i_one (must be rejected)
+$ROOT/sb/ours/lean/controls/lts/M1_i_one.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/lts/M1_i_one.lean:11:2: error: Type mismatch
+  OMA.solution
+has type
+  ∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 0
+but is expected to have type
+  ∀ (A : Set ℝ), WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 1
+exit=1
+CONTROL M1_i_one: PASS (rejected)
+
+=== lts: tampered control M2_i_limsup (must be rejected)
+$ROOT/sb/ours/lean/controls/lts/M2_i_limsup.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/lts/M2_i_limsup.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/lts/M2_i_limsup.lean:6:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/lts/M2_i_limsup.lean:11:2: error: Type mismatch
+  OMA.solution
+has type
+exit=1
+CONTROL M2_i_limsup: PASS (rejected)
+
+=== lts: tampered control M3_i_no_separation (must be rejected)
+$ROOT/sb/ours/lean/controls/lts/M3_i_no_separation.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/lts/M3_i_no_separation.lean:11:2: error: Type mismatch
+  OMA.solution
+has type
+  ∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 0
+but is expected to have type
+  ∀ A ⊆ Set.Ioi 1, liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 0
+exit=1
+CONTROL M3_i_no_separation: PASS (rejected)
+
+=== lts: tampered control M4_ii_no_negation (must be rejected)
+$ROOT/sb/ours/lean/controls/lts/M4_ii_no_negation.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/lts/M4_ii_no_negation.lean:11:2: error: Type mismatch
+  OMA.disproof
+has type
+  ¬∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x)
+but is expected to have type
+  ∀ (A : Set ℝ), WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x)
+exit=1
+CONTROL M4_ii_no_negation: PASS (rejected)
+
+=== lts: tampered control M5_ii_squared (must be rejected)
+$ROOT/sb/ours/lean/controls/lts/M5_ii_squared.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/lts/M5_ii_squared.lean:11:2: error: Type mismatch
+  OMA.disproof
+has type
+  ¬∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x)
+but is expected to have type
+  ¬∀ (A : Set ℝ), WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x) ^ 2
+exit=1
+CONTROL M5_ii_squared: PASS (rejected)
+
+=== lts: tampered control M6_ii_integers (must be rejected)
+$ROOT/sb/ours/lean/controls/lts/M6_ii_integers.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/lts/M6_ii_integers.lean:11:2: error: Type mismatch
+  OMA.disproof
+has type
+  ¬∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x)
+but is expected to have type
+  ¬∀ (A : Set ℝ), WellSeparatedSet A ∧ A ⊆ Set.range Nat.cast → Summable fun x => 1 / (↑x * Real.log ↑x)
+exit=1
+CONTROL M6_ii_integers: PASS (rejected)
+
+=== lts: placeholder control (sorry must show up as sorryAx in every report)
+$ROOT/sb/ours/lean/controls/lts/P0_sorry_placeholder.lean:6:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/lts/P0_sorry_placeholder.lean:9:8: warning: declaration uses `sorry`
+$ROOT/sb/ours/lean/controls/lts/P0_sorry_placeholder.lean:14:8: warning: declaration uses `sorry`
+'Replay143.control' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Replay143.control2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit=0
+CONTROL P0: PASS (sorryAx detected in 2/2 reports)
+
+=== lts: leanchecker, kernel replay, one module per call
+leanchecker LtsOne: exit=0, 1 module(s) replayed: LtsOne 
+LEANCHECKER LtsOne: PASS
+leanchecker LtsTwo: exit=0, 1 module(s) replayed: LtsTwo 
+LEANCHECKER LtsTwo: PASS
+leanchecker FormalConjectures.ErdosProblems.«143»: exit=0, 1 module(s) replayed: FormalConjectures.ErdosProblems.«143» 
+LEANCHECKER FormalConjectures.ErdosProblems.«143»: PASS
+leanchecker Bridge143LtS: exit=0, 1 module(s) replayed: Bridge143LtS 
+LEANCHECKER Bridge143LtS: PASS
+
+ALL LEAN CHECKS PASS (lts)

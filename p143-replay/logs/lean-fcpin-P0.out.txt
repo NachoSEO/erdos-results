@@ -1,0 +1,5 @@
+$ROOT/sb/ours/lean/controls/fcpin/P0_sorry_placeholder.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/fcpin/P0_sorry_placeholder.lean:9:8: warning: declaration uses `sorry`
+'Replay143.control' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

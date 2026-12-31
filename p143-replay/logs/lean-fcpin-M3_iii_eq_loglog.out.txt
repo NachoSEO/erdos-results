@@ -1,0 +1,16 @@
+$ROOT/sb/ours/lean/controls/fcpin/M3_iii_eq_loglog.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/fcpin/M3_iii_eq_loglog.lean:12:2: error: Tactic `rfl` failed: The left-hand side
+  ∀ (A : Set ℝ),
+    Erdos143.WellSeparatedSet A → (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log ↑n
+is not definitionally equal to the right-hand side
+  ∀ (A : Set ℝ),
+    WellSeparatedSet A → (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log (Real.log ↑n)
+
+⊢ (∀ (A : Set ℝ),
+      Erdos143.WellSeparatedSet A →
+        (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log ↑n) =
+    ∀ (A : Set ℝ),
+      WellSeparatedSet A →
+        (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log (Real.log ↑n)

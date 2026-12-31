@@ -1,0 +1,194 @@
+
+##### 1a. Left to Solve @ 0d981b5: the two proof files (sparse, shallow)  [2026-12-30T19:50:24Z]
+commit 0d981b55e84d9529c277e16bfe41f38dd23acdd4, blobs 7b2beee6f17bd265e5c750a20584b087cf3ba0b1 (i) and 2033b92e501d2390c3f6fff8a77259cc2a003b33 (ii): OK
+LtS catalogue pins FC at 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+##### 1b. DanDaDaDanDan/lean @ ed285fe: the Erdos143 modules (sparse, shallow)  [2026-12-30T19:50:28Z]
+commit ed285fe0957c0cef90bf8cadfa9912f592c65860, Erdos143/ tree 53ee7c5dfb633bfc82aa9a4f36fd7ee874fc5177: OK
+
+##### 1c. Formal Conjectures @ 9097e2f (LtS pin) and @ 384a0d0 (main): Util, ForMathlib, 143.lean  [2026-12-30T19:50:30Z]
+fc9097: commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53, Util/ForMathlib trees and 143.lean blob: OK
+fcmain: commit 384a0d0e79b08027ae992a3feda8fa75c794806a, Util/ForMathlib trees and 143.lean blob: OK
+leanprover/lean4:v4.33.1
+leanprover/lean4:v4.33.1
+leanprover/lean4:v4.36.0
+
+##### 2. static audit (no code run) of the third-party sources, and the audit's own negative control  [2026-12-30T19:50:35Z]
+=== Left to Solve proof files
+Lean files: 2, lines: 13524
+AUDIT: PASS (no forbidden pattern, no sorry, imports as allowed)
+=== DanDaDaDanDan Erdos143 modules
+Lean files: 10, lines: 17538
+AUDIT: PASS (no forbidden pattern, no sorry, imports as allowed)
+AUDIT SELF-TEST: PASS
+FC UTIL SCAN: PASS (no hit)
+
+##### 3. statement checks (text only): our copies against FC main, FC main against the LtS pin, DD's definitions  [2026-12-30T19:50:36Z]
+STATEMENT CHECKS: PASS
+
+##### 4a. sandbox self-test: the profiles block reads and writes outside WORK, apps, pasteboard, network  [2026-12-30T19:50:37Z]
+SANDBOX SELF-TEST: PASS
+
+##### 4b. fetch Mathlib and the other pinned packages with Mathlib's official build cache (sandbox: network on, writes only in WORK)  [2026-12-30T19:50:37Z]
+--- fc9097 (v4.33.1)
+Already decompressed 8690 file(s)
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f matches manifest
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 matches manifest
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 matches manifest
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e matches manifest
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d matches manifest
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118 matches manifest
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474 matches manifest
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb matches manifest
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 matches manifest
+--- dd (v4.33.1)
+Completed successfully in 10931 ms!
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f matches manifest
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 matches manifest
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 matches manifest
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e matches manifest
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d matches manifest
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118 matches manifest
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474 matches manifest
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb matches manifest
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 matches manifest
+--- fcmain (v4.36.0)
+Already decompressed 9117 file(s)
+Cli 50810f72af7618bee62fe9800dc26e806c188703 matches manifest
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9 matches manifest
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b matches manifest
+TauCeti d91980bdc255e6e50506be147ad9bcb88eb9fcc0 matches manifest
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a matches manifest
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458 matches manifest
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0 matches manifest
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 matches manifest
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72 matches manifest
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203 matches manifest
+
+##### 5. builds (sandbox: no network, writes only in WORK; 2 Lean threads, nice 10)  [2026-12-30T19:55:10Z]
+fc9097-build.log: exit=0, wall 180 s
+✔ [8987/8987] Built FormalConjectures.ErdosProblems.«143» (2.6s)
+Build completed successfully (8987 jobs).
+lts-LtsOne-build.log: exit=0, wall 118 s
+lts-LtsTwo-build.log: exit=0, wall 54 s
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+dd-build.log: exit=0, wall 255 s
+✔ [3034/3035] Built Erdos143 (45s)
+Build completed successfully (3035 jobs).
+fcmain-build.log: exit=0, wall 206 s
+✔ [18872/18873] Built FormalConjectures.ErdosProblems.«143» (2.3s)
+Build completed successfully (18873 jobs).
+
+##### 6. our Lean: bridges, axioms, negative controls, leanchecker one module at a time (same offline sandbox)  [2026-12-30T20:08:43Z]
+=== dd: lake build Erdos143 (already built in step 5; must be up to date and succeed)
+=== dd: compile our Reduction143.lean
+exit=0
+=== dd: compile our Bridge143.lean
+exit=0
+=== dd: axiom reports (each must be exactly [propext, Classical.choice, Quot.sound])
+AXIOMS: PASS (5/5 reports are exactly [propext, Classical.choice, Quot.sound])
+=== dd: tampered control M1_loglog (must be rejected)
+exit=1
+CONTROL M1_loglog: PASS (rejected)
+=== dd: tampered control M2_counting (must be rejected)
+exit=1
+CONTROL M2_counting: PASS (rejected)
+=== dd: tampered control M3_no_separation (must be rejected)
+exit=1
+CONTROL M3_no_separation: PASS (rejected)
+=== dd: tampered control M4_part_i_one (must be rejected)
+exit=1
+CONTROL M4_part_i_one: PASS (rejected)
+=== dd: placeholder control (sorry must show up as sorryAx in every report)
+exit=0
+CONTROL P0: PASS (sorryAx detected in 1/1 reports)
+=== dd: leanchecker, kernel replay, one module per call
+LEANCHECKER Erdos143.Basic: PASS
+LEANCHECKER Erdos143.AnalyticNT: PASS
+LEANCHECKER Erdos143.Bipartite: PASS
+LEANCHECKER Erdos143.Behrend: PASS
+LEANCHECKER Erdos143.GCDGraphs: PASS
+LEANCHECKER Erdos143.GCDStructure: PASS
+LEANCHECKER Erdos143.OverlapBasic: PASS
+LEANCHECKER Erdos143.OverlapRational: PASS
+LEANCHECKER Erdos143.RationalProp: PASS
+LEANCHECKER Erdos143: PASS
+LEANCHECKER Reduction143: PASS
+LEANCHECKER Bridge143: PASS
+ALL LEAN CHECKS PASS (dd)
+check_lean dd exit=0, wall 862 s
+=== lts: lake build FormalConjectures.ErdosProblems.«143» (already built in step 5; must be up to date and succeed)
+=== lts: compile our Bridge143LtS.lean
+exit=0
+=== lts: axiom reports (each must be exactly [propext, Classical.choice, Quot.sound])
+AXIOMS: PASS (4/4 reports are exactly [propext, Classical.choice, Quot.sound])
+=== lts: tampered control M1_i_one (must be rejected)
+exit=1
+CONTROL M1_i_one: PASS (rejected)
+=== lts: tampered control M2_i_limsup (must be rejected)
+exit=1
+CONTROL M2_i_limsup: PASS (rejected)
+=== lts: tampered control M3_i_no_separation (must be rejected)
+exit=1
+CONTROL M3_i_no_separation: PASS (rejected)
+=== lts: tampered control M4_ii_no_negation (must be rejected)
+exit=1
+CONTROL M4_ii_no_negation: PASS (rejected)
+=== lts: tampered control M5_ii_squared (must be rejected)
+exit=1
+CONTROL M5_ii_squared: PASS (rejected)
+=== lts: tampered control M6_ii_integers (must be rejected)
+exit=1
+CONTROL M6_ii_integers: PASS (rejected)
+=== lts: placeholder control (sorry must show up as sorryAx in every report)
+exit=0
+CONTROL P0: PASS (sorryAx detected in 2/2 reports)
+=== lts: leanchecker, kernel replay, one module per call
+LEANCHECKER LtsOne: PASS
+LEANCHECKER LtsTwo: PASS
+LEANCHECKER FormalConjectures.ErdosProblems.«143»: PASS
+LEANCHECKER Bridge143LtS: PASS
+ALL LEAN CHECKS PASS (lts)
+check_lean lts exit=0, wall 701 s
+=== fcpin: lake build FormalConjectures.ErdosProblems.«143» (already built in step 5; must be up to date and succeed)
+=== fcpin: compile our Reduction143.lean
+exit=0
+=== fcpin: compile our FcPin143.lean
+exit=0
+=== fcpin: axiom reports (each must be exactly [propext, Classical.choice, Quot.sound])
+AXIOMS: PASS (2/2 reports are exactly [propext, Classical.choice, Quot.sound])
+=== fcpin: tampered control M1_behrend_bound (must be rejected)
+exit=1
+CONTROL M1_behrend_bound: PASS (rejected)
+=== fcpin: tampered control M2_negated_target (must be rejected)
+exit=1
+CONTROL M2_negated_target: PASS (rejected)
+=== fcpin: tampered control M3_iii_eq_loglog (must be rejected)
+exit=1
+CONTROL M3_iii_eq_loglog: PASS (rejected)
+=== fcpin: tampered control M4_i_eq_one (must be rejected)
+exit=1
+CONTROL M4_i_eq_one: PASS (rejected)
+=== fcpin: tampered control M5_ii_eq_unnegated (must be rejected)
+exit=1
+CONTROL M5_ii_eq_unnegated: PASS (rejected)
+=== fcpin: placeholder control (sorry must show up as sorryAx in every report)
+exit=0
+CONTROL P0: PASS (sorryAx detected in 1/1 reports)
+=== fcpin: leanchecker, kernel replay, one module per call
+stack limit: 65520 KB
+LEANCHECKER FormalConjectures.ErdosProblems.«143»: PASS
+LEANCHECKER Reduction143: PASS
+LEANCHECKER FcPin143: PASS
+SOME LEAN CHECK FAILED (fcpin)
+check_lean fcpin exit=1, wall 278 s
+
+##### 7. the sources are unchanged after every sandboxed step (sha256, no git)  [2026-12-30T20:39:24Z]
+lts: 5 files unchanged
+dd: 16 files unchanged
+fc9097: 291 files unchanged
+fcmain: 319 files unchanged
+LtsOne.lean, LtsTwo.lean: byte-identical to the pinned LtS files
+
+REPLAY: SOME CHECK FAILED

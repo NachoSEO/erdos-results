@@ -1,0 +1,20 @@
+$ROOT/sb/ours/lean/controls/dd/M3_no_separation.lean:12:37: error: Invalid projection: Projections cannot be used on functions, and
+  hA
+has function type
+  ∀ ⦃a : ℝ⦄, a ∈ A → a ∈ Set.Ioi 1
+$ROOT/sb/ours/lean/controls/dd/M3_no_separation.lean:12:58: error: Application type mismatch: The argument
+  hA
+has type
+  A ⊆ Set.Ioi 1
+but is expected to have type
+  WellSeparatedSet A
+in the application
+  one_le_abs_sub hA
+$ROOT/sb/ours/lean/controls/dd/M3_no_separation.lean:12:92: error: Application type mismatch: The argument
+  hA
+has type
+  A ⊆ Set.Ioi 1
+but is expected to have type
+  Erdos143.WellSeparatedSet A
+in the application
+  Erdos143.erdos_143_log_sum A hA

@@ -1,0 +1,6 @@
+$ROOT/sb/ours/lean/controls/dd/M4_part_i_one.lean:11:2: error: Type mismatch
+  Erdos143.erdos_143.parts.i
+has type
+  ∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 0
+but is expected to have type
+  ∀ (A : Set ℝ), WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 1

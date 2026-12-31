@@ -1,0 +1,5 @@
+'Erdos143.erdos_143_log_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos143.erdos_143.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay143Reduction.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay143.erdos_143.parts.iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay143.erdos_143.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]

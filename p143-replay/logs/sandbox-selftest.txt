@@ -1,0 +1,37 @@
+PASS  outside the sandbox: descriptor 7 opened by the caller is open     open
+PASS  build-offline.sb: read a file inside the sandbox folder            ok
+PASS  build-offline.sb: write inside the sandbox folder                  ok
+PASS  build-offline.sb: read a file in the home folder outside it        blocked
+PASS  build-offline.sb: write in the home folder outside it              blocked
+PASS  build-offline.sb: write in /tmp                                    blocked
+PASS  build-offline.sb: open an app (lsopen)                             blocked
+PASS  build-offline.sb: read the pasteboard                              blocked
+PASS  build-offline.sb: sh -c 'echo x > /dev/tty'                        blocked
+PASS  build-offline.sb: python3: os.open("/dev/tty", O_RDWR)             blocked
+PASS  build-offline.sb: the command leads a new session (setsid)         ok
+PASS  build-offline.sb: stdin is /dev/null                               ok
+PASS  build-offline.sb: descriptor 7 opened by the caller is closed      ok
+PASS  fetch-online.sb: read a file inside the sandbox folder             ok
+PASS  fetch-online.sb: write inside the sandbox folder                   ok
+PASS  fetch-online.sb: read a file in the home folder outside it         blocked
+PASS  fetch-online.sb: write in the home folder outside it               blocked
+PASS  fetch-online.sb: write in /tmp                                     blocked
+PASS  fetch-online.sb: open an app (lsopen)                              blocked
+PASS  fetch-online.sb: read the pasteboard                               blocked
+PASS  fetch-online.sb: sh -c 'echo x > /dev/tty'                         blocked
+PASS  fetch-online.sb: python3: os.open("/dev/tty", O_RDWR)              blocked
+PASS  fetch-online.sb: the command leads a new session (setsid)          ok
+PASS  fetch-online.sb: stdin is /dev/null                                ok
+PASS  fetch-online.sb: descriptor 7 opened by the caller is closed       ok
+PASS  outside the sandbox: open a fresh pseudo-terminal /dev/ttys*       ok
+PASS  build-offline.sb: pseudo-terminal of the user: open it read-write  blocked
+PASS  build-offline.sb: pseudo-terminal of the user: open it read-only   blocked
+PASS  build-offline.sb: pseudo-terminal of the user: stat it             blocked
+PASS  fetch-online.sb: pseudo-terminal of the user: open it read-write   blocked
+PASS  fetch-online.sb: pseudo-terminal of the user: open it read-only    blocked
+PASS  fetch-online.sb: pseudo-terminal of the user: stat it              blocked
+PASS  run.sh with stdout on a pipe: refused, command not run             blocked
+PASS  build-offline.sb: HTTPS connection to github.com                   blocked
+PASS  fetch-online.sb: HTTPS connection to github.com                    ok
+
+SANDBOX SELF-TEST: PASS

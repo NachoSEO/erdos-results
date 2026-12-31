@@ -1,0 +1,5 @@
+./LICENSE: OK
+./NOTICE: OK
+./data/catalog.json: OK
+./proofs/Erdos143.erdos_143.parts.i.lean: OK
+./proofs/Erdos143.erdos_143.parts.ii.lean: OK

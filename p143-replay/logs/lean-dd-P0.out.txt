@@ -1,0 +1,2 @@
+$ROOT/sb/ours/lean/controls/dd/P0_sorry_placeholder.lean:9:8: warning: declaration uses `sorry`
+'Replay143.control' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+$ROOT/sb/ours/lean/controls/lts/M6_ii_integers.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/lts/M6_ii_integers.lean:11:2: error: Type mismatch
+  OMA.disproof
+has type
+  ¬∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x)
+but is expected to have type
+  ¬∀ (A : Set ℝ), WellSeparatedSet A ∧ A ⊆ Set.range Nat.cast → Summable fun x => 1 / (↑x * Real.log ↑x)

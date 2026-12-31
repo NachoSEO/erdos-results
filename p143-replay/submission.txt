@@ -1,0 +1,157 @@
+[replay] NOT OUR PROOF: replay of the Lean proofs of Erdős #143 parts (i) and (ii), plus our own Lean bridge for part (iii), proving Formal Conjectures' three part statements (i)–(iii)
+
+Claim: SOLVED (Formal Conjectures' three part statements erdos_143.parts.i–iii: (i) yes, (ii) no, (iii) yes).
+Submitted by: Nacho Mascort
+Repository: <REPO_URL> (pinned commit <REPO_COMMIT>)
+
+NOT OUR PROOF. This is a reproducibility check with one small new piece of Lean. We claim no part of the mathematics and no priority.
+
+The mathematics:
+- Parts (i) and (iii) follow from Theorem 1 of Dimitris Koukoulopoulos, Youness Lamzouri and Jared Duker Lichtman, "Erdős's integer dilation approximation problem and GCD graphs", arXiv:2502.09539 (February 2025).
+- Part (ii) is answered no by Mattia Apicella's rational counterexample, "A rational counterexample to the reciprocal-logarithmic assertion in Erdős problem 143", Zenodo 10.5281/zenodo.23676536 (v1.1, 26 October 2026).
+
+The Lean proofs we replay:
+- Part (i), and the ε = 1 case of KLL Theorem 1 (the o(log x) bound), as Vogel states it: Daniel Vogel's (DanDaDaDanDan/lean, folder Erdos143, commit of 27 November 2026).
+- Part (i), another proof: Ali Uyar's, in Left to Solve (lefttosolve2/open-math-agents PR #44232, merged 28 November 2026). It uses TheWaler's Behrend estimate (PR #6319) and was revised by markbentzjr.
+- Part (ii): the Left to Solve proof, Michael Bilenko's port (PR #4915) of Apicella's own Lean proof (mapice/erdos-143-candidate-disproof, 2 October 2026), shortened by Pavel Pleskov (ppleskov, PR #12326).
+
+What is new is about 330 lines of our Lean, chiefly a 109-line reduction from Vogel's o(log x) theorem (KLL Theorem 1, ε = 1) to Formal Conjectures' exact part (iii), for which we found no earlier Lean proof.
+
+STATEMENT WORKED ON
+Let A ⊂ (1, ∞) be countably infinite with |kx − y| ≥ 1 for all distinct x, y ∈ A and all integers k ≥ 1.
+- (i) Must liminf |A ∩ [1, x]|/x be 0?
+- (ii) Must ∑_{x∈A} 1/(x log x) converge?
+- (iii) Must ∑_{x∈A, x<n} 1/x be o(log n)?
+
+Formal Conjectures (FC) main 384a0d0 marks all three parts research solved. Part (ii) is negated there by PR #10545, and part (iii) was added in PR #6777. FC's variant erdos_143.variants.behrend_bound is still open and is not claimed. With open Filter Finset:
+
+def WellSeparatedSet (A : Set ℝ) : Prop :=
+  (A ⊆ (Set.Ioi (1 : ℝ))) ∧ Set.Infinite A ∧ Set.Countable A ∧
+  (∀ x ∈ A, ∀ y ∈ A, x ≠ y → (∀ k ≥ (1 : ℕ), 1 ≤ |k * x - y|))
+theorem erdos_143.parts.i : ∀ (A : Set ℝ), WellSeparatedSet A →
+    liminf (fun x => (A ∩ (Set.Icc 1 x)).ncard / x) atTop = 0
+theorem erdos_143.parts.ii :
+    ¬ ∀ (A : Set ℝ), WellSeparatedSet A → Summable fun (x : A) ↦ 1 / (x * Real.log x)
+theorem erdos_143.parts.iii : ∀ (A : Set ℝ), WellSeparatedSet A →
+    (fun n : ℕ ↦ ∑ᶠ x ∈ A ∩ Set.Iio (n : ℝ), 1 / x) =o[atTop] (fun n : ℕ ↦ Real.log n)
+
+PRIOR STATE
+On this site #143 shows SOLVED in the community database, with no Lean solution recorded. The only reader submission is Iban Ameztoy's r4xwgc (28 December, VERIFIED partial), a finite variant that does not settle the problem. Its review notes that FC then still listed part (ii) as open; FC negated it and marked it solved on 29 December.
+
+Existing Lean:
+- Part (i): the two proofs above.
+- Part (ii): Apicella's own proof, which FC links, and the Left to Solve port.
+- KLL Theorem 1 with ε = 1 (the o(log x) bound): Vogel's Erdos143.erdos_143_log_sum, in the form (∑' α : A ∩ [1, x], 1/α) / log x → 0 as the real x → ∞.
+
+FC's part (iii) is a different Lean statement: a finsum over A ∩ [0, n), along the natural numbers, as =o[atTop] log n. Searches of GitHub code (erdos_143.parts.iii), Left to Solve, the Palomar registry and the Justin Sun Prize catalogue found no Lean proof of it. Vogel's Justin Sun Prize pull request for #143 (#5647) was closed unmerged on 21 December.
+
+RESULT
+FC main's three part statements, copied byte for byte into namespace Replay143, are proved in Lean 4 on Mathlib 0df444a (Lean v4.33.1). Every theorem depends only on propext, Classical.choice and Quot.sound. No single build proves FC main's own declarations. The proofs run on Mathlib 0df444a, and on FC main's pins (iii) follows only with Vogel's theorem taken as a hypothesis, while (i) and (ii) are linked only through rfl equalities of the statements.
+
+- Part (iii), in Vogel's environment (Lean v4.33.1, Mathlib 0df444a): Replay143.erdos_143.parts.iii := Replay143Reduction.reduction hA.1 (one_le_abs_sub hA) (Erdos143.erdos_143_log_sum A hA). The reduction lemma imports Mathlib only and uses only the case k = 1 of the hypothesis:
+  - the floor map is injective on A, so each A ∩ [1, x] is finite and the tsum is a finite sum;
+  - A ∩ [0, n) ⊆ A ∩ [1, n] gives 0 ≤ ∑ᶠ ≤ ∑';
+  - compose with n ↦ (n : ℝ), squeeze, and turn the limit into =o, since log n ≠ 0 for n ≥ 2.
+- Part (i), twice: from Vogel's Erdos143.erdos_143.parts.i, and from Left to Solve's OMA.solution.
+- Part (ii), in Left to Solve's environment (FC 9097e2f, Lean v4.33.1, the same Mathlib 0df444a): from OMA.disproof : ¬ (type_of% @Erdos143.erdos_143.parts.ii).
+- At 9097e2f, part (ii) is the unnegated (A) (h : WellSeparatedSet A) : Summable …, and part (iii) does not exist. Two rfl lemmas show that the 9097e2f statements Left to Solve proves are FC main's (i) and (ii).
+- On FC's own pins (Lean v4.36.0, Mathlib fc4f59e, FC's own 143.lean), three things hold:
+  - our copies equal FC's own declarations, by rfl;
+  - the negation of 9097e2f's (ii) equals FC main's (ii), by rfl;
+  - our unchanged reduction proves FC's own erdos_143.parts.iii from KLL Theorem 1 (ε = 1, as Vogel states it, word for word), taken as a hypothesis.
+
+METHOD (30–31 December 2026 CET, Apple M4, macOS)
+Two runs:
+- 30 December CET: the whole pipeline from an empty folder, in 49 minutes (logs/replay-console.txt). Every check passed except our FC-pin check, which failed on two unused-variable linter warnings for binder names in FcPin143.lean.
+- 31 December CET (stamped 2026-12-30T23:12Z in the log): a recheck on the same build (scripts/recheck.sh, logs/recheck-console.txt). We renamed the binders _h and _hA, which does not change the propositions, and adopted the terminal-detaching sandbox wrapper. Then we reran the sandbox self-test, the statement checks, the FC-pin Lean checks and the source hashes, and all of them passed.
+
+The other Lean checks are from 30 December; their files have not changed since.
+1. Pin. We fetched each source at one commit, with shallow, sparse git fetches. Git ran with hooks, fsmonitor and global config off. The fetched sources:
+   - Left to Solve 0d981b5: the two proof files, blobs 7b2beee (9,722 lines) and 2033b92 (3,802 lines), which are also the blobs on its main branch today. Its catalogue pins FC 9097e2f.
+   - Vogel ed285fe: the Erdos143 tree 53ee7c5, 10 modules, 17,538 lines.
+   - FC 9097e2f and 384a0d0: FormalConjecturesUtil, ForMathlib and 143.lean, with their git object ids checked.
+
+   Every file's SHA-256 is checked against hash lists in the repository and checked again after all builds.
+2. Audit before building. Comments and strings are stripped first. The 12 files contain no run_cmd, no #eval or other # command, and no initialize, IO, extern, implemented_by, unsafe or partial. They declare no macro, elab, syntax, notation or meta definition. They contain no import Lean, axiom, opaque, sorry, admit, native_decide or skipKernelTC. What remains:
+   - 14 set_option maxHeartbeats lines;
+   - one private noncomputable Decidable instance (Left to Solve (i));
+   - imports limited to Mathlib, FC's 143 module and the project's own modules.
+
+   Vogel's lakefile.toml is declarative. The audit's self-test plants one line per pattern: all 19 are flagged and the audit fails, while a clean folder passes. FC's helper libraries (286 and 314 files) declare no arithmetic, order, membership or coercion instance on Set, ℝ or ℕ, no global notation for the symbols in the statements, and nothing scoped in Filter, Finset or Topology.
+3. Isolated build. Every Lean and Lake step ran under macOS sandbox-exec:
+   - env -i, with HOME inside the work folder and no git credential helper;
+   - writes only in <work>/sb, with the logs and hash lists outside it;
+   - no reads of the home folder except the work folder and the elan toolchains;
+   - keychain, Apple events, app launching, launchd jobs and the pasteboard denied;
+   - LEAN_NUM_THREADS=2 and nice 10;
+   - no terminal: setsid through a python3 -I wrapper inside the sandbox, stdin from /dev/null, output to log files only, other file descriptors closed, and /dev/tty*, pseudo-terminals and the console denied. This applies from the 31 December recheck on.
+
+   In every build and check, IP connections were denied. Local unix sockets were allowed, so DNS lookups through the system resolver remained possible, and the self-test checks HTTPS only. Only lake exe cache get could open IP connections. The profiles also allow reads anywhere outside the home folder, /private/tmp included. A sandbox self-test checks the other blocks with positive controls. Package commits were read inside the sandbox, with IP connections denied, and matched to the hash-checked manifests. The builds:
+   - FC 9097e2f's 143 module: 8,987 jobs;
+   - the two Left to Solve files, compiled byte for byte with lake env lean, as their CI does;
+   - Vogel's lake build Erdos143: 3,035 jobs;
+   - FC main's 143 module: 18,873 jobs.
+
+   None printed a sorry warning. Limits: the profiles are (allow default) with targeted denials. Lake evaluates upstream lakefiles, the cache tool runs, and FC's own linters run during FC's build, all at the pinned revisions and inside the sandbox.
+4. Axioms. All 11 #print axioms reports are [propext, Classical.choice, Quot.sound]:
+   - Vogel's environment: Erdos143.erdos_143_log_sum, Erdos143.erdos_143.parts.i, the reduction, and our (iii) and (i);
+   - Left to Solve's: OMA.solution, OMA.disproof, and our (i) and (ii);
+   - FC's pins: the reduction and parts_iii_of_kll_theorem1.
+5. Negative controls: 15 statements, each the bridge with one change and the same proof. Lean rejects all of them, and a script checks that each differs only by its intended change.
+   - Part (iii), all false: log n → log log n (the primes); 1/x → 1; the hypothesis weakened to A ⊆ (1, ∞) (take {2, 3, …}).
+   - Part (i): = 0 → = 1; liminf → limsup (false by Besicovitch's primitive sets); the hypothesis weakened.
+   - Part (ii):
+     - the ¬ removed;
+     - the weight squared, which is summable on every such set;
+     - A also required to consist of integers, which makes it primitive, and the series then converges by Erdős (1935).
+   - On FC's pins: the target replaced by FC's open behrend_bound, or by ¬ parts.iii; and three of the five rfl equalities (parts_i/ii/iii_eq), each with one change.
+
+   Placeholder controls, the unchanged statements proved by sorry, show sorryAx in every report.
+6. Kernel replay. leanchecker (v4.33.1, and v4.36.0 on FC's pins), one module per call, accepted all of these:
+   - Vogel's 10 modules, our Reduction143 and Bridge143;
+   - LtsOne and LtsTwo (the Left to Solve files), FC's 143 module and our Bridge143LtS;
+   - on FC's pins: FC's 143 module, Reduction143 and FcPin143.
+7. Statement match. In Bridge143.lean and Bridge143LtS.lean, our copies of the definition and the statements are byte-identical to FC main. In FcPin143.lean only the definition is byte-identical; there the statements are compared with FC's own declarations through rfl equalities. Vogel's WellSeparatedSet and erdos_143.parts.i are byte-identical to FC main. The reduction's hypothesis is word for word the conclusion of erdos_143_log_sum.
+8. Mathlib caveat. Mathlib 0df444a predates Mathlib PR #41506 (13 October 2026), which turned Set α from α → Prop into a one-field structure, as it is at FC's fc4f59e. We did not rebuild the 31,000 lines of third-party proof there, so those proofs are kernel-checked against Mathlib 0df444a only. In both versions {x | p x} is Set.ofPred, membership reduces by rfl and Set.ext holds.
+
+HOW TO CHECK
+In a clean checkout, on macOS:
+  elan toolchain install leanprover/lean4:v4.33.1
+  elan toolchain install leanprover/lean4:v4.36.0
+  scripts/replay.sh ./build.noindex
+Use an empty folder inside your home folder; the run needs about 25 GB and took 49 minutes here. It runs every step above, in that order, and ends with "REPLAY: ALL CHECKS PASS" only if every check passed. Our logs are in logs/; replay-console.txt is the full run.
+
+On Linux, use the same lake commands without the sandbox wrapper. The file to read is lean/Reduction143.lean, the only nontrivial new proof.
+
+Not checked:
+- We did not read the KLL paper or Apicella's article, or compare the Lean with them.
+- We did not run leanchecker --fresh ourselves (the referee did, on Bridge143 and Bridge143LtS; see below), and no second kernel was used.
+- We did not build Apicella's own repository, which has no licence file.
+
+INDEPENDENT REVIEW
+A blind Claude referee checked this package, working in a stricter sandbox of its own:
+- it fetched and hash-checked the sources itself, and rebuilt FC 9097e2f, Vogel's project and FC main;
+- it got only propext, Classical.choice and Quot.sound everywhere;
+- it wrote 12 tampered statements of its own, and Lean rejected all of them while its positive controls passed, including a non-vacuity check;
+- it ran leanchecker on every module, one per call, and leanchecker --fresh on Bridge143 and Bridge143LtS (exit 0, about 29 minutes each).
+
+It found one isolation wording error: an earlier text said the network was denied, but DNS lookups through the system resolver remained possible (see METHOD point 3). This is now corrected, with its other text fixes. The referee is also Claude.
+
+WHAT IS MINE
+Nothing in the mathematics, and none of the third-party Lean. Ours:
+- the reduction lemma (Reduction143.lean) and the three bridge files;
+- the 15 negative controls and the placeholder controls;
+- the source audit and its self-test, the sandbox and its self-test, the FC library scan and the statement checks;
+- the scripts that reproduce all of this.
+
+Credit:
+- Koukoulopoulos, Lamzouri and Lichtman, for Theorem 1 and parts (i) and (iii);
+- Mattia Apicella, for part (ii) and its first Lean proof;
+- Ali Uyar, TheWaler and markbentzjr, for the Left to Solve proof of (i);
+- Michael Bilenko and Pavel Pleskov (ppleskov), for the Left to Solve proof of (ii);
+- Daniel Vogel, for the Lean proof of KLL Theorem 1 (ε = 1, the o(log x) bound) and of (i);
+- the Formal Conjectures Authors, for the statements.
+
+Authorship and AI disclosure: Nacho directed the work and approved the isolation rules, but did not check the Lean himself. Claude did the work (Anthropic, Claude Opus 5.5, in Claude Code): the audit, the builds, the reduction, the bridges, the controls, the scripts and this text. A blind Claude referee checked it (see INDEPENDENT REVIEW).
+
+Nacho Mascort

@@ -1,0 +1,16 @@
+./ATTRIBUTION.md: OK
+./Erdos143.lean: OK
+./Erdos143/AnalyticNT.lean: OK
+./Erdos143/Basic.lean: OK
+./Erdos143/Behrend.lean: OK
+./Erdos143/Bipartite.lean: OK
+./Erdos143/GCDGraphs.lean: OK
+./Erdos143/GCDStructure.lean: OK
+./Erdos143/OverlapBasic.lean: OK
+./Erdos143/OverlapRational.lean: OK
+./Erdos143/RationalProp.lean: OK
+./LICENSE: OK
+./README.md: OK
+./lake-manifest.json: OK
+./lakefile.toml: OK
+./lean-toolchain: OK

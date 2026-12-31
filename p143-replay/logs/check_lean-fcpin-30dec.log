@@ -1,0 +1,125 @@
+
+=== fcpin: lake build FormalConjectures.ErdosProblems.«143» (already built in step 5; must be up to date and succeed)
+Build completed successfully (18873 jobs).
+
+=== fcpin: compile our Reduction143.lean
+exit=0
+
+=== fcpin: compile our FcPin143.lean
+$ROOT/sb/ours/lean/FcPin143.lean:54:22: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+$ROOT/sb/ours/lean/FcPin143.lean:60:26: warning: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Replay143Reduction.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay143.parts_iii_of_kll_theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+  !! errors or warnings in FcPin143
+
+=== fcpin: axiom reports (each must be exactly [propext, Classical.choice, Quot.sound])
+  Replay143Reduction.reduction: standard
+  Replay143.parts_iii_of_kll_theorem1: standard
+AXIOMS: PASS (2/2 reports are exactly [propext, Classical.choice, Quot.sound])
+
+=== fcpin: tampered control M1_behrend_bound (must be rejected)
+$ROOT/sb/ours/lean/controls/fcpin/M1_behrend_bound.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/fcpin/M1_behrend_bound.lean:15:2: error: Type mismatch
+  Replay143Reduction.reduction hA.left
+    (fun x hx y hy hxy =>
+      Eq.mp
+        (congrArg (LE.le 1)
+          (congrArg abs
+            (congrFun' (congrArg HSub.hSub (Eq.trans (congrFun' (congrArg HMul.hMul Nat.cast_one) x) (one_mul x))) y)))
+        (hA.right.right.right x hx y hy hxy 1 le_rfl))
+    (kll A hA)
+exit=1
+CONTROL M1_behrend_bound: PASS (rejected)
+
+=== fcpin: tampered control M2_negated_target (must be rejected)
+$ROOT/sb/ours/lean/controls/fcpin/M2_negated_target.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/fcpin/M2_negated_target.lean:14:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+kll :
+  ∀ (A : Set ℝ),
+    Erdos143.WellSeparatedSet A → Tendsto (fun x => (∑' (α : ↑(A ∩ Set.Icc 1 x)), 1 / ↑α) / Real.log x) atTop (𝓝 0)
+A :
+  ∀ (A : Set ℝ),
+    Erdos143.WellSeparatedSet A → (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log ↑n
+⊢ False
+exit=1
+CONTROL M2_negated_target: PASS (rejected)
+
+=== fcpin: tampered control M3_iii_eq_loglog (must be rejected)
+$ROOT/sb/ours/lean/controls/fcpin/M3_iii_eq_loglog.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/fcpin/M3_iii_eq_loglog.lean:12:2: error: Tactic `rfl` failed: The left-hand side
+  ∀ (A : Set ℝ),
+    Erdos143.WellSeparatedSet A → (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log ↑n
+is not definitionally equal to the right-hand side
+  ∀ (A : Set ℝ),
+    WellSeparatedSet A → (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log (Real.log ↑n)
+
+⊢ (∀ (A : Set ℝ),
+      Erdos143.WellSeparatedSet A →
+exit=1
+CONTROL M3_iii_eq_loglog: PASS (rejected)
+
+=== fcpin: tampered control M4_i_eq_one (must be rejected)
+$ROOT/sb/ours/lean/controls/fcpin/M4_i_eq_one.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/fcpin/M4_i_eq_one.lean:12:2: error: Tactic `rfl` failed: The left-hand side
+  ∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 0
+is not definitionally equal to the right-hand side
+  ∀ (A : Set ℝ), WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 1
+
+⊢ (∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 0) =
+    ∀ (A : Set ℝ), WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 1
+exit=1
+CONTROL M4_i_eq_one: PASS (rejected)
+
+=== fcpin: tampered control M5_ii_eq_unnegated (must be rejected)
+$ROOT/sb/ours/lean/controls/fcpin/M5_ii_eq_unnegated.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/fcpin/M5_ii_eq_unnegated.lean:11:2: error: Tactic `rfl` failed: The left-hand side
+  ¬∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x)
+is not definitionally equal to the right-hand side
+  ∀ (A : Set ℝ), WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x)
+
+⊢ (¬∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x)) =
+    ∀ (A : Set ℝ), WellSeparatedSet A → Summable fun x => 1 / (↑x * Real.log ↑x)
+exit=1
+CONTROL M5_ii_eq_unnegated: PASS (rejected)
+
+=== fcpin: placeholder control (sorry must show up as sorryAx in every report)
+$ROOT/sb/ours/lean/controls/fcpin/P0_sorry_placeholder.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/fcpin/P0_sorry_placeholder.lean:9:8: warning: declaration uses `sorry`
+'Replay143.control' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit=0
+CONTROL P0: PASS (sorryAx detected in 1/1 reports)
+
+=== fcpin: leanchecker, kernel replay, one module per call
+stack limit: 65520 KB
+leanchecker FormalConjectures.ErdosProblems.«143»: exit=0, 1 module(s) replayed: FormalConjectures.ErdosProblems.«143» 
+LEANCHECKER FormalConjectures.ErdosProblems.«143»: PASS
+leanchecker Reduction143: exit=0, 1 module(s) replayed: Reduction143 
+LEANCHECKER Reduction143: PASS
+leanchecker FcPin143: exit=0, 1 module(s) replayed: FcPin143 
+LEANCHECKER FcPin143: PASS
+
+SOME LEAN CHECK FAILED (fcpin)

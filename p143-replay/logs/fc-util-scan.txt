@@ -1,0 +1,15 @@
+$ROOT/sb/src/fc9097: 286 Lean files scanned (FormalConjecturesForMathlib, FormalConjecturesUtil)
+  instances of arithmetic/order/membership/coercion classes on Set, ℝ or ℕ none
+  attribute [instance]/[default_instance]/[coe] or unif_hint     none
+  notation/macro/syntax for ∑ᶠ, =o[, |, ∩, ∈, /, ℝ, ℕ, ↦ none
+  scoped declarations in Filter, Finset, Topology                none  (13 files open those namespaces)
+  macro_rules/elab_rules for terms                               none
+  redefinitions of the names the statements use                  none
+$ROOT/sb/src/fcmain: 314 Lean files scanned (FormalConjecturesForMathlib, FormalConjecturesUtil)
+  instances of arithmetic/order/membership/coercion classes on Set, ℝ or ℕ none
+  attribute [instance]/[default_instance]/[coe] or unif_hint     none
+  notation/macro/syntax for ∑ᶠ, =o[, |, ∩, ∈, /, ℝ, ℕ, ↦ none
+  scoped declarations in Filter, Finset, Topology                none  (13 files open those namespaces)
+  macro_rules/elab_rules for terms                               none
+  redefinitions of the names the statements use                  none
+FC UTIL SCAN: PASS (no hit)

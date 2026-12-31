@@ -1,0 +1,5 @@
+# sha256 of the Left to Solve files used, at lefttosolve2/open-math-agents @ 0d981b55e84d9529c277e16bfe41f38dd23acdd4
+cc138d3bb97245f2181a8e10d8d184e6542fbf6ca7f84f98907492cb4f424129  proofs/Erdos143.erdos_143.parts.i.lean
+6b5988761b7dcabddf69f2a32fdbfa9eb57d52b3b7c2baec1818cefc645351b1  proofs/Erdos143.erdos_143.parts.ii.lean
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
+138a1d7917ce7c1a1502fa7df352ca21a28a60e68d0159730684025a5be2bf2e  NOTICE

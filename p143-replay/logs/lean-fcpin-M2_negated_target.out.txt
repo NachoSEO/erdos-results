@@ -1,0 +1,12 @@
+$ROOT/sb/ours/lean/controls/fcpin/M2_negated_target.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+$ROOT/sb/ours/lean/controls/fcpin/M2_negated_target.lean:14:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+kll :
+  ∀ (A : Set ℝ),
+    Erdos143.WellSeparatedSet A → Tendsto (fun x => (∑' (α : ↑(A ∩ Set.Icc 1 x)), 1 / ↑α) / Real.log x) atTop (𝓝 0)
+A :
+  ∀ (A : Set ℝ),
+    Erdos143.WellSeparatedSet A → (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log ↑n
+⊢ False

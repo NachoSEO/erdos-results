@@ -1,0 +1,2 @@
+'Replay143Reduction.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay143.parts_iii_of_kll_theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]

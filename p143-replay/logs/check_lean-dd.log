@@ -1,0 +1,103 @@
+
+=== dd: lake build Erdos143 (already built in step 5; must be up to date and succeed)
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Build completed successfully (3035 jobs).
+
+=== dd: compile our Reduction143.lean
+exit=0
+
+=== dd: compile our Bridge143.lean
+'Erdos143.erdos_143_log_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos143.erdos_143.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay143Reduction.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay143.erdos_143.parts.iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay143.erdos_143.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+
+=== dd: axiom reports (each must be exactly [propext, Classical.choice, Quot.sound])
+  Replay143.erdos_143.parts.iii: standard
+  Replay143.erdos_143.parts.i: standard
+  Replay143Reduction.reduction: standard
+  Erdos143.erdos_143_log_sum: standard
+  Erdos143.erdos_143.parts.i: standard
+AXIOMS: PASS (5/5 reports are exactly [propext, Classical.choice, Quot.sound])
+
+=== dd: tampered control M1_loglog (must be rejected)
+$ROOT/sb/ours/lean/controls/dd/M1_loglog.lean:12:2: error: Type mismatch
+  Replay143Reduction.reduction hA.left (one_le_abs_sub hA) (Erdos143.erdos_143_log_sum A hA)
+has type
+  (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log ↑n
+but is expected to have type
+  (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log (Real.log ↑n)
+exit=1
+CONTROL M1_loglog: PASS (rejected)
+
+=== dd: tampered control M2_counting (must be rejected)
+$ROOT/sb/ours/lean/controls/dd/M2_counting.lean:12:2: error: Type mismatch
+  Replay143Reduction.reduction hA.left (one_le_abs_sub hA) (Erdos143.erdos_143_log_sum A hA)
+has type
+  (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1 / x) =o[atTop] fun n => Real.log ↑n
+but is expected to have type
+  (fun n => ∑ᶠ (x : ℝ) (_ : x ∈ A ∩ Set.Iio ↑n), 1) =o[atTop] fun n => Real.log ↑n
+exit=1
+CONTROL M2_counting: PASS (rejected)
+
+=== dd: tampered control M3_no_separation (must be rejected)
+$ROOT/sb/ours/lean/controls/dd/M3_no_separation.lean:12:37: error: Invalid projection: Projections cannot be used on functions, and
+  hA
+has function type
+  ∀ ⦃a : ℝ⦄, a ∈ A → a ∈ Set.Ioi 1
+$ROOT/sb/ours/lean/controls/dd/M3_no_separation.lean:12:58: error: Application type mismatch: The argument
+  hA
+has type
+  A ⊆ Set.Ioi 1
+but is expected to have type
+  WellSeparatedSet A
+in the application
+  one_le_abs_sub hA
+exit=1
+CONTROL M3_no_separation: PASS (rejected)
+
+=== dd: tampered control M4_part_i_one (must be rejected)
+$ROOT/sb/ours/lean/controls/dd/M4_part_i_one.lean:11:2: error: Type mismatch
+  Erdos143.erdos_143.parts.i
+has type
+  ∀ (A : Set ℝ), Erdos143.WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 0
+but is expected to have type
+  ∀ (A : Set ℝ), WellSeparatedSet A → liminf (fun x => ↑(A ∩ Set.Icc 1 x).ncard / x) atTop = 1
+exit=1
+CONTROL M4_part_i_one: PASS (rejected)
+
+=== dd: placeholder control (sorry must show up as sorryAx in every report)
+$ROOT/sb/ours/lean/controls/dd/P0_sorry_placeholder.lean:9:8: warning: declaration uses `sorry`
+'Replay143.control' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit=0
+CONTROL P0: PASS (sorryAx detected in 1/1 reports)
+
+=== dd: leanchecker, kernel replay, one module per call
+leanchecker Erdos143.Basic: exit=0, 1 module(s) replayed: Erdos143.Basic 
+LEANCHECKER Erdos143.Basic: PASS
+leanchecker Erdos143.AnalyticNT: exit=0, 1 module(s) replayed: Erdos143.AnalyticNT 
+LEANCHECKER Erdos143.AnalyticNT: PASS
+leanchecker Erdos143.Bipartite: exit=0, 1 module(s) replayed: Erdos143.Bipartite 
+LEANCHECKER Erdos143.Bipartite: PASS
+leanchecker Erdos143.Behrend: exit=0, 1 module(s) replayed: Erdos143.Behrend 
+LEANCHECKER Erdos143.Behrend: PASS
+leanchecker Erdos143.GCDGraphs: exit=0, 1 module(s) replayed: Erdos143.GCDGraphs 
+LEANCHECKER Erdos143.GCDGraphs: PASS
+leanchecker Erdos143.GCDStructure: exit=0, 1 module(s) replayed: Erdos143.GCDStructure 
+LEANCHECKER Erdos143.GCDStructure: PASS
+leanchecker Erdos143.OverlapBasic: exit=0, 1 module(s) replayed: Erdos143.OverlapBasic 
+LEANCHECKER Erdos143.OverlapBasic: PASS
+leanchecker Erdos143.OverlapRational: exit=0, 1 module(s) replayed: Erdos143.OverlapRational 
+LEANCHECKER Erdos143.OverlapRational: PASS
+leanchecker Erdos143.RationalProp: exit=0, 1 module(s) replayed: Erdos143.RationalProp 
+LEANCHECKER Erdos143.RationalProp: PASS
+leanchecker Erdos143: exit=0, 10 module(s) replayed: Erdos143.RationalProp Erdos143.AnalyticNT Erdos143.GCDGraphs Erdos143.OverlapRational Erdos143.Basic Erdos143.Behrend Erdos143.GCDStructure Erdos143.Bipartite Erdos143.OverlapBasic Erdos143 
+LEANCHECKER Erdos143: PASS
+leanchecker Reduction143: exit=0, 1 module(s) replayed: Reduction143 
+LEANCHECKER Reduction143: PASS
+leanchecker Bridge143: exit=0, 1 module(s) replayed: Bridge143 
+LEANCHECKER Bridge143: PASS
+
+ALL LEAN CHECKS PASS (dd)
