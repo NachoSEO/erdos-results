@@ -10,6 +10,8 @@ enough" means μ ≥ ν⁺ for some ν ≥ κ^{<κ} with cf ν = κ.
 Todorcevic's for successors of regular cardinals and Shelah's for successors of singular cardinals.
 This lowers the threshold to μ ≥ (κ^{<κ})⁺. Its Corollary (§3.4) reads: **for regular uncountable κ,
 every shift graph of chromatic number > κ has a triangle-free subgraph of chromatic number exactly κ.**
+Corollary′ (§3.4′, added 31 Dec 2026, after submission) extends this to **every** uncountable κ,
+singular ones included.
 
 Consequences:
 - shift graphs, and every graph that contains a large enough shift graph as a subgraph, cannot be
@@ -307,6 +309,30 @@ Lemma cf τ ≥ κ, so S⁺ applies with ρ = τ. ∎
 - The case is not vacuous. By Easton's theorem, 2^ℵ0 = 2^ℵ1 = ℵ_{ω2} is consistent, and then for
   κ = ℵ1, τ = 2^κ = ℵ_{ω2} is singular.
 
+### 3.4′ Corollary′ (every uncountable κ; added 31 Dec 2026, after submission uepndq)
+
+**Corollary′.** Let κ be any uncountable cardinal, regular or singular, and μ any cardinal. Then Sh_2(μ)
+has a triangle-free subgraph of chromatic number exactly κ **if and only if** χ(Sh_2(μ)) ≥ κ. In
+particular, for every uncountable κ, every shift graph of chromatic number > κ has a triangle-free
+subgraph of chromatic number exactly κ. This is ZFC, using the cited Theorems A and B through the
+Corollary.
+
+*Proof.* "Only if": a subgraph has chromatic number at most χ(Sh_2(μ)). "If": shift graphs are
+triangle-free, so if χ(Sh_2(μ)) = κ take H = Sh_2(μ). If χ(Sh_2(μ)) > κ and κ is regular, this is the
+Corollary. Let κ be singular and χ(Sh_2(μ)) ≥ κ. Choose uncountable successor cardinals κ_j < κ
+(j < cf κ) cofinal in κ; each κ_j is regular. Since κ_j < χ(Sh_2(μ)), §3.0 gives μ > 2^{κ_j}. As
+cf κ < μ, split μ into cf κ pairwise disjoint sets A_j of size μ. Sh_2(A_j) is a subgraph of Sh_2(μ)
+isomorphic to Sh_2(μ), so by the Corollary at κ_j it has a triangle-free subgraph H_j with
+χ(H_j) = κ_j. The vertex sets [A_j]² are pairwise disjoint, so H = ⋃_j H_j is a disjoint union of
+triangle-free graphs. Colouring each H_j with colours from κ_j ⊆ κ gives χ(H) ≤ κ, and
+χ(H) ≥ χ(H_j) = κ_j for every j gives χ(H) ≥ sup_j κ_j = κ. ∎
+
+The disjoint-union step is the standard one; all the content is in the regular case. This route was
+suggested by a blind Claude referee. While formalizing S⁺ in Lean we had first noticed that its proof
+never uses the regularity of κ (`theorem_S_plus_of_not_regular` in `lean/`, from Theorem A with
+ρ = (κ^{<κ})⁺, so for μ ≥ (κ^{<κ})⁺⁺); the referee confirmed that and pointed out that Corollary′ is
+sharper. Corollary′ itself is not formalized.
+
 ### 3.5 Remarks
 
 - **(i)** Take κ = ℵ1 and assume 2^ℵ0 = 2^ℵ1.
@@ -345,7 +371,8 @@ Write ν for any cardinal as in Theorem S, for example ν = (κ^{<κ})^{+κ}.
 2. **Shift graphs are not counterexamples.** If χ(Sh_2(μ)) = λ > ν, then μ > 2^ν ≥ ν⁺ by §3.0, so (1)
    applies. Hence, for every λ > ν, every shift graph of chromatic number λ has a triangle-free subgraph
    of chromatic number κ, and the shift-graph family cannot refute #1175 at any regular uncountable κ.
-   With S⁺ (the Corollary) it holds for every λ > κ, with no exception.
+   With S⁺ (the Corollary) it holds for every λ > κ, with no exception. By Corollary′ (§3.4′) the same holds for every
+   uncountable κ, regular or singular.
 3. **The site's step [c] for shift graphs.** Triangle-free interpolation at κ (the step [c] of
    /report/1175) holds in ZFC when the triangle-free graph is a shift graph Sh_2(μ):
    - for all μ ≥ ν⁺, by Theorem S;
@@ -366,7 +393,8 @@ Write ν for any cardinal as in Theorem S, for example ν = (κ^{<κ})^{+κ}.
   do not know whether it can be proved for triangle-free graphs of sufficiently large chromatic number,
   which is what #1175 would need.
 - **Shift graphs, remaining cases.**
-  - Singular κ is not covered.
+  - Singular κ: covered by Corollary′ (§3.4′, added 31 Dec 2026), for every shift graph of chromatic
+    number ≥ κ.
   - Subgraphs of shift graphs that contain no large Sh_2 are not covered.
 - **Other candidate counterexamples** are not addressed by this note: Land-type tree graphs, the
   Komjáth–Shelah forcing graphs, Wang's graph.
@@ -483,7 +511,7 @@ Theorem S is formalized in Lean 4 with Mathlib, in [`lean/`](lean/): no `sorry`,
 * **Also formalized.** Claims 1 and 2, the Lemma cf(κ^{<κ}) ≥ κ, and Theorem S⁺ and the Corollary. S⁺ and the Corollary are proved from the Todorcevic and Shelah colouring theorems, stated as explicit hypotheses (`CitedTheoremA`, `CitedTheoremB`), not axioms. Their Lean wording is ours and has not been reviewed. §3.0 and Theorem S′ are not formalized.
 * **Checks.** `lean/scripts/check.sh` runs the statement check, a source audit, a fresh build with no warnings, negative controls (three tampered statements are rejected, and a `sorry` version reports `sorryAx`) and a `leanchecker` kernel replay of every module.
 * **Environment.** Lean v4.35.0-rc2, Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55. Builds ran offline in a macOS sandbox. FC main is now on Lean v4.36.0; the copied definitions mean the same on both pins.
-* **One observation from formalizing, not refereed and not claimed:** the proof of S⁺ does not use the regularity of κ (`theorem_S_plus_of_not_regular`, from Todorcevic's theorem with ρ = (κ^{<κ})⁺). If confirmed, this would cover singular κ for shift graphs, which §5 lists as not covered.
+* **Observation from formalizing:** the proof of S⁺ does not use the regularity of κ (`theorem_S_plus_of_not_regular`, from Todorcevic's theorem with ρ = (κ^{<κ})⁺, so for μ ≥ (κ^{<κ})⁺⁺). A blind Claude referee confirmed it; the sharper Corollary′ (§3.4′) supersedes it and is not formalized.
 
 ## References
 
