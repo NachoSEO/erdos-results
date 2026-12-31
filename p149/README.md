@@ -1,8 +1,8 @@
 # Erdős #149, Δ = 4: exhaustive check of sq(G) ≤ 20 for all connected graphs of maximum degree 4 with up to 15 vertices, and for all connected 4-regular graphs with up to 18 vertices
 
-**Problem.** Erdős and Nešetřil conjectured that the strong chromatic index satisfies sq(G) ≤ (5/4)Δ² for even Δ. A strong edge colouring is a colouring of the edges in which two edges of the same colour neither share a vertex nor are joined by an edge, so sq(G) = χ(L(G)²). For Δ = 4 the conjectured bound is 20, and it is attained by C₅[2K₁], the blow-up of C₅ in which each vertex becomes an independent pair. The best general bound proved for Δ = 4 is 21, so the case Δ = 4 is still open.
+**Problem.** Erdős and Nešetřil conjectured that the strong chromatic index satisfies sq(G) ≤ (5/4)Δ² for even Δ. A strong edge colouring is a colouring of the edges in which two edges of the same colour neither share a vertex nor are joined by an edge, so sq(G) = χ(L(G)²). For Δ = 4 the conjectured bound is 20, and it is attained by C₅[2K₁], the blow-up of C₅ in which each vertex becomes an independent pair. The best bound proved in refereed work for Δ = 4 is 21. A Zenodo preprint by Wu and Peng (v1.2.0, 16 December 2026) claims a full proof of the Δ = 4 case; we have not checked it, so the case is open unless that proof holds.
 
-**Prior computation.** Submission 3v6a97 (thealex9817, reviewed 24 Dec 2026) checks every connected graph with Δ = 4 on n ≤ 11 vertices, and the connected 4-regular graphs on 14 vertices. Its referee recomputed the maxima for n = 7..11 as 14, 16, 18, 20 and 17. The other #149 submissions (kh6txp, eww68f, wy84ma, zhubbp) prove general bounds for larger Δ or treat special families; none extends this census.
+**Prior computation.** Submission 3v6a97 (thealex9817, reviewed 24 Dec 2026, verdict PARTIAL) checks every connected graph with Δ = 4 on n ≤ 11 vertices, and the connected 4-regular graphs on 14 vertices. Its referee recomputed the maxima for n = 7..11 as 14, 16, 18, 20 and 17. The other #149 submissions (kh6txp, eww68f, wy84ma, zhubbp) prove general bounds for larger Δ or treat special families; none extends this census.
 
 ## Result
 
@@ -65,8 +65,12 @@ The full n = 15 run took about 2 hours 15 minutes on 10 parallel processes.
 
 ## Scope
 
-This is finite evidence for one open case of #149, Δ = 4. For 16 and 17 vertices only 4-regular graphs are covered, not all graphs with Δ = 4. It proves nothing for larger n or for other Δ.
+This is finite evidence for one case of #149, Δ = 4 (open unless the Wu–Peng preprint holds). For 16 and 17 vertices only 4-regular graphs are covered, not all graphs with Δ = 4. It proves nothing for larger n or for other Δ.
 
 ## Authorship and AI disclosure
 
 Nacho Mascort directed the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) wrote the checker and the driver, ran the census and wrote this text. A separate Claude subagent reviewed the code and wrote its own independent checker for cross-checks (see the submission text).
+
+## Correction (31 Dec 2026)
+
+After the erdosproblemaday review of 6d4ghu: the verdict on 3v6a97 was PARTIAL, not VERIFIED, and the Δ = 4 case is qualified above because of the Wu–Peng preprint, which we have not checked. The census, code and logs are unchanged.
