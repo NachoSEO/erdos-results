@@ -42,6 +42,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #866 | [p866/](p866/) | exact g_7(N) for 11 ≤ N ≤ 22; g_k(N) for N ≤ 2k−4 and g_k(2k−3) ≥ 2k−5 for all k ≥ 4 |
 | #709 | [p709g/](p709g/) | explicit lower bound f(n) > exp(0.3465 log n / log log n) for all n ≥ 420, and explicit thresholds N(t) for every t (explicit form of the Green–Ruzsa construction) |
 | #1175 | in ZFC, for regular uncountable κ, every shift graph of chromatic number > κ has a triangle-free subgraph of chromatic number exactly κ, so shift graphs cannot be counterexamples | [p1175/](p1175/) |
+| #604 | explicit upper bound for every n: f(n) < n/√log n for all n ≥ 2 and f(n) ≤ 0.70454·n/√log n·(1+1.62/log n), from a new explicit one-sided Landau bound for Löschian numbers | [p604g/](p604g/) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.
