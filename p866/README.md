@@ -41,7 +41,7 @@ Equivalently `τ_k(N) = 0, 1, 2` on the first three ranges, and `τ_k(2k−3) �
 
 
   Earlier tables stop at `k = 6`: Erlbacher has `k ≤ 6`, backlands420 has `g_6(19), g_6(20)`, and
-  Balsa has `g_6(21)`. We found no published exact value of `g_7(N)` for any `N`.
+  Balsa has `g_6(21)`. **Correction (31 Dec 2026):** this was wrong. adrifdez had already published `g_k(N)` for `k = 6..10` and `N ≤ 23` (erdosproblemaday submission cn4yqp, submitted 29 Dec, VERIFIED 30 Dec; github.com/adrifdez/erdos-results, `866/`, commit 7d33253 of 28 Dec), including this whole `g_7` row. Our table is an independent recomputation that agrees with it.
 
 * `τ_k(2k−3) = 3`, i.e. `g_k(2k−3) = 2k−5`, for `4 ≤ k ≤ 10`. Also `τ_k(2k−2) = 3`, i.e.
   `g_k(2k−2) = 2k−4`, for `6 ≤ k ≤ 10`. For `k = 4, 5` it is 4. Full rows for `k = 4..10` are in
@@ -158,7 +158,7 @@ Requirements: Python 3 (standard library only for the checkers), a C compiler, `
 ## Scope
 
 * **Proved for all k:** the theorem above. Base cases `k = 4, 5` of part 2(b) are by computer.
-* **Computed only:** `g_7(N)` for `11 ≤ N ≤ 22`; `g_k(2k−3) = 2k−5` (`k ≤ 10`); `g_k(2k−2) = 2k−4`
+* **Computed only (independent recomputations of values first published by adrifdez, cn4yqp):** `g_7(N)` for `11 ≤ N ≤ 22`; `g_k(2k−3) = 2k−5` (`k ≤ 10`); `g_k(2k−2) = 2k−4`
   (`6 ≤ k ≤ 10`).
 * The theorem describes the regime where `N` is at most about `2k`. It gives no information about
   fixed `k` and `N → ∞`, which is what #866 asks. The `g_7` table is small-`N` data for the first
@@ -213,3 +213,7 @@ the text. No human referee has checked the proof yet.
 ## License
 
 MIT, see `LICENSE`.
+
+## Correction (31 Dec 2026)
+
+After submitting 2wvynt we found that adrifdez's submission cn4yqp (submitted 29 Dec 2026, VERIFIED 30 Dec; repository github.com/adrifdez/erdos-results, folder `866/`, commit 7d33253 of 28 Dec) already gives exact `g_k(N)` for `k = 6..10` and `N ≤ 23`, certified in both directions. It covers our whole `g_7(11..22)` table, the identities `g_k(2k−3) = 2k−5` and `g_k(2k−2) = 2k−4` for `k ≤ 10`, and so every numerical instance of the theorem with `k ≤ 10` (cn4yqp also notes the trivial range `N ≤ k−2`, our part 0). Those values are adrifdez's; ours are an independent recomputation that agrees with them exactly, and our certified `g_7(23) = 12` also matches cn4yqp. What remains ours is the theorem as a statement for all `k`, with its proofs: in particular, every instance with `k ≥ 11`. We missed cn4yqp because our cached copy of the site's reviews predates it, and because the repository name carries no problem number. The code, data and certificates in this folder are unchanged.
