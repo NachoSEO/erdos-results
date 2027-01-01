@@ -48,6 +48,7 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #1191 | follow-up: upper bounds for the quadratic Golomb profile ρ_n at every 61 ≤ n ≤ 100 (31 explicit rulers; 61–70 improve our VERIFIED cguyku) | [p1191b/](p1191b/) |
 | #1175 | second follow-up: the singular-successor case at κ = ℵ1. Lemma P″ (from a measurable, ℵ_{ω+1} fails if a host exists), the rectangular lemma, the label-layer theorem on small-agreement graphs A(μ,ν), and where question (K) holds | [p1175d/](p1175d/) |
 | #1175 | third follow-up: a reflection lemma for Prikry-type forcings (Magidor forcing to cofinality ω1 keeps hosts C1 given C1 after the small Magidor forcings), the column spectrum of hosts, in L χ(A(ω_n, ω)) = ℵ1 for every n, and obstructions to building hosts (online columns, trees of attempts) | [p1175e/](p1175e/) |
+| #1175 | fourth follow-up: Con(GCH + ¬(K)), a GCH-preserving extension of L with χ(A(ℵ_ω, ν)) unbounded below ℵ_ω; in it χ(N_{ℵ_ω}) = ℵ_{ω+1}, so Row wins the label layer of the row game; companion Theorem W in L | [p1175f/](p1175f/) |
 | #149 | sq(G) ≤ 19 for every connected graph with Δ = 4 on up to 15 vertices, and every connected 4-regular graph on up to 17 vertices | [p149/](p149/) |
 
 Authorship and AI disclosure: Nacho Mascort directs the work. Claude (Anthropic, Claude Opus 5.5, in Claude Code) writes the code, runs the computations and writes the text, and separate Claude subagents review each result adversarially before it is submitted.
