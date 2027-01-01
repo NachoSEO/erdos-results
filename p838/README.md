@@ -18,7 +18,8 @@ This work is about exact small values. It says nothing about the limit.
 | 10, 11 | 245, 350 | N. Savova, GitHub `NikolSavova/erdos-838-convex-subsets` |
 | 12, 13, 14 | 487, 662, 886 | R. Arun, GitHub `rohanarun/erdos-838-convex-polygon-minima` |
 | 15 | **1157 ≤ f(15) ≤ 1171** | Txena, erdosproblemaday.com submission **ktwvp6** (VERIFIED, 27 Dec 2026), `iamtxena/erdos-838-partial` at commit 0c4ec6639d5a6bfb7e4f3d532d2189e0665d1f93 |
-| 16 | no value or bound found | |
+| 15 | **f(15) = 1167** (same three minimising order types as ours) | adrifdez, erdosproblemaday.com submission **mbbqnb** (29 Dec 2026), `adrifdez/erdos-results` folder 838 at commit 40cf95e — missed by our search; see the update below |
+| 16 | **1501 ≤ f(16) ≤ 1522** (same upper bound and counts 1, 16, 120, 560, 660, 147, 18 as ours) | adrifdez, erdosproblemaday.com submission **u4nhfq** (29 Dec 2026), `adrifdez/erdos-results` folder 838 — missed by our search; see the update below |
 
 Txena's lower bound comes from a search for "light deletion chains" over abstract order types with budget 580. The
 upper bound comes from a 15-point set with 1171 convex subsets. We looked for any newer value or bound for f(15) and
@@ -30,6 +31,16 @@ for any bound for f(16), and found none. Sources checked on 30 December 2026:
 * Zenodo;
 * OEIS, which has no sequence containing 245, 350, 487, 662, 886;
 * the live #838 page and all its attempts.
+
+## Update, 1 January 2027: earlier results by adrifdez
+
+The erdosproblemaday.com review of our submission (92awmp) pointed out that **adrifdez** had submitted
+**f(15) = 1167** (submission mbbqnb, with the same minimising order type as our witness) and **1501 ≤ f(16) ≤ 1522**
+(submission u4nhfq) on 29 December 2026, the day before our submission. Our search of 30 December (listed above) did
+not find their repository, `github.com/adrifdez/erdos-results`, folder 838. Their results come first. Our f(15) = 1167
+is an independent confirmation: the three minimising order types agree, as the review notes. Our f(16) ≤ 1522 has
+the same counts 1, 16, 120, 560, 660, 147, 18 as theirs, and their lower bound 1501 is better than our 1488. The
+statements below are left as submitted; read "previous best" and "first bounds for 16 points" with this correction.
 
 ## Result
 
