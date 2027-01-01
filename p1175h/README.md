@@ -228,7 +228,7 @@ first targeted match after non-faulty moves (Row wins).
 - C(σ) = [F]'s Q_i on σ = ω_{i+1} ([F, Def 6.0]): it adds a ⊑-coherent C-sequence C⃗^{(i)} with C_{α+1} = {α}, by
   initial segments; it is ω_{i+1}-strategically closed, of size ℵ_{i+1} ([F, Lemma 6.1]).
 - The **LHR graph** G^{(i)} = G(C⃗^{(i)}) on ω_{i+1} [LHR17]: α < β adjacent iff α ∈ N^{LHR}_β, where, as in
-  [F, §2], t ∈ N^{LHR}_β iff t < β and sup(C_β ∩ t) < min C_t (the form in which it is used in §5). **LIT-LHR**: for a ⊑-coherent C⃗ on a regular cardinal, every G(C⃗)↾β is countably
+  [F, §2], N^{LHR}_β = {t ∈ C_β : min C_t > sup(C_β ∩ t) ≥ min C_β} (the form in which it is used in §5; corrected 1 Jan 2027, see §12). **LIT-LHR**: for a ⊑-coherent C⃗ on a regular cardinal, every G(C⃗)↾β is countably
   chromatic [LHR17]. A set A ⊆ ∏_{i∈I} ω_{i+1} is *large-min-C cofinal on I* if for every f there is t ∈ A with
   t ≥ f and min C^{(i)}_{t(i)} > f(i) for all i ∈ I ([F, §2]).
 - **H^{(J,η)}** ([COF] 10.6): for a set J of coordinates, u < v < η⁺ are adjacent iff {h_u(i), h_v(i)} ∈ G^{(i)} for
@@ -1928,6 +1928,11 @@ bounds A ∩ P_m by max(h′_x(m), h′_α(m)) ∪ S_{xα}; the in-text labels o
 does, and Proposition 7.22 is "PROVED modulo [FR2 G.1], [COF 15.5]"; §14 says that only the defence of
 Proposition 8.6(b) transfers to 𝔻4, and §8.4 marks that transfer as not separately refereed; the submission says
 "a Row winning strategy in 𝔊^{T,W}_η".
+
+*Correction after publication* (1 Jan 2027, found by a later blind check of the bounded result): §2.3 had
+stated N^{LHR}_β as {t < β : sup(C_β ∩ t) < min C_t}, dropping the clauses t ∈ C_β and sup(C_β ∩ t) ≥ min C_β of
+[F, §2]. That larger graph is not the one LIT-LHR covers. §2.3 now gives [F]'s form, which is the one the proofs
+use (see the proof of clause (c) in §5); no conclusion changes.
 
 *Which text of [Elc26] was read.* Our notes [ELC] read the copy of commit 79693fd pinned in our pipeline (§§0–5, 9,
 10) and, for §§6–8 and 11, a checkout of the same commit made in the [ELC] session; E-R1 re-derived every PROVED
