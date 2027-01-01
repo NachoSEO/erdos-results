@@ -2,7 +2,12 @@
 
 **Claim: partial. This does NOT settle #1175.** The open case is η⁺ for η a singular **strong limit** (ℵ_{ω+1}
 under GCH; ℶ_ω⁺ in every model). It is not decided in ZFC, and nothing here decides it. A successor of a singular
-cardinal that is not a strong limit, such as ℵ_{ω+1} with 𝔠 > ℵ_{ω+1}, consistently fails (Theorem F, mqun6j).
+cardinal that is not a strong limit, such as ℵ_{ω+1} with 𝔠 > ℵ_{ω+1}, consistently fails (Komjáth 2002 [Ko02],
+Thm 3; also Theorem F, mqun6j).
+
+**Update, 1 Jan 2027.** Komjáth 2002 [Ko02], Thm 3, with Land, already gives the consequences of our Theorem F at
+κ = ℵ1 used here (every μ < 𝔠 fails, including ℵ_{ω+1} with 𝔠 > ℵ_{ω+1}), so the credits below now name it first.
+See the Update in mqun6j (folder p1175c); Theorem F's distinct content is its graph and the "≥" result F3.
 
 This note follows our submissions uepndq (shift graphs, Theorem S; DOI
 [10.5281/zenodo.25843110](https://doi.org/10.5281/zenodo.25843110)) and mqun6j (Sierpiński graphs, Lemma B,
@@ -11,7 +16,7 @@ Theorem W, Theorem F; Lean follow-up 33786h).
 **Why this case.**
 - In elcontemplador's GCH model M, every cardinal μ fails as a witness for ℵ1 except possibly the successors η⁺ of
   singular cardinals η. Our blind AI review of their text found no error (§2).
-- In the models of our Theorem F (mqun6j), every μ < 2^ℵ0 fails.
+- In models from Komjáth 2002 [Ko02], Thm 3, with Land (and in those of our Theorem F, mqun6j), every μ < 2^ℵ0 fails.
 - Singular strong limits, such as ℶ_ω, exist in every model and lie above 2^ℵ0. So in every model, a refutation of
   #1175 at κ = ℵ1 needs a counterexample host at the successor of every singular strong limit.
 
@@ -95,7 +100,8 @@ We write 𝔠 = 2^ℵ0.
 - **mqun6j** (github.com/NachoSEO/erdos-results, folder p1175c; Lean follow-up 33786h).
   - Lemma B (blow-up lemma), Corollary B2 and Theorem W on Sierpiński graphs, all in ZFC.
   - Theorem F: consistently, with 𝔠 = λ⁺ for any uncountable λ, no uncountable μ < 𝔠 is a witness for ℵ1. It
-    extends Komjáth–Shelah 1988, Thm 1, which is the case λ = ℵ1.
+    extends Komjáth–Shelah 1988, Thm 1, which is the case λ = ℵ1. This consequence for #1175 is already in
+    Komjáth 2002 [Ko02], Thm 3, with Land (see mqun6j's Update).
   - Lemma R: if μ is a witness for κ, then every triangle-free graph with χ = μ has a subgraph with χ exactly κ.
 
 **elcontemplador** (with OpenAI Codex), "Chromatic gaps with a fixed countable bound",
@@ -148,6 +154,9 @@ relative consistency result.
 - [Ko88]: consistently, there is a graph with |X| = χ(X) = ℵ2 and no subgraph of chromatic number ℵ1.
 - [Ko02], "Subgraph chromatic number": the set S(X) of uncountable chromatic numbers of subgraphs of X has every
   singular member as a limit point (Thm 4), and is closed at singular limit points (Thm 5).
+  - Thm 3: for a closed set A of uncountable cardinals whose singular members are limits of A, a ccc forcing adds
+    a graph X whose induced subgraphs have exactly the uncountable chromatic numbers in A; by its proof S(X) = A.
+    With Land this gives the #1175 consequences of our Theorem F at ℵ1 (see mqun6j's Update).
 - With Shelah, [KS88]: Thm 1, Thm 2 (with CH) and Thm 4. Thm 4: a K4-free graph with χ > 𝔠 has an uncountably
   chromatic triangle-free subgraph.
 - [Ko24], "The Erdős–Hajnal problem list". It appeared in BSL in 2025; we read the author's preprint of September 2024.
@@ -245,11 +254,11 @@ exactly ℵ1.
 |---|---|---|
 | μ = ℵ1 | Not a witness, in ZFC. | Land; Beltran |
 | limit μ | Never the least witness. | Beltran |
-| μ = ℵ2 | Independent, relative to a measurable. | DotCSV (positive); Komjáth 1988, Seijo, Wang, Theorem F (negative) |
-| θ⁺, θ regular uncountable | All fail at once in M (GCH). Each also fails in a Theorem F model. | elcontemplador (our blind review: no error found); Theorem F |
-| η⁺, η singular, η⁺ < 𝔠 possible | Each fixed one fails consistently, with 𝔠 > η⁺. Then η is not a strong limit. | Theorem F |
+| μ = ℵ2 | Independent, relative to a measurable. | DotCSV (positive); Komjáth 1988, Seijo, Wang, Komjáth 2002 [Ko02] Thm 3, Theorem F (negative) |
+| θ⁺, θ regular uncountable | All fail at once in M (GCH). Each also fails in a model of Komjáth 2002 [Ko02], Thm 3, and in a Theorem F model. | elcontemplador (our blind review: no error found); Komjáth 2002 [Ko02], Thm 3; also Theorem F |
+| η⁺, η singular, η⁺ < 𝔠 possible | Each fixed one fails consistently, with 𝔠 > η⁺. Then η is not a strong limit. | Komjáth 2002 [Ko02], Thm 3; also Theorem F |
 | η⁺, η a **singular strong limit** (every singular η under GCH; ℶ_ω in every model) | **Not decided in ZFC.** Consistently a witness (DotCSV, resting on the iteration the site left unchecked). As far as we found, no model is known in which one fails. A counterexample must contain counterexamples at cardinals cofinal in η (§7.1). It is not Rinot's graph (§6.1), cannot contain a dense gluing along a triangle-free pattern (§5) and cannot be triangle-free and rectangular (§8.3). There are conditional routes from a measurable (§6.6, §7.6). | DotCSV; Yu, Lopez; this note |
-| every uncountable μ < 𝔠, at once | Consistently none is a witness, with 𝔠 = λ⁺ for any uncountable λ. | Theorem F; λ = ℵ1 is KS88 Thm 1 |
+| every uncountable μ < 𝔠, at once | Consistently none is a witness, with 𝔠 = λ⁺ for any uncountable λ. | Komjáth 2002 [Ko02], Thm 3, with Land; also Theorem F; λ = ℵ1 is KS88 Thm 1 |
 | μ ≥ 𝔠 with ¬CH | No failure known. | — |
 | all μ ≥ ℵ2, at once | Consistently all are witnesses (CH, large cardinals), resting on the iteration the site left unchecked. | DotCSV |
 | under V = L | Graphs on a regular λ whose initial segments are countably chromatic have exactly ℵ1-chromatic subgraphs. | Sh:347 Thm 4.1 |
@@ -1179,7 +1188,8 @@ in some model. Together with DotCSV it would give independence, relative to larg
 
 **(B) Closing it positively.** This means a ZFC proof that some μ is a witness for ℵ1.
 - μ needs (G1) at μ and (G2) (§7.3).
-- If [Elc26] is right, μ is the successor of a singular cardinal in M. In Theorem F's models, μ ≥ 𝔠.
+- If [Elc26] is right, μ is the successor of a singular cardinal in M. In models from Komjáth 2002 [Ko02], Thm 3
+  (with Land; also in Theorem F's), μ ≥ 𝔠.
 
 **Narrower questions from this note.**
 - **(Q2) (K) in L, or in M** (GCH, □_η, no large cardinals).

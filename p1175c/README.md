@@ -1,5 +1,7 @@
 # Erdős Problem #1175, partial results (follow-up to uepndq): triangle-free subgraphs of Sierpiński graphs (ZFC), and consistently no witness for ℵ1 below a large continuum
 
+**Update (1 Jan 2027):** the consistency result in the title is not new. Most of Theorem F's consequences for #1175 already follow from Komjáth 2002 [Ko02]; see the **Update** after the Results list.
+
 **Claim: partial. This does NOT settle #1175.**
 
 This note is a follow-up to our submission uepndq on shift graphs (31 Dec 2026; DOI
@@ -30,13 +32,39 @@ It answers question (c) of Juan Beltran's submission
   uncountable λ; the case λ = ℵ1 is known.
   - If 2^λ = λ⁺, a ccc forcing gives 2^ℵ0 = λ⁺ and a graph X on λ. X has no uncountable
     independent set, and all its triangle-free subgraphs are countably chromatic.
-  - So, consistently, the continuum is as large as we like and **no uncountable μ < 2^ℵ0 is a witness
-    for κ = ℵ1**.
-  - Consequence: ZFC does not prove that ℵ3, ℵ_{ω+1}, ℵ_{ω1+1}, … is a witness.
-  - Consequence: no ZFC bound for the "≥" form of the problem can be provably below 2^ℵ0.
+  - Consequence (F3): no ZFC bound for the "≥" form of the problem can be provably below 2^ℵ0. This is
+    its new consequence for #1175, as far as we found.
+  - Consequence: consistently, 2^ℵ0 is as large as we like and no uncountable μ < 2^ℵ0 is a witness for
+    κ = ℵ1. So ZFC does not prove that ℵ3, ℵ_{ω+1}, ℵ_{ω1+1}, … is a witness. **This is not new.** It
+    already follows from Komjáth 2002, Thm 3 [Ko02], with hosts that have no ℵ1-chromatic subgraph at
+    all (see the Update below).
   - A concurrent, unrefereed GCH construction (elcontemplador, §2) claims more on the threshold side.
-    Theorem F's distinct content is the large continuum, which also covers successors of singular
-    cardinals (§6).
+
+**Update (1 Jan 2027): Komjáth 2002 already gives most of Theorem F's consequences for #1175.** After
+publishing we read P. Komjáth, "Subgraph chromatic number", DIMACS Ser. Discrete Math. Theoret. Comput.
+Sci. 58 (2002), 99–106 [Ko02], in an author preprint (we assume its theorem numbering is that of the
+published version).
+- **Its Theorem 3.** If A is a closed set of uncountable cardinals and every singular member of A is a
+  limit of A, then a ccc forcing adds a graph X whose induced subgraphs have exactly the uncountable
+  chromatic numbers in A. The proof notes that the same holds for all subgraphs. X is a disjoint union
+  of graphs on the regular κ ∈ A, and every subgraph of the one on κ has chromatic number ≤ ℵ0 or
+  exactly κ.
+- **Corollary F2 is not new.** With A = {μ}, for μ regular ≥ ℵ2 (for example ℵ3, ℵ_{ω+1}, ℵ_{ω1+1}),
+  there is consistently a μ-chromatic graph with no ℵ1-chromatic subgraph at all.
+- **The #1175 parts of F1 and F4 are not new either.** Take A = the cardinals in [ℵ2, λ], and an
+  iteration of length λ⁺ over 2^λ = λ⁺. This gives 2^ℵ0 = λ⁺, and every μ in [ℵ2, λ] fails in the
+  same way. The paper says only "sufficiently large length", so λ⁺ is our reading, using the same count
+  as (R3). With Land for μ = ℵ1, no uncountable μ < 2^ℵ0 is a witness for ℵ1. Komjáth's hosts are
+  stronger than ours: they have no ℵ1-chromatic subgraph at all.
+- **Under GCH** Komjáth's theorem says nothing, since its models have 2^ℵ0 > max A. In particular,
+  successors of singular cardinals such as ℵ_{ω+1} remain open under GCH.
+- **What remains of Theorem F:**
+  - the graph itself for λ > ℵ1 (no uncountable independent set, every triangle-free subgraph countably
+    chromatic);
+  - Corollary F3 on the "≥" problem. Komjáth's proof does not control triangle-free subgraphs, so it
+    says nothing there.
+- The survey [Ko11, §2] cites [Ko02]; we read the survey but missed this. The sections below have been
+  corrected to credit [Ko02].
 
 The picture at κ = ℵ1 remains open: **the window at κ = ℵ1 is not tight** (§5).
 
@@ -118,6 +146,7 @@ github.com/NachoSEO/erdos-1175-shift-graphs). All of it is in ZFC.
   - **Positive.** Under V = L, Shelah [Sh:347] proved two things. First, "if … X is a graph with
     |X| < κ^{+κ} and Chr(X) > κ then there is an induced subgraph Y of X with Chr(Y) = κ". Second,
     "if X is a graph with |X| = Chr(X) = ℵ2, then there is a subgraph Y such that Chr(Y) = ℵ1".
+- §2 also cites [Ko02]: for closed A, a ccc forcing adds X with I(X) = A (see the Update).
 - The survey has nothing on graphs of size > ℵ1 with all triangle-free subgraphs countably chromatic,
   and nothing on Sierpiński graphs.
 
@@ -502,10 +531,10 @@ The draft assumed GCH. The referee observed that only 2^λ = λ⁺ is used (poin
 - **On the threshold side theirs is stronger**, if correct: it refutes the threshold version for every
   κ, while Theorem F refutes it only below 𝔠.
 - **Theorem F's distinct content.**
-  - 𝔠 can be made as large as we like while every μ below it fails. This includes successors of
-    singular cardinals, such as ℵ_{ω+1}, which their GCH model leaves open.
-  - Corollary F3 on the "≥" problem. Their hosts are triangle-free, so they say nothing about that
-    problem.
+  - Corollary F3 on the "≥" problem. The concurrent hosts are triangle-free, and Komjáth's 2002 proof
+    does not control triangle-free subgraphs, so neither says anything about that problem.
+  - A large 𝔠 with every μ < 𝔠 failing, including ℵ_{ω+1}, is not distinct: it follows from
+    [Ko02, Thm 3] with Land (see the Update). Under GCH, successors of singular cardinals remain open.
 
 **The forcing.** By recursion on i ≤ λ⁺ we define forcings P_i and, for l < i, P_l-names Ḣ_l.
 
@@ -626,16 +655,18 @@ does not use ccc, so it can be used to prove ccc.
 - **F1.** In V^P, for every uncountable μ ≤ λ, the graph X↾μ has chromatic number μ, and all its
   triangle-free subgraphs are countably chromatic.
   - So no uncountable μ < 𝔠 = λ⁺ is a witness for κ = ℵ1, in the exact form or in the threshold form.
-    This includes limit and singular μ, and successors of singular cardinals.
+    This includes limit and singular μ, and successors of singular cardinals. This consequence, and the
+    one in the next bullet, are not new: for λ ≥ ℵ2 they follow from [Ko02, Thm 3] with A = the
+    cardinals in [ℵ2, λ], and Land covers μ = ℵ1 (see the Update).
   - Starting from L, where 2^λ = λ⁺ for every λ, we get the following. For every uncountable
     λ = ℵ_α with α as in F2, Con(ZFC) implies Con(ZFC + 𝔠 = λ⁺ + "no uncountable μ < 𝔠 is a witness for
     ℵ1").
 - **F2.** Assume ZFC is consistent. Let α be an ordinal definable and absolute for ccc extensions of L,
   for example α = 3, ω+1, ω1+1. Then ZFC does not prove "ℵ_α is a witness for ℵ1".
   - *Proof.* In L take λ = ℵ_α. P preserves cardinals, so apply F1.
-  - ℵ1 fails in ZFC (Land), and ℵ2 was known to fail consistently (Komjáth 1988, Seijo, Wang).
-  - If the concurrent claim holds, F2 adds something new only at successors of singular cardinals
-    (ℵ_{ω+1}, ℵ_{ω1+1}, …), since successors of regular cardinals all fail in their GCH model.
+  - Not new. ℵ1 fails in ZFC (Land), and ℵ2 was known to fail consistently (Komjáth 1988, Seijo,
+    Wang). For α ≥ 2, [Ko02, Thm 3] with A = {ℵ_α} (ℵ_α regular) or A = the cardinals in [ℵ2, ℵ_α] gives a ccc
+    model in which some ℵ_α-chromatic graph has no ℵ1-chromatic subgraph at all.
 - **F3 (on the "≥" problem; reworded after review).** Theorem F shows the following: no ZFC theorem of
   the form "every graph G with χ(G) ≥ θ has a triangle-free subgraph of uncountable chromatic number"
   can have θ *provably* below 𝔠. In the model of Theorem F, every uncountable θ < 𝔠 = λ⁺ fails: take
@@ -647,9 +678,10 @@ does not use ccc, so it can be used to prove ccc.
     for μ = 𝔠 itself.
 - **F4.** In the model of Theorem F, every witness for ℵ1 (if there is one) is ≥ 𝔠 = λ⁺, and λ is any
   uncountable cardinal with 2^λ = λ⁺ in the ground model.
+  - As with F1, this already follows from [Ko02, Thm 3] with Land (see the Update).
   - This complements §4.2: Sierpiński's graph cannot show, in ZFC, that witnesses must exceed 𝔠. But
     "every witness is ≥ 𝔠" is consistent with a large continuum.
-  - Whether 𝔠 itself is a witness in this model is open. The iteration catches only graphs on λ, since
+  - Whether 𝔠 itself is a witness in this model (or in Komjáth's) is open. The iteration catches only graphs on λ, since
     it needs cofinality above |X|.
 
 **Remarks.**
@@ -691,10 +723,10 @@ subgraph of chromatic number exactly ℵ1.
 |---|---|---|
 | μ = ℵ1 | Not a witness, in ZFC. | Land (#740); Beltran (7mjpvq), for every successor κ and all μ ≤ κ |
 | limit μ | Never the least witness. | Beltran (7mjpvq) |
-| μ = ℵ2 | Independent, relative to a measurable. A witness in a CH model. Not a witness: with 2^ℵ0 = ℵ3 (no exactly ℵ1-chromatic subgraph at all); with CH + 2^ℵ1 = ℵ3; under GCH (triangle-free host); and with 𝔠 = λ⁺, λ ≥ ℵ2. | Positive: DotCSV (one stage, checked by the site). Negative: Komjáth 1988 [Ko88, Ko11 §2]; Seijo; Wang (Thm 1, Lean); Theorem F |
-| μ = θ⁺ with θ regular uncountable (ℵ2, ℵ3, …, ℵ_{ω+2}, …) | *Claimed, unchecked by us:* in one GCH model all of them fail at once, with triangle-free hosts. Each is also consistently not a witness with a large continuum (Theorem F, λ ≥ μ). | elcontemplador (concurrent); Theorem F |
-| μ = successor of a singular cardinal (ℵ_{ω+1}, ℵ_{ω1+1}, …) | Each fixed absolute one is consistently not a witness, with 𝔠 > μ (Theorem F, Cor. F2). Under GCH: open. If the concurrent claim holds, these are the only possible witnesses in its model, the first being ℵ_{ω+1}. | Theorem F; elcontemplador |
-| every uncountable μ < 𝔠, at once | Consistently none is a witness, with 𝔠 = λ⁺ for any uncountable λ (¬CH). | Theorem F; for λ = ℵ1, KS88 Thm 1 |
+| μ = ℵ2 | Independent, relative to a measurable. A witness in a CH model. Not a witness: with 2^ℵ0 = ℵ3 (no exactly ℵ1-chromatic subgraph at all); with CH + 2^ℵ1 = ℵ3; under GCH (triangle-free host); and with 𝔠 = λ⁺, λ ≥ ℵ2. | Positive: DotCSV (one stage, checked by the site). Negative: Komjáth 1988 [Ko88, Ko11 §2]; Seijo; Wang (Thm 1, Lean); Komjáth 2002 [Ko02]; Theorem F |
+| μ = θ⁺ with θ regular uncountable (ℵ2, ℵ3, …, ℵ_{ω+2}, …) | *Claimed, unchecked by us:* in one GCH model all of them fail at once, with triangle-free hosts. Each is also consistently not a witness with a large continuum ([Ko02] Thm 3, A = {μ}: no ℵ1-chromatic subgraph at all; also Theorem F). | Komjáth 2002; elcontemplador (concurrent); Theorem F |
+| μ = successor of a singular cardinal (ℵ_{ω+1}, ℵ_{ω1+1}, …) | Each fixed absolute one is consistently not a witness, with 𝔠 > μ ([Ko02] Thm 3, A = {μ}: no ℵ1-chromatic subgraph at all; also Theorem F). Under GCH: open. If the concurrent claim holds, these are the only possible witnesses in its model, the first being ℵ_{ω+1}. | Komjáth 2002; Theorem F; elcontemplador |
+| every uncountable μ < 𝔠, at once | Consistently none is a witness, with 𝔠 = λ⁺ for any uncountable λ (¬CH): [Ko02] Thm 3 with A = the cardinals in [ℵ2, λ], plus Land; also Theorem F. | Komjáth 2002, Land; Theorem F; for λ = ℵ1, Land alone (earlier, KS88 Thm 1) |
 | μ ≥ 𝔠 with ¬CH | As far as we found, no model is known in which such a μ fails. Open even at μ = 𝔠 in Theorem F's models. | — |
 | all μ ≥ ℵ2, at once | Consistently all are witnesses (CH, from large cardinals; the iteration is only partly checked). | DotCSV |
 | under V = L | Every graph with \|X\| = Chr(X) = ℵ2 has an ℵ1-chromatic subgraph. So triangle-free hosts of size ℵ2 cannot refute μ = ℵ2 in L. More generally, graphs on a regular λ whose initial segments are countably chromatic have exactly ℵ1-chromatic subgraphs (Thm 4.1). Whether any μ is a witness in L is open. | Sh:347 (§0, Thm 4.1); Ko11 §2 |
@@ -702,11 +734,11 @@ subgraph of chromatic number exactly ℵ1.
 By Beltran, the least witness, if any, is a successor. So a model with no witness at all needs only
 every successor μ to fail. No such model is known.
 - If the concurrent claim holds, a GCH model is missing only the successors of singular cardinals.
-- Theorem F's models are missing everything from 𝔠 up.
+- Komjáth's 2002 models and Theorem F's are missing everything from 𝔠 up.
 
 **The window at κ = ℵ1 is not tight.** For general graphs it is not a window at all.
-- **Below.** Consistent failure is known for every μ < 𝔠 (Theorem F, ¬CH) and for ℵ2 (Komjáth, Seijo,
-  Wang). It is claimed, unchecked, for every successor of a regular cardinal under GCH (elcontemplador).
+- **Below.** Consistent failure is known for every μ < 𝔠 (Komjáth 2002 with Land; also Theorem F, ¬CH)
+  and for ℵ2 (Komjáth 1988, Seijo, Wang). It is claimed, unchecked, for every successor of a regular cardinal under GCH (elcontemplador).
 - **Above.** Our Theorem S⁺ (uepndq) covers only shift graphs.
   - At κ = ℵ1, χ(Sh_2(μ)) ≥ ℵ1 iff μ > 𝔠. So S⁺ says that shift graphs witness themselves, and it gives
     no bound for arbitrary hosts.
@@ -736,16 +768,15 @@ For the "≥" form only (some triangle-free subgraph with χ ≥ ℵ1):
    - The diagonal form (λ = κ) fails in ZFC for every successor κ (Land, Beltran). By Theorem W it
      holds for Sierpiński graphs whose well-order has type κ.
    - So Land-type counterexamples to the diagonal form cannot be such Sierpiński graphs.
-3. **Theorem F, compared with the concurrent claim.**
+3. **Theorem F, compared with earlier and concurrent work.**
    - Theorem F gives ¬CH (ccc) models in which every μ < 𝔠 fails at κ = ℵ1, with 𝔠 the successor of
-     any uncountable λ.
+     any uncountable λ and including ℵ_{ω+1} (F2). This already follows from Komjáth 2002, Thm 3
+     [Ko02], with Land (see the Update).
    - The concurrent GCH claim (elcontemplador; unchecked by us), if correct, is **stronger on the
      threshold side**. It refutes the threshold version for every κ, and kills every θ⁺ with θ regular
      in one model.
    - **Theorem F's distinct content:**
-     - 𝔠 can be made arbitrarily large while every μ below it fails;
-     - this includes successors of singular cardinals such as ℵ_{ω+1}, which the GCH model leaves open
-       (F2);
+     - the graph itself for λ > ℵ1;
      - F3, on the "≥" problem.
 4. **What this does NOT do.**
    - It gives no λ that works for all graphs in ZFC, and no model in which some κ has no witness.
@@ -770,7 +801,8 @@ For the "≥" form only (some triangle-free subgraph with χ ≥ ℵ1):
     - If the concurrent claim holds, it is consistently false at every (θ⁺, ℵ1) with θ regular.
   - No ZFC upper bound on the least witness is known for general graphs.
 - **The negative direction at κ = ℵ1.** It needs one model in which every successor μ fails.
-  - Theorem F (¬CH) makes all μ < 𝔠 fail, and nothing at or above 𝔠.
+  - Komjáth 2002, Thm 3 (with Land), and Theorem F (¬CH) make all μ < 𝔠 fail, and nothing at or above
+    𝔠.
   - The concurrent claim (GCH) makes every successor of a regular cardinal fail. If it holds, the
     successors of singular cardinals ≥ ℵ_{ω+1} remain. Its authors explain, in their §10, why one key
     lemma fails at a singular strong limit.
@@ -802,6 +834,7 @@ For the "≥" form only (some triangle-free subgraph with χ ≥ ℵ1):
 - [KS88] in full: the referee read it from Shelah's archive, and we read pp. 697 and 701–702.
 - [EH78]: Defs. 0.1–0.6, p. 208, §2 up to Prop. 2.3, and §3 up to Lemma 3.4, read by us from the scan.
 - [Ko11] in full.
+- [Ko02], an author preprint, in full (read after publication, 1 Jan 2027; see the Update).
 - [Sh:347]: §0 and §§3–5.
 - Erdős–Hajnal 1968 (Tihany). Its Thm 6 uses density conditions of the form "every A of size α and B
   of size α⁺ span an edge".
@@ -845,17 +878,17 @@ These are among the likeliest places for a folklore remark.
 - **Theorem F.**
   - **λ = ℵ1: known** (KS88 Thm 1, with a larger subgraph class; also [Ko11] §3).
   - **General λ: new as far as found, high folklore-risk.** It is a straightforward extension of KS88
-    Thms 1 and 3 that either author would likely regard as routine. Neither [Ko11] nor [LHS20] states
-    it.
+    Thms 1 and 3 that either author would likely regard as routine. None of [Ko02], [Ko11] and [LHS20]
+    states it.
   - **The concurrent claim** (elcontemplador, GCH) is a different model and does not contain Theorem F.
     If it is correct, it supersedes Theorem F on the threshold side and at every successor of a regular
     cardinal.
-  - Genuinely new content for #1175, as far as found:
-    - every μ < 𝔠 fails at once, including limit and singular μ and successors of singular cardinals;
-    - the continuum can be the successor of any uncountable cardinal;
-    - hence F2, F3 and F4.
-  - The case μ = ℵ2 is known in a stronger form (Komjáth 1988: no exactly ℵ1-chromatic subgraph at
-    all), and μ = ℵ1 is ZFC (Land).
+  - Its #1175 consequences at κ = ℵ1 are **not new**. Komjáth 2002, Thm 3 [Ko02], with Land, already
+    gives models with 𝔠 = λ⁺ in which every uncountable μ < 𝔠 fails, including limit and singular μ
+    and successors of singular cardinals, and in a stronger form (no ℵ1-chromatic subgraph at all). So
+    F2 is not new, nor are the #1175 parts of F1 and F4. The case μ = ℵ2 was known earlier (Komjáth
+    1988), and μ = ℵ1 is ZFC (Land).
+  - New for #1175, as far as found: F3 only.
 
 That is a search, not a proof of priority.
 
@@ -954,6 +987,8 @@ These are AI checks, not human ones.
   chromatic number, J. London Math. Soc. 35 (1960), 445–448.
 - [Ko88] P. Komjáth, Consistency results on infinite graphs, Israel J. Math. 61 (1988), 285–294 (not
   read in full).
+- [Ko02] P. Komjáth, Subgraph chromatic number, DIMACS Ser. Discrete Math. Theoret. Comput. Sci. 58
+  (2002), 99–106 (read in an author preprint; see the Update).
 - [Ko11] P. Komjáth, The chromatic number of infinite graphs — A survey, Discrete Math. 311 (2011),
   1448–1450, doi:10.1016/j.disc.2010.11.004.
 - [Ko25] P. Komjáth, The Erdős–Hajnal problem list, Bull. Symbolic Logic 31 (2025), 418–461,
@@ -983,6 +1018,8 @@ These are AI checks, not human ones.
   read KS88. It expected its proof to be the KS88 method, and the referee confirmed this from the paper.
 - A separate blind Claude Opus 5.5 session refereed everything (§9).
 - This text was written by Claude Opus 5.5 from the working notes and the two referee reports.
+- The Update of 1 Jan 2027, and the corrections crediting [Ko02], follow a separate blind Claude check of
+  [Ko02] against this text.
 - No human has checked the mathematics.
 
 ## License
