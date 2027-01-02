@@ -1,0 +1,20 @@
+{
+  "title": "Erdős problems: computer-assisted results by Nacho Mascort (erdos-results collection)",
+  "upload_type": "dataset",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Mascort, Nacho"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "Erdős problems",
+    "combinatorics",
+    "number theory",
+    "computer-assisted proof",
+    "certificates",
+    "OEIS"
+  ],
+  "description": "<p>A collection of computer-assisted partial results on Erdős problems, each in its own folder pNNN/ with a README, code, a verifier and data, as submitted to erdosproblemaday.com (EPAD). Each folder's README and the index table state the result and its scope; the EPAD verdict of each submission (VERIFIED, PARTIAL or pending) is on erdosproblemaday.com under its reference. Some results have their own dedicated repositories and DOIs, linked from the index.</p><p>The work was produced with Claude (Anthropic), an AI system, under the author's direction, and checked by separate blind AI review passes before submission. Where EPAD marks a result VERIFIED, that verdict comes from EPAD's own AI review with independent recomputation; no human mathematician has checked these results unless stated.</p>"
+}

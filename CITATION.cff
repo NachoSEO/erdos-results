@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite this collection (and the folder, pNNN/, and commit you used)."
+title: "Erdős problems: computer-assisted results by Nacho Mascort (erdos-results collection)"
+type: dataset
+authors:
+  - family-names: Mascort
+    given-names: Nacho
+version: 1.0.0
+repository-code: "https://github.com/NachoSEO/erdos-results"
+license: MIT
+keywords:
+  - "Erdős problems"
+  - "combinatorics"
+  - "number theory"
+  - "computer-assisted proof"
+abstract: >-
+  Computer-assisted partial results on Erdős problems, one folder per result (README, code, verifier, data), as submitted to erdosproblemaday.com. Produced with Claude (Anthropic) under the author's direction and checked by blind AI review passes; EPAD verdicts are AI reviews with independent recomputation; no human mathematician has checked these results unless stated.
