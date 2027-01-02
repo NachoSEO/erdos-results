@@ -303,6 +303,12 @@ triangle-free subgraph H with χ(H) = κ. This is ZFC, using the cited Theorems 
 *Proof.* By §3.0, χ(Sh_2(μ)) > κ iff μ > 2^κ. Put τ = κ^{<κ} ≤ κ^κ = 2^κ < μ, so μ ≥ τ⁺. By the
 Lemma cf τ ≥ κ, so S⁺ applies with ρ = τ. ∎
 
+**When 2^{<κ} < 2^κ the Corollary is immediate** (pointed out by the EPAD review of uepndq). Put
+μ′ = (2^{<κ})⁺. Then μ′ ≤ 2^κ < μ. Also 2^ν ≤ 2^{<κ} < μ′ for every cardinal ν < κ. So by §3.0,
+χ(Sh_2(μ′)) = κ. Sh_2(μ′) is an induced subgraph of Sh_2(μ), and every shift graph is triangle-free.
+This holds, for example, under GCH. So the content of the Corollary is the case 2^{<κ} = 2^κ, where
+no shift graph of chromatic number exactly κ is available and S⁺ is needed.
+
 **The case excluded in the first version.** That version excluded μ = (2^κ)⁺ with τ = 2^κ singular.
 - There cf(2^κ) > κ by König, so Theorem B applies to ρ = 2^κ.
 - Theorem S cannot be used there, since it needs cf ν = κ.
@@ -457,6 +463,16 @@ The first blind referee (§8) also searched:
     summary;
   - Hajnal–Komjáth's 2003 work on shift graphs: not read.
 - Treat novelty as unconfirmed.
+
+## EPAD review (2 Jan 2027)
+
+erdosproblemaday.com's AI review of this submission (uepndq) marked it **VERIFIED, as a partial result
+about shift graphs**. It covers Theorem S, Theorem S⁺ and the Corollary; S⁺ and the Corollary rest on
+the cited Todorcevic and Shelah theorems. The review rebuilt the Lean formalisation of Theorem S,
+checked its axioms, replayed it and proved its own restatement from it, and a quick reading of the
+written proofs found no gap. It does not cover Theorem S′, which is not in the Lean build and had one
+quick reading. Its remark on the case 2^{<κ} < 2^κ is now in §3.4. Review:
+https://erdosproblemaday.com/submission/uepndq
 
 ## 8. Independent review
 

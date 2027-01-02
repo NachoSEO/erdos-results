@@ -187,6 +187,14 @@ Our solver reproduces every published value we compared against:
 * `g_6(19) = g_6(20) = 8` (backlands420);
 * `g_6(21) = 8` (Balsa).
 
+## EPAD review (2 Jan 2027)
+
+erdosproblemaday.com's AI review of this submission (2wvynt) marked it **VERIFIED**. It worked through
+the four-part theorem and found no gap. Its own generator and SAT search give the same g_7(N) for every
+N up to 22, and it obtained the two identities at N = 2k−3 and 2k−2 for k up to 10. The verdict covers
+N up to about 2k and the finite table, not the growth of g_k(N) for fixed k. Review:
+https://erdosproblemaday.com/submission/2wvynt
+
 ## Independent review
 
 Before submission a blind Claude referee checked this work. It did the following:

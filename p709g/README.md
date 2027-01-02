@@ -176,6 +176,23 @@ the machine and its load (one niced run took more than 3 minutes).
    constants of the analytic tail and the numeric step of Corollary 4.
 7. SHA-256 checksums.
 
+## EPAD review (2 Jan 2027)
+
+erdosproblemaday.com's AI review of this submission (5je35h) marked it **VERIFIED, as a partial result**,
+after a second, slower reading. It worked through Lemma 1, Theorem 1 and Corollaries 2 to 4 line by line
+and found no gap. Its own code, written separately, confirms:
+- all 80 table rows;
+- the direct layer counts for every row with Q up to 3.1·10^7;
+- the 664,575 finite cases of Corollary 3 (smallest margin 0.0748, at m = 4);
+- the tail constants.
+
+It checked that Chen–Korsky's Theorem 1.3 and §6 of Henriksson's revised preprint are asymptotic only.
+So, as far as its search went, this is the first explicit bound of that order, though it cannot rule
+out one it did not find. It did not check the two Rosser–Schoenfeld bounds against the 1962 paper, and
+asked for their inequality numbers. We have not yet been able to check the numbering against the
+original either. Both bounds are stated in its Corollary 1: the lower for x ≥ 17, the upper for x > 1.
+Review: https://erdosproblemaday.com/submission/5je35h
+
 ## Independent review
 
 A blind Claude referee, which had not written the package, checked it before submission. It
