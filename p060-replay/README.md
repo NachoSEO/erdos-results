@@ -197,3 +197,7 @@ the 13-definition comparison did not include `Set` itself, which the statement u
 ## Correction (31 Dec 2026)
 
 An independent review of a later package that uses the same sandbox profile found that DNS queries could leave the build sandbox through the system resolver, because `sandbox/build-offline.sb` allows local unix sockets. Earlier wording here said "no network"; it now says what was denied (IP connections) and what was not (DNS through the system resolver). The builds, logs and results are unchanged.
+
+## EPAD review (2 Jan 2027)
+
+erdosproblemaday.com's AI review of this submission (tpph5g) marked it **VERIFIED, as a replay**, with the credit to Howe, Huffman, Kohlmeyer and Kruer and to Leung. It rebuilt Leung's proof at 1c0bc1e from source, got only the three standard axioms from its own bridge to FC main's exact statement, and rejected two changed statements. Its stated limits: leanchecker `--fresh` was not run, and the proof is checked on Mathlib 0653561 only, not on FC's fc4f59e (the gap described in the caveat above). Review: https://erdosproblemaday.com/submission/tpph5g

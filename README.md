@@ -36,9 +36,9 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #709 | f(n) ≥ 6, 7, 8, 9, 10 for n ≥ 177, 741, 2886, 9408, 25911 (Hall-deficient progression configurations) | [p709/](p709/) | VERIFIED (fm4uy7) |
 | #1086 | g(n) lower bounds: 37 new values for n = 43..79 (integer-lattice witnesses) | [p1086/](p1086/) | VERIFIED (f7a27e) |
 | #386 | Follow-up: C(n,k) never a product of consecutive primes for 19 ≤ k ≤ 22, n ≤ 10^200 | [p386c/](p386c/) | VERIFIED (vbs8gj) |
-| #60 | NOT OUR PROOF: Lean replay of Leung's formalisation of the HHKK disproof, bridged to the Formal Conjectures statement | [p060-replay/](p060-replay/) | pending (tpph5g) |
-| #1199 | NOT OUR PROOF: Lean replay of Leung's formalisation of Xiao–Xu–Zhang et al., bridged to the Formal Conjectures statement, checked on both Mathlib pins | [p1199-replay/](p1199-replay/) | pending (5ucqey) |
-| #143 | NOT OUR PROOF: Lean replay of the Left to Solve proofs of parts (i) and (ii) and of Vogel's formalisation of the ε = 1 case of KLL Theorem 1, plus our own Lean bridge to the Formal Conjectures statement of part (iii) | [p143-replay/](p143-replay/) | pending (u5a9zx) |
+| #60 | NOT OUR PROOF: Lean replay of Leung's formalisation of the HHKK disproof, bridged to the Formal Conjectures statement | [p060-replay/](p060-replay/) | VERIFIED (tpph5g) |
+| #1199 | NOT OUR PROOF: Lean replay of Leung's formalisation of Xiao–Xu–Zhang et al., bridged to the Formal Conjectures statement, checked on both Mathlib pins | [p1199-replay/](p1199-replay/) | VERIFIED (5ucqey) |
+| #143 | NOT OUR PROOF: Lean replay of the Left to Solve proofs of parts (i) and (ii) and of Vogel's formalisation of the ε = 1 case of KLL Theorem 1, plus our own Lean bridge to the Formal Conjectures statement of part (iii) | [p143-replay/](p143-replay/) | VERIFIED (u5a9zx) |
 | #866 | exact g_7(N) for 11 ≤ N ≤ 22; g_k(N) for N ≤ 2k−4 and g_k(2k−3) ≥ 2k−5 for all k ≥ 4 | [p866/](p866/) | pending (2wvynt) |
 | #709 | explicit lower bound f(n) > exp(0.3465 log n / log log n) for all n ≥ 420, and explicit thresholds N(t) for every t (explicit form of the Green–Ruzsa construction) | [p709g/](p709g/) | pending (5je35h) |
 | #1175 | in ZFC, for every uncountable κ (singular κ by a later corollary), every shift graph of chromatic number > κ has a triangle-free subgraph of chromatic number exactly κ, so shift graphs cannot be counterexamples | [p1175/](p1175/) | pending (uepndq) |

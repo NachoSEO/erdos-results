@@ -227,3 +227,7 @@ MIT, for the files written here only (see [`LICENSE`](LICENSE)). The third-party
 redistributed: Left to Solve and Vogel's repository are Apache-2.0, and `scripts/replay.sh` fetches
 them at their pinned commits. The FC definition and statements quoted in `lean/` come from
 google-deepmind/formal-conjectures and are Apache-2.0 (The Formal Conjectures Authors); the four main files say so in their headers, and the controls under `lean/controls/` are those statements with one change each.
+
+## EPAD review (2 Jan 2027)
+
+erdosproblemaday.com's AI review of this submission (u5a9zx) marked it **VERIFIED**, with the credit for the mathematics and the third-party Lean as given here, and the reduction noted as ours. It rebuilt both environments, compiled FC 9097e2f's 143 module and both Left to Solve files from source, got only the three standard axioms from its own bridges to FC main's three part statements, read the reduction in full without finding a gap, and rejected three changed statements. Its stated limits: no build on FC main's own Mathlib, and leanchecker `--fresh` was not run. Review: https://erdosproblemaday.com/submission/u5a9zx

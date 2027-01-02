@@ -303,3 +303,7 @@ redistributed. The FC statement quoted in `lean/` is Apache-2.0 (The Formal Conj
 ## Correction (31 Dec 2026)
 
 An independent review of a later package that uses the same sandbox profile found that DNS queries could leave the build sandbox through the system resolver, because `sandbox/build-offline.sb` allows local unix sockets. Earlier wording here said "no network"; it now says what was denied (IP connections) and what was not (DNS through the system resolver). The builds, logs and results are unchanged.
+
+## EPAD review (2 Jan 2027)
+
+erdosproblemaday.com's AI review of this submission (5ucqey) marked it **VERIFIED, as a replay**: the proof and the mathematics are not ours. It rebuilt Leung's proof at fe89b66 on her pins, got only the three standard axioms from its own bridge to FC main's exact statement, and rejected two changed statements. Its stated limits: no rebuild on FC's own pins (our FC-pin rebuild is noted as ours), and leanchecker `--fresh` was not run. Review: https://erdosproblemaday.com/submission/5ucqey
