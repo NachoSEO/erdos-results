@@ -30,12 +30,12 @@ Computer-assisted partial results on Erdős problems, submitted to [erdosproblem
 | #838 | f(15) = 1167 exactly (minimum number of convex subsets of 15 points in general position), unique minimiser type; 1488 ≤ f(16) ≤ 1522 | [p838/](p838/) | PARTIAL (92awmp) |
 | #1204 | explicit admissible k-sets with S(k) below every public bound, 269 ≤ k ≤ 371 | [p1204/](p1204/) | VERIFIED (kenkp7) |
 | #1094 | no exceptions to lpf C(n,k) ≤ max(n/k,k) beyond the 14 known pairs, all k, n ≤ 10^10 | [p1094/](p1094/) | VERIFIED (fy2hda) |
-| #60 (2) | h(28) = h(29) = 3 exhaustive; h(34) = 3 conditional on the Afzaly–McKay list L(33,96) | [p060b/](p060b/) | pending (pt9p5k) |
-| #1189 | m(k) ≥ c(k+3) for all k ≥ 31: explicit certificate (explicit q=3 instance of jrusakie's lemma) | [p1189/](p1189/) | pending (7bku5y) |
-| #604 | 14 locally k-distance lattice sets beating published ones; f(n) bound improved at 28 values of n | [p604/](p604/) | pending (n9d998) |
-| #709 | f(n) ≥ 6, 7, 8, 9, 10 for n ≥ 177, 741, 2886, 9408, 25911 (Hall-deficient progression configurations) | [p709/](p709/) | pending (fm4uy7) |
-| #1086 | g(n) lower bounds: 37 new values for n = 43..79 (integer-lattice witnesses) | [p1086/](p1086/) | pending (f7a27e) |
-| #386 | Follow-up: C(n,k) never a product of consecutive primes for 19 ≤ k ≤ 22, n ≤ 10^200 | [p386c/](p386c/) | pending (vbs8gj) |
+| #60 (2) | h(28) = h(29) = 3 exhaustive; h(34) = 3 conditional on the Afzaly–McKay list L(33,96) | [p060b/](p060b/) | PARTIAL (pt9p5k) |
+| #1189 | m(k) ≥ c(k+3) for all k ≥ 31: explicit certificate (explicit q=3 instance of jrusakie's lemma) | [p1189/](p1189/) | VERIFIED (7bku5y) |
+| #604 | 14 locally k-distance lattice sets beating published ones; f(n) bound improved at 28 values of n | [p604/](p604/) | VERIFIED (n9d998) |
+| #709 | f(n) ≥ 6, 7, 8, 9, 10 for n ≥ 177, 741, 2886, 9408, 25911 (Hall-deficient progression configurations) | [p709/](p709/) | VERIFIED (fm4uy7) |
+| #1086 | g(n) lower bounds: 37 new values for n = 43..79 (integer-lattice witnesses) | [p1086/](p1086/) | VERIFIED (f7a27e) |
+| #386 | Follow-up: C(n,k) never a product of consecutive primes for 19 ≤ k ≤ 22, n ≤ 10^200 | [p386c/](p386c/) | VERIFIED (vbs8gj) |
 | #60 | NOT OUR PROOF: Lean replay of Leung's formalisation of the HHKK disproof, bridged to the Formal Conjectures statement | [p060-replay/](p060-replay/) | pending (tpph5g) |
 | #1199 | NOT OUR PROOF: Lean replay of Leung's formalisation of Xiao–Xu–Zhang et al., bridged to the Formal Conjectures statement, checked on both Mathlib pins | [p1199-replay/](p1199-replay/) | pending (5ucqey) |
 | #143 | NOT OUR PROOF: Lean replay of the Left to Solve proofs of parts (i) and (ii) and of Vogel's formalisation of the ε = 1 case of KLL Theorem 1, plus our own Lean bridge to the Formal Conjectures statement of part (iii) | [p143-replay/](p143-replay/) | pending (u5a9zx) |

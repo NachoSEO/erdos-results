@@ -209,6 +209,14 @@ sh run.sh baseline   # also rebuild data/baseline.txt (needs a C compiler and ne
 - `check.py`, `verify2.py`, `run.sh`
 - `src/anneal.c`, `src/polish.py`, `src/collect.py`, `src/baseline.c`, `src/compare.py`
 
+## EPAD review (2 Jan 2027)
+
+erdosproblemaday.com's AI review of this submission (f7a27e) marked it **VERIFIED**: all 50 sets recount exactly with
+its own code. It added a caution we pass on: random convex cuts of the grid with one class mod 2 removed, with no
+optimisation, already give our value at 23 of the 37 new n and come within 6 at the rest. So the margins over the
+baseline above are smaller against that family, and the table is best described as built mainly from kagome-lattice
+sections. Review: https://erdosproblemaday.com/submission/f7a27e
+
 ## Independent review
 
 A blind referee, a separate Claude session that did not run our code, rechecked the package with its

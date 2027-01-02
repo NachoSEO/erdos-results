@@ -196,6 +196,15 @@ ran its own annealing and disc search, which reach but never beat the remaining 
 verdict was "downgrade". This version removes k = 19 (we confirmed the congruence), counts the A-S
 figure in the baseline, corrects the n = 110 to 117 sentence and discloses the disc structure.
 
+## EPAD review (2 Jan 2027)
+
+erdosproblemaday.com's AI review of this submission (n9d998) marked it **VERIFIED**: it checked all 14 sets with its
+own exact code and recomputed the 28 improved bounds. It added a point we pass on: plain lattice discs already reach
+our size at k = 16, 29, 36, 41 and 43, beat the published figures at k = 25, 46, 47 and 49, and on their own give 14
+of our 28 new bounds (for k = 43, n = 118, the disc about (1/2, 1/6) in our axial coordinates). So about half of the
+improvements over the published figures come from discs alone, and the rest from our search. Review:
+https://erdosproblemaday.com/submission/n9d998
+
 ## What is new here
 
 The 14 point sets, the resulting improvements of the upper bound for f(n) at 28 values of n, and the
